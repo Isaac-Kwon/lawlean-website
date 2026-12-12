@@ -1,6 +1,6 @@
 ---
 template: home.html
-title: 해석례
+title: 해석예시
 description: "개인정보 보호법 제15조 제1항부터 제3항까지를 손으로 쓴 Lean 4 와 낱말 단위로 맞춰 봅니다."
 og_title: "개인정보 보호법 제15조를 낱말 단위로 Lean 에 · Lawlean"
 hide: [navigation, toc, footer]

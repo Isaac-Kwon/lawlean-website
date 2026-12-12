@@ -63,7 +63,7 @@ plugins:
           nav_translations:
             Home: 홈
             Analysis: 분석
-            Interpretation example: 해석례
+            Interpretation example: 해석예시
             Docs: 문서
             Getting started: 시작하기
             Methodology: 방법론
