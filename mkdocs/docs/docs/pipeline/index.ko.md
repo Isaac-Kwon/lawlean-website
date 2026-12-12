@@ -1,3 +1,7 @@
+---
+description: "법령·행정규칙·자치법규·판례를 다루는 Lawlean 파이프라인의 단계, 스크립트, 산출물."
+---
+
 # 파이프라인 개요
 
 Lawlean 은 legalize-kr 계열의 네 코퍼스를 다룹니다: **법령**(legalize-kr), **행정규칙**(admrule-kr), **자치법규**(ordinance-kr), **판례**(precedent-kr). 여기에 legalize-kr 의 git 이력에서 꺼낸 **법령 옛 판본**이 더해집니다.

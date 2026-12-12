@@ -1,3 +1,7 @@
+---
+description: "Stage 2: the graph of references, delegations, mutatis mutandis applications, annexes and defined terms, built by rule."
+---
+
 # Stage 2: Name & reference graph
 
 `scripts/02_build_graph.py --out out [--aliases aliases.json]`

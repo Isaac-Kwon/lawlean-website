@@ -1,3 +1,7 @@
+---
+description: "Stage 5: compile the generated Lean declarations, accept what builds and send errors back for another attempt."
+---
+
 # Stage 5: Lean compilation
 
 `scripts/05_lean_check.py --out out --lean-root lean --law L011357` (run on a machine with Lean)

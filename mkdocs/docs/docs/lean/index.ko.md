@@ -1,3 +1,7 @@
+---
+description: "Lawlean 이 함께 쓰는 Lean 타입: 법령 단위, 술어, 규범, 2층 설계, 이름 규칙."
+---
+
 # Lean 설계
 
 공통 타입은 `lean/Lawlean/Core.lean` 에 있습니다.

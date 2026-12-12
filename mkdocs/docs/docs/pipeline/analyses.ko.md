@@ -1,3 +1,7 @@
+---
+description: "3단계: 끊긴 참조, 위임 공백, 용어 충돌처럼 관계도만으로 찾는 검토 후보. 법령 5,786건 대상."
+---
+
 # 3단계: 정합성 분석
 
 `scripts/03_analyses.py --out out [--today 2026-12-09]` → `out/analysis/`

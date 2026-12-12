@@ -1,3 +1,7 @@
+---
+description: "A hand-written Lean reading of Article 15(1)-(3) of the Personal Information Protection Act and Article 14-2 of its Enforcement Decree."
+---
+
 # Example — Personal Information Protection Act, Article 15
 
 `lean/Lawlean/Examples/PIPA_A15_Reading.lean` is a hand-written reading of Article 15(1) to (3) and of Article 14-2 of the Enforcement Decree, to which paragraph 3 delegates. It compiles in the Lawlean library, and a test compares every statute text it quotes (`Source`) with the pinned corpus. It also shows the shape that generated Lean aims at: `Sym.NormB` norms built from small shared elements, so that the paragraphs are linked by the same symbols.

@@ -1,3 +1,7 @@
+---
+description: "Conflicts and meta-rules, changes over time, borrowed and deemed provisions, delegation and periods: what is particular to statutes."
+---
+
 # Law-specific problems
 
 Statutes are more than a list of rules: they conflict and get resolved by meta-rules, change over time, borrow each other's provisions, deem and presume, delegate within limits, count periods in particular ways, and can be struck down by the Constitutional Court. This page covers how Lawlean handles each of these.

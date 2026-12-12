@@ -1,3 +1,7 @@
+---
+description: "A catalogue of 33 defect classes a statute corpus can have, and the closure of everything linked to one term, article, actor or act."
+---
+
 # Defect checks and concept closure
 
 This page describes the verification step that runs after the symbolic IR run (`scripts/13_sym_run.py`). It has two parts:

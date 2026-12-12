@@ -1,3 +1,7 @@
+---
+description: "Rules for what is deterministic, an LLM only for interpretation, Lean for checking: how Lawlean is designed and quality-controlled."
+---
+
 # Methodology
 
 ## In one line

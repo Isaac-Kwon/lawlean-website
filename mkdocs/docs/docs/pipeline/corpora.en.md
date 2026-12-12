@@ -1,3 +1,7 @@
+---
+description: "Enumeration and reference graphs for administrative rules, local ordinances, court decisions and former statute editions."
+---
+
 # Other corpora: administrative rules, local ordinances, case law
 
 Stages 1b, 2a, 2b and 2c extend enumeration and the reference graph beyond statutes. They are all rule-based.

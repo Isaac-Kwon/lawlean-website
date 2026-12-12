@@ -1,3 +1,7 @@
+---
+description: "How to measure LLM server throughput and model accuracy on real statute prompts before running the whole corpus."
+---
+
 # LLM speed & accuracy
 
 The full corpus means hundreds of thousands of LLM calls, so the server's **total throughput** decides how long a run takes, and the model's **accuracy** decides whether the run is worth it. `scripts/bench_llm.py` measures both on real prompts from pilot laws.

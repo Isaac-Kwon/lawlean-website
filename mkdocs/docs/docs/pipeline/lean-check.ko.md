@@ -1,3 +1,7 @@
+---
+description: "5단계: 생성한 Lean 선언을 컴파일해 통과한 것은 받고, 오류는 다시 시도하게 돌려보냅니다."
+---
+
 # 5단계: Lean 컴파일
 
 `scripts/05_lean_check.py --out out --lean-root lean --law L011357` (Lean 이 설치된 머신에서 실행)

@@ -1,3 +1,7 @@
+---
+description: "A local app to browse references between statutes, rules, ordinances and decisions, with defined terms, LLM results and Lean code side by side."
+---
+
 # Viewer & visualization
 
 ## Viewer

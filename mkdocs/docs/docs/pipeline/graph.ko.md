@@ -1,3 +1,7 @@
+---
+description: "2단계: 참조, 위임, 준용, 별표, 정의어의 관계도를 규칙으로 만듭니다."
+---
+
 # 2단계: 이름·참조 관계도
 
 `scripts/02_build_graph.py --out out [--aliases aliases.json]`

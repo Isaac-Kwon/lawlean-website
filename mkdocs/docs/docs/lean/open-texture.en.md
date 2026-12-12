@@ -1,3 +1,7 @@
+---
+description: "How Lean handles open expressions such as justifiable grounds or without delay: opaque predicates, thresholds, interpretation sets and verdicts."
+---
+
 # Open texture & case law
 
 Expressions such as "justifiable grounds" (정당한 사유), "without delay" (지체 없이), "a reasonable period" (상당한 기간) or "where deemed necessary" (필요하다고 인정하는) leave the decision to courts and agencies. Lawlean neither fills them in nor ignores them; it handles them in four layers, all defined in `Core.lean`.

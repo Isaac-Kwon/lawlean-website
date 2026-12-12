@@ -1,3 +1,7 @@
+---
+description: "Requirements and commands to run the Lawlean pipeline: rule-based stages, the LLM stage, the Lean stage, tests and the viewer."
+---
+
 # Getting started
 
 ## Requirements

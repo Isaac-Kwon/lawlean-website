@@ -1,3 +1,7 @@
+---
+description: "Documentation for Lawlean, a staged pipeline that turns current Korean statutes into logic a machine can check in Lean 4."
+---
+
 # Lawlean documentation
 
 **Methodology and tools for formalizing Korean statutes in Lean 4.**

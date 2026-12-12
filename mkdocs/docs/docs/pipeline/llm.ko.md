@@ -1,3 +1,7 @@
+---
+description: "4단계: 분류, 참조 확인, 중간 표현, Lean 초안, 충돌 검토, 판례 판시를 맡는 LLM 작업."
+---
+
 # 4단계: LLM 작업
 
 `scripts/04_llm_batch.py --out out --task {classify|refcheck|ir|lean|holding} [--corpus law|admrule|ordinance|precedent] [--law …] [--all] [--articles A15,A17_2] [--shard i/n]`

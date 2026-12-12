@@ -1,3 +1,7 @@
+---
+description: "Stable ASCII IDs for every statutory unit, from law and article down to item, shared by Lean names, file names and DB keys."
+---
+
 # ID scheme
 
 Every statutory unit has a stable ASCII ID. The same ID serves as the Lean name, file name and DB key; the Korean label is kept separately in `label_ko`.

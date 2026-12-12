@@ -1,3 +1,7 @@
+---
+description: "Stage 1: parse the legalize-kr Markdown into laws, articles, paragraphs and items with stable IDs."
+---
+
 # Stage 1: Enumeration
 
 `scripts/01_enumerate.py --repo <legalize-kr> --out out [--only DIR ...]`

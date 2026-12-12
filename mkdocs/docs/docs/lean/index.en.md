@@ -1,3 +1,7 @@
+---
+description: "The shared Lean types of Lawlean: statutory units, predicates, norms, the two-layer design and naming."
+---
+
 # Lean design
 
 The shared types live in `lean/Lawlean/Core.lean`.

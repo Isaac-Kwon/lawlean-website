@@ -1,3 +1,7 @@
+---
+description: "Where Lawlean stands toward Lean analysis of every law: status by area, next steps, known limitations and open decisions."
+---
+
 # Roadmap
 
 ## Goal: Lean analysis of every law

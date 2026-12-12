@@ -1,3 +1,7 @@
+---
+description: "The stages of the Lawlean pipeline, their scripts and outputs, across statutes, administrative rules, ordinances and court decisions."
+---
+
 # Pipeline overview
 
 Lawlean covers four corpora from the legalize-kr family: **statutes** (legalize-kr), **administrative rules** (admrule-kr), **local ordinances and rules** (ordinance-kr) and **court decisions** (precedent-kr), plus **former editions** of statutes taken from legalize-kr's git history.

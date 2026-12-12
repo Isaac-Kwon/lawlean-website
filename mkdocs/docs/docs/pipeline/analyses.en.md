@@ -1,3 +1,7 @@
+---
+description: "Stage 3: review candidates found from the graph alone, such as broken references, delegation gaps and term clashes, across 5,786 laws."
+---
+
 # Stage 3: Consistency analyses
 
 `scripts/03_analyses.py --out out [--today 2026-12-09]` → `out/analysis/`

@@ -1,3 +1,7 @@
+---
+description: "1단계: legalize-kr 마크다운을 읽어 법령·조·항·호·목을 ID 와 함께 열거합니다."
+---
+
 # 1단계: 열거
 
 `scripts/01_enumerate.py --repo <legalize-kr> --out out [--only 디렉터리명 ...]`

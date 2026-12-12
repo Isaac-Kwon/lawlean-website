@@ -1,3 +1,7 @@
+---
+description: "Stage 4: LLM tasks for classification, reference checks, intermediate representation, Lean drafts, conflicts and case-law holdings."
+---
+
 # Stage 4: LLM tasks
 
 `scripts/04_llm_batch.py --out out --task {classify|refcheck|ir|lean|holding} [--corpus law|admrule|ordinance|precedent] [--law …] [--all] [--articles A15,A17_2] [--shard i/n]`
