@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import body from "../fragments/en/analysis.html?raw";
+import { fill } from "../site";
+---
+<Base
+  lang="en"
+  page="analysis/"
+  title="Analysis · Lawlean"
+  ogTitle="5,786 Korean statutes, analysed by rule · Lawlean"
+  description="What rule-based analysis of the whole Korean statute corpus reveals: citation graph, cycles, consistency findings, open texture, and model accuracy."
+>
+  <Fragment set:html={fill(body, "en")} />
+</Base>
+
+<script>
+  import "../scripts/dep.js";
+</script>

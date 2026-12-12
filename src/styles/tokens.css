@@ -1,0 +1,46 @@
+/* Design tokens. Every colour is a role; light and dark only redefine the roles. */
+:root {
+  --paper: #fbfaf7;
+  --surface: #f2f0ea;
+  --ink: #1c1b18;
+  --ink-soft: #5a574f;
+  --rule: #dedacf;
+  --rule-strong: #a9a498;
+  --link: #1f3f7a;
+  --code-keyword: #6b2f6b;
+  --code-string: #2f5d3a;
+  --bar: #4a5568;
+  /* data categories of the dependency strips */
+  --cat-ext: #3f51b5;
+  --cat-implicit: #b45309;
+  --cat-deleg: #0f766e;
+  --cat-vanished: #b91c1c;
+
+  --font-text: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, var(--font-text);
+  --font-code: "JetBrains Mono", D2Coding, ui-monospace, Consolas, monospace;
+
+  --measure: 42rem;
+  --page: 68rem;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+}
+:root:lang(ko) { --font-display: var(--font-text); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16161a;
+    --surface: #1f1f25;
+    --ink: #e8e6df;
+    --ink-soft: #a8a59b;
+    --rule: #33333b;
+    --rule-strong: #62626c;
+    --link: #9db8ee;
+    --code-keyword: #d7a6d7;
+    --code-string: #9fcfaa;
+    --bar: #94a3b8;
+    --cat-ext: #8c9bf0;
+    --cat-implicit: #f0b44c;
+    --cat-deleg: #3cc7b4;
+    --cat-vanished: #f87171;
+  }
+}
