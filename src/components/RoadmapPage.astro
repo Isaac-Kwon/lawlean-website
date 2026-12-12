@@ -1,46 +1,56 @@
 ---
-import RoadmapMap from "./RoadmapMap.astro";
-import { roadmap, statusNames, trackStatus } from "../data/roadmap";
+import RoadmapChart from "./RoadmapChart.astro";
+import { column, items, roadmap, statusNames, type Status } from "../data/roadmap";
 import type { Lang } from "../site";
+import "../styles/roadmap.css";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
-  en: { eyebrow: "Roadmap", h1: "One trunk,", h2: "many branches",
-    lede: "The analysis pipeline is the trunk. The tools that grow from it are worth having on their own, even if formalizing every statute is never finished.",
-    trunk: "The trunk: analysis", tracks: "The branches: tools", as: "Status as of" },
-  ko: { eyebrow: "로드맵", h1: "줄기 하나,", h2: "여러 갈래",
-    lede: "분석 파이프라인이 줄기입니다. 거기서 자라는 도구는 모든 법령의 형식화가 끝나지 않더라도 그 자체로 쓸모가 있습니다.",
-    trunk: "줄기: 분석", tracks: "갈래: 도구", as: "상태 기준일" },
+  en: { h1: "Roadmap", lede: "Columns are stages of work, not dates.", as: "Status as of", all: "all", status: "Filter by status", track: "Filter by track", every: "All tracks", waits: "waiting on a key, review or publication", list: "All items", needs: "Builds on", waitsFor: "Waiting for" },
+  ko: { h1: "로드맵", lede: "가로축은 날짜가 아니라 작업 단계입니다.", as: "상태 기준일", all: "전체", status: "상태로 거르기", track: "갈래로 거르기", every: "모든 갈래", waits: "키, 검토, 공개를 기다림", list: "전체 항목", needs: "바탕", waitsFor: "기다리는 것" },
 }[lang];
+const statuses: Status[] = ["done", "doing", "planned"];
+const name = (id: string) => items.find((i) => i.id === id)!.name[lang];
 ---
-<section class="lx-hero">
-  <div class="lx-hero-in lx-one">
-    <div>
-      <p class="lx-eyebrow">{t.eyebrow}</p>
-      <h1 class="lx-title">{t.h1}<br /><span class="lx-soft">{t.h2}</span></h1>
-      <p class="lx-lede">{t.lede}</p>
-      <p class="lx-note">{t.as} {roadmap.updated}</p>
+<section class="gt-page">
+  <div class="gt-head">
+    <h1>{t.h1}</h1>
+    <p>{t.lede} {t.as} {roadmap.updated}.</p>
+  </div>
+  <div class="gt-bar">
+    <ul class="gt-legend">
+      {statuses.map((s) => <li><i class={`rm-dot ${s}`} aria-hidden="true"></i>{statusNames[s][lang]}</li>)}
+      <li><i class="gt-wait" aria-hidden="true"></i>{t.waits}</li>
+    </ul>
+    <div class="gt-filters" hidden>
+      <div role="group" aria-label={t.status}>
+        <button type="button" data-status="" aria-pressed="true">{t.all}</button>
+        {statuses.map((s) => <button type="button" data-status={s} aria-pressed="false">{statusNames[s][lang]}</button>)}
+      </div>
+      <select aria-label={t.track}>
+        <option value="">{t.every}</option>
+        {roadmap.tracks.map((tr) => <option value={tr.id}>{tr.name[lang]}</option>)}
+      </select>
     </div>
   </div>
+  <RoadmapChart lang={lang} />
 </section>
-<section class="lx-section"><RoadmapMap lang={lang} /></section>
-<section class="lx-section" id="trunk">
-  <h2 class="lx-h2">{t.trunk}</h2>
-  <ol class="rm-list">
-    {roadmap.trunk.map((i) => (
-      <li><h3>{i.name[lang]}</h3><span><i class={`rm-dot ${i.status}`} aria-hidden="true"></i>{statusNames[i.status][lang]}</span><p>{i.gives[lang]}</p></li>
-    ))}
-  </ol>
-</section>
-<section class="lx-section" id="tracks">
-  <h2 class="lx-h2">{t.tracks}</h2>
+<section class="gt-page gt-list">
+  <h2>{t.list}</h2>
   {roadmap.tracks.map((track) => (
-    <div class="rm-track" id={`track-${track.id}`}>
-      <h3><i class={`rm-dot ${trackStatus(track)}`} aria-hidden="true"></i>{track.name[lang]}</h3>
-      <ul class="rm-list">
-        {track.items.map((i) => (
-          <li><h4>{i.name[lang]}</h4><span><i class={`rm-dot ${i.status}`} aria-hidden="true"></i>{statusNames[i.status][lang]}</span><p>{i.gives[lang]}</p></li>
+    <div id={`track-${track.id}`}>
+      <h3>{track.name[lang]}</h3>
+      <ul>
+        {[...track.items].sort((a, b) => column(a.stage) - column(b.stage)).map((i) => (
+          <li id={`item-${i.id}`}>
+            <h4>{i.name[lang]}</h4>
+            <span><i class={`rm-dot ${i.status}`} aria-hidden="true"></i>{statusNames[i.status][lang]} · {roadmap.stages[column(i.stage)].name[lang]}</span>
+            <p>{i.what[lang]} {i.why[lang]}
+              {i.waits && <small>{t.waitsFor}: {i.waits[lang]}</small>}
+              {i.needs && <small>{t.needs}: {i.needs.map(name).join(", ")}</small>}
+            </p>
+          </li>
         ))}
       </ul>
     </div>
