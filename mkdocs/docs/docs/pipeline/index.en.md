@@ -74,7 +74,7 @@ lawlean/    parse.py           Markdown parser
             log.py             verbosity levels and progress bars
 scripts/    01 … 07, bench_llm.py, run_all.sh, run_rules.sh, run_llm_all.sh
 prompts/    system_base.md + task_*.md + schemas/*.json
-lean/       Lawlean/Core.lean, Lawlean/Legal.lean, Examples/PIPA_A15.lean, Examples/Precedent_Template.lean
+lean/       Lawlean/Core.lean, Lawlean/Legal.lean, Examples/PIPA_A15_Reading.lean, Examples/Precedent_Template.lean
 viewer/     indexer/build_index.py, app/ (Electron + web server)
 server/     Ollama tuning and vLLM launch scripts
 gold/       human-labelled answers for bench_llm

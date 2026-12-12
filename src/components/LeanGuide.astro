@@ -1,6 +1,5 @@
 ---
-import { decl } from "../data/fixture";
-import consent from "../data/consent.lean?raw";
+import { declText } from "../../scripts/article15.mjs";
 import { pageUrl, type Lang } from "../site";
 
 interface Props { lang: Lang }
@@ -8,13 +7,12 @@ const { lang } = Astro.props;
 const en = lang === "en";
 const L = (a: string, b: string) => (en ? a : b);
 
-const n1 = decl("A15.P1.N1");
-const n2 = decl("A15.P1.N2");
-const slice = (from: string, to: string) => {
-  const a = n1.findIndex((l) => l.includes(from));
-  const b = n1.findIndex((l) => l.includes(to));
-  if (a < 0 || b < a) throw new Error(`lean guide: ${from} … ${to} not found`);
-  return n1.slice(a, b + 1).join("\n");
+// Every block below is copied from the hand-written, compiled PIPA_A15_Reading.lean (scripts/article15.mjs).
+const collect = declText("A15.P1.collect").split("\n");
+const line = (prefix: string) => {
+  const a = collect.findIndex((l) => l.trimStart().startsWith(prefix));
+  if (a < 0) throw new Error(`lean guide: ${prefix} not found`);
+  return collect[a];
 };
 
 const symbols: [string, string, string][] = [
@@ -22,21 +20,22 @@ const symbols: [string, string, string][] = [
   [":", "“has type”: what kind of thing this is.", "‘~의 종류이다’. 타입을 적습니다."],
   [":=", "“is defined as”.", "‘~로 정의한다’."],
   ["{ f := v, … }", "A record: a form with named fields, filled in.", "이름 붙은 칸을 채운 서식(레코드)입니다."],
-  ["fun w (x, i) => …", "A function: given a situation w, a person x and information i, …", "함수입니다. 상황 w, 사람 x, 정보 i가 주어지면 …"],
+  ["fun w (x, i, c) => …", "A function: given a situation w, a controller x, information i and an act c, …", "함수입니다. 상황 w, 처리자 x, 정보 i, 행위 c가 주어지면 …"],
   ["_", "A value that is given but not used.", "주어지지만 쓰지 않는 값입니다."],
   ["P w x", "P holds of x in situation w. Arguments follow without brackets or commas.", "상황 w에서 x가 P이다. 괄호와 쉼표 없이 인자를 나열합니다."],
   ["∧", "and", "그리고"],
   ["∨", "or", "또는"],
   ["¬", "not", "아니다"],
   ["→", "if … then …", "~이면 ~이다"],
-  ["∃ y : Entity, …", "There is some y such that …", "…을 만족하는 y가 있다."],
+  ["∃ y, …", "There is some y such that …", "…을 만족하는 y가 있다."],
   ["∀ y, …", "For every y, …", "모든 y에 대해 …"],
   ["«개인정보»", "A name written in Korean. The « » let a name hold any characters.", "한국어 이름입니다. « » 안에는 어떤 글자든 이름으로 쓸 수 있습니다."],
   [".permission", "One value from a fixed list: here, the kind of norm.", "정해진 목록의 값 하나입니다. 여기서는 규범의 종류입니다."],
   ["opaque", "Declared but not defined: Lean knows the name and its type, nothing more.", "선언만 하고 정의하지 않습니다. 이름과 타입만 압니다."],
   ["theorem t (h : P) : Q := proof", "From the assumption h, Q follows, and here is the proof that Lean checks.", "가정 h에서 Q가 나오며, 뒤에 적은 증명을 Lean이 검사합니다."],
   ["⟨a, b, …⟩", "Puts the pieces of evidence together.", "증거 조각을 하나로 묶습니다."],
-  ["--  and  /-- … -/  and  --|", "Comments for readers. Lean ignores them.", "사람이 읽는 주석입니다. Lean은 무시합니다."],
+  ["Or.inl h", "Evidence for the left side of an ∨.", "∨의 왼쪽이 성립한다는 증거입니다."],
+  ["--  and  /-- … -/", "Comments for readers. Lean ignores them.", "사람이 읽는 주석입니다. Lean은 무시합니다."],
 ];
 ---
 <section class="lx-hero">
@@ -72,39 +71,39 @@ const symbols: [string, string, string][] = [
 
   <div class="lg-step">
     <h3>{L("1. The name and the kind of rule", "1. 이름과 규범의 종류")}</h3>
-    <pre class="lx-code"><code>{slice("def A15.P1.N1", "kind :=")}</code></pre>
-    <p>{L("The name carries the provision: Article 15, paragraph 1, first norm. NormB is a form for a norm, and (Entity × Entity) says it is about a pair: a controller x and a piece of information i. “May” makes it a permission.",
-      "이름에 조문이 담겨 있습니다. 제15조 제1항의 첫 번째 규범입니다. NormB는 규범 서식이고, (Entity × Entity)는 개인정보처리자 x와 정보 i, 두 대상에 관한 규범이라는 뜻입니다. ‘할 수 있다’는 허용입니다.")}</p>
+    <pre class="lx-code"><code>{collect.slice(0, 3).join("\n")}</code></pre>
+    <p>{L("The name carries the provision: Article 15, paragraph 1, the permission to collect. NormB is a form for a norm, and (Entity × Entity × Entity) says it is about three things: a controller x, a piece of information i and an act c. “May” makes it a permission.",
+      "이름에 조문이 담겨 있습니다. 제15조 제1항의 수집 허용입니다. NormB는 규범 서식이고, (Entity × Entity × Entity)는 처리자 x, 정보 i, 행위 c 세 가지에 관한 규범이라는 뜻입니다. ‘할 수 있다’는 허용입니다.")}</p>
   </div>
   <div class="lg-step">
     <h3>{L("2. Who", "2. 누구")}</h3>
-    <pre class="lx-code"><code>{slice("subject :=", "subject :=")}</code></pre>
+    <pre class="lx-code"><code>{line("subject :=")}</code></pre>
     <p>{L("Read it as: in situation w, x is a personal information controller. That word is defined in Article 2, so Lean refers to the definition instead of repeating it.",
       "‘상황 w에서 x는 개인정보처리자이다’로 읽습니다. 제2조에 정의된 말이라서 정의를 다시 쓰지 않고 이름으로 가리킵니다.")}</p>
   </div>
   <div class="lg-step">
     <h3>{L("3. When: seven items, joined by ∨", "3. 언제: 일곱 개 호를 ∨로 잇기")}</h3>
-    <pre class="lx-code"><code>{slice("cond :=", "P1.I7")}</code></pre>
-    <p>{L("The condition first says that i is personal information. “Any one of the following” then becomes a chain of ∨. Item 1 says there is a person y and a consent d: y is the data subject of i, and d goes from y to x about i. Items 5 to 7 use words such as “urgent” or “legitimate” that the law does not define. Lean stores the phrase as evaluative2 and does not decide what it means.",
-      "조건은 먼저 i가 개인정보라고 말합니다. ‘어느 하나’는 ∨의 연결이 됩니다. 제1호는 사람 y와 동의 d가 있다고 말합니다. y는 정보 i의 정보주체이고, d는 y가 x에게 i에 관해 한 것입니다. 제5호부터 제7호의 ‘긴급히’, ‘정당한’ 같은 말은 법이 뜻을 정하지 않았습니다. Lean은 evaluative2에 문구를 담아 두고 뜻을 정하지 않습니다.")}</p>
+    <pre class="lx-code"><code>{line("cond :=") + "\n\n" + declText("A15.P1.ground", "A15.P1.I1")}</code></pre>
+    <p>{L("The condition says that i is personal information and that one of the grounds holds. “Any one of the following” becomes a chain of ∨. Item 1 reads: the information has a data subject, and from every data subject y the controller received a consent d to the collection c. Whether a consent counts at all is decided by rules outside this article, so «동의유효» stays open.",
+      "조건은 i가 개인정보이고 근거 중 하나가 성립한다고 말합니다. ‘어느 하나’는 ∨의 연결이 됩니다. 제1호는 이렇게 읽습니다. 그 정보에는 정보주체가 있고, 처리자는 정보주체 y 모두에게서 수집 c에 대한 동의 d를 받았다. 동의가 유효한지는 이 조문 밖의 규칙이 정하므로 «동의유효»는 열어 둡니다.")}</p>
   </div>
   <div class="lg-step">
     <h3>{L("4. What may be done, and to what", "4. 무엇에 대해 무엇을")}</h3>
-    <pre class="lx-code"><code>{n1.slice(n1.findIndex((l) => l.includes("act :="))).join("\n")}</code></pre>
-    <p>{L("There is an act e, it is a collection, x does it, and it is done to i, the personal information named in the condition. Without the object the sentence would permit “collecting” anything at all. An earlier hand-written Lean version of this provision did exactly that.",
-      "행위 e가 있고, e는 수집이며, x가 하고, 대상은 조건에서 개인정보라고 한 i입니다. 목적어가 없으면 무엇이든 ‘수집’할 수 있다는 말이 됩니다. 이 조문의 이전 손작성 Lean이 그랬습니다.")}</p>
+    <pre class="lx-code"><code>{line("act :=")}</code></pre>
+    <p>{L("The act c is a collection, x does it, and it is done to i, the personal information named in the condition. Without the object the sentence would permit “collecting” anything at all. An earlier hand-written sketch of this provision did exactly that, and the tests keep it as an example of what to avoid.",
+      "행위 c는 수집이며, x가 하고, 대상은 조건에서 개인정보라고 한 i입니다. 목적어가 없으면 무엇이든 ‘수집’할 수 있다는 말이 됩니다. 이 조문의 이전 손작성 스케치가 그랬고, 테스트는 그것을 피해야 할 예로 보관합니다.")}</p>
   </div>
   <div class="lg-step">
     <h3>{L("5. The second half of the sentence", "5. 문장의 뒷부분")}</h3>
-    <pre class="lx-code"><code>{n2.join("\n")}</code></pre>
-    <p>{L("Use is a second permission with its own condition: the information was collected by x. The limit “within the purpose of collection” is a symbol with no definition. It is also a simplification: the statute means lawfully collected.",
-      "이용은 조건이 따로 있는 두 번째 허용입니다. x가 그 정보를 수집했어야 합니다. ‘수집 목적의 범위’는 정의 없는 기호입니다. 조건은 단순화한 것입니다. 조문의 뜻은 적법하게 수집한 경우입니다.")}</p>
+    <pre class="lx-code"><code>{declText("A15.P1.use")}</code></pre>
+    <p>{L("Use is a second permission. Its condition repeats the ground and adds that x collected i by the act c. “Within the range of that purpose” is taken apart: c has a purpose p, p sets a range s, and the use e lies inside s.",
+      "이용은 두 번째 허용입니다. 조건은 같은 근거에 더해, x가 행위 c로 i를 수집했다고 말합니다. ‘그 수집 목적의 범위에서’는 나누어 적습니다. c에는 목적 p가 있고, p가 범위 s를 정하며, 이용 e는 s 안에 있습니다.")}</p>
   </div>
   <div class="lg-step">
     <h3>{L("6. A first proof", "6. 첫 번째 증명")}</h3>
-    <pre class="lx-code"><code>{consent.trim()}</code></pre>
-    <p>{L("This theorem was written by hand for this page. It says: if i is personal information and its data subject y has consented, the condition of the first norm holds. The proof is one line. Or.inl picks the left side of the first ∨ (item 1), and ⟨y, d, …⟩ hands over the pieces. If a hypothesis were missing, Lean would reject it.",
-      "이 페이지를 위해 손으로 쓴 정리입니다. i가 개인정보이고 정보주체 y의 동의가 있으면 첫 번째 규범의 조건이 성립합니다. 증명은 한 줄입니다. Or.inl은 첫 ∨의 왼쪽(제1호)을 고르고, ⟨y, d, …⟩는 필요한 조각을 넘깁니다. 가정이 하나라도 빠지면 Lean이 받아들이지 않습니다.")}</p>
+    <pre class="lx-code"><code>{declText("A15.P1.consent_licenses")}</code></pre>
+    <p>{L("If x is a controller, i is personal information, x collected i by c, and item 1 holds, then the collection is licensed. The proof hands over the pieces: the kind is a permission (Or.inl rfl), x is a controller, i is personal information, item 1 is the left side of the first ∨ (Or.inl h1), nothing exempts it, and the act took place. If a hypothesis were missing, Lean would reject it.",
+      "x가 처리자이고, i가 개인정보이며, x가 c로 i를 수집했고, 제1호가 성립하면 그 수집은 허용됩니다. 증명은 조각을 넘깁니다. 종류는 허용이고(Or.inl rfl), x는 처리자, i는 개인정보, 제1호는 첫 ∨의 왼쪽이며(Or.inl h1), 면제가 없고, 행위가 있었습니다. 가정이 하나라도 빠지면 Lean이 받아들이지 않습니다.")}</p>
   </div>
-  <p class="lx-note">{L("The declarations are generator output; statute comments are omitted. ", "선언은 프로그램이 생성한 것이며 조문 주석은 생략했습니다. ")}<a href={pageUrl(lang, "showcase/") + "#provision"}>{L("Point through it phrase by phrase →", "문구별로 짚어 보기 →")}</a></p>
+  <p class="lx-note">{L("The blocks are copied from the hand-written file PIPA_A15_Reading.lean, which compiles in the Lawlean library. ", "코드는 Lawlean 라이브러리에서 컴파일되는 손작성 파일 PIPA_A15_Reading.lean에서 그대로 가져왔습니다. ")}<a href={pageUrl(lang, "showcase/")}>{L("Compare it word by word →", "낱말별로 맞춰 보기 →")}</a></p>
 </section>

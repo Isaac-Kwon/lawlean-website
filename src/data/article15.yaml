@@ -1,0 +1,249 @@
+# Word-by-word links between 개인정보 보호법 제15조 ①②③ (with 시행령 제14조의2) and its hand-written Lean.
+#
+# Lean source: mkdocs/snippets/lean/Lawlean/Examples/PIPA_A15_Reading.lean (copied from lawlean by
+# `npm run sync:snippets`). scripts/article15.mjs renders this file and fails the build when
+#   - a unit's text with the markup removed differs from the `Source` literal of that unit in the Lean file
+#     (lawlean tests those literals against the pinned corpus), or
+#   - a key or declaration named here is missing from the Lean file, or
+#   - a «name» in the shown Lean has no element below.
+#
+# Markup in `text`:
+#   [words|key key2]  words shown by these elements (keys of `elements`)
+#   {words|note}      words with no counterpart in the Lean (note: key of `notes`)
+#   plain words       carried by the structure only (case endings, ∧ / ∨, variables)
+
+units:
+  - id: L011357.A15.P1
+    label: "①"
+    code: [A15.P1.ground, A15.P1.collect, A15.P1.use]
+    text: |-
+      [개인정보처리자|개인정보처리자]는 [다음 각 호의 어느 하나에 해당하는 경우|A15.P1.ground]에는 [개인정보|개인정보][를|대상] [수집|수집]할 [수 있으며|permission] [그 수집|수집함] [목적|목적 목적의][의|기준] [범위|범위][에서|범위안] [이용|이용]할 [수 있다|permission].
+  - id: L011357.A15.P1.I1
+    label: "1."
+    code: [A15.P1.I1]
+    text: |-
+      [정보주체|정보주체][의 동의를 받은|동의받음] 경우
+  - id: L011357.A15.P1.I2
+    label: "2."
+    code: [A15.P1.I2]
+    text: |-
+      [법률|법률][에|속함] [특별한|특별한] [규정|규정]이 [있거나|정함] [법령|법령][상|정함] [의무|의무]를 [준수|준수]하기 [위하여 불가피한|불가피] 경우
+  - id: L011357.A15.P1.I3
+    label: "3."
+    code: [A15.P1.I3]
+    text: |-
+      [공공기관|공공기관]이 [법령 등|법령등]에서 [정하는|정함] [소관|귀속] [업무|업무][의|대상] [수행|수행]을 [위하여 불가피한|불가피] 경우
+  - id: L011357.A15.P1.I4
+    label: "4."
+    code: [A15.P1.I4]
+    text: |-
+      [정보주체|정보주체][와 체결한|당사자] [계약|계약]을 [이행|이행]하거나 [계약|계약]을 [체결|체결]하는 [과정|과정]에서 [정보주체|정보주체][의|행위자] [요청|요청]에 [따른|내용] [조치|조치]를 [이행|행위자]하기 [위하여 필요한|필요] 경우
+  - id: L011357.A15.P1.I5
+    label: "5."
+    code: [A15.P1.I5]
+    text: |-
+      [명백히|명백히] [정보주체|정보주체] 또는 [제3자|제3자][의|귀속] [급박한|급박한] [생명|생명], [신체|신체], [재산|재산][의|관한] [이익|이익]을 [위하여 필요|필요]하다고 {인정되는|judge} 경우
+  - id: L011357.A15.P1.I6
+    label: "6."
+    code: [A15.P1.I6.main, A15.P1.I6.proviso, A15.P1.I6]
+    text: |-
+      [개인정보처리자|개인정보처리자][의|귀속] [정당한|정당한] [이익|이익]을 [달성|달성]하기 [위하여 필요한|필요] 경우로서 [명백하게|명백히] [정보주체|정보주체][의|귀속] [권리|권리]보다 [우선하는|우선] 경우. [이 경우|A15.P1.I6.proviso] [개인정보처리자|개인정보처리자][의|귀속] [정당한|정당한] [이익|이익]과 [상당한|상당한] [관련|관련]이 있고 [합리적인|합리적] [범위|범위]를 [초과하지 아니하는|범위안] 경우에 [한한다|A15.P1.I6.proviso].
+  - id: L011357.A15.P1.I7
+    label: "7."
+    code: [A15.P1.I7, A15.reading.publicHealth]
+    text: |-
+      [공중위생 등|공중위생 A15.reading.publicHealth] [공공|공공][의|귀속] [안전|안전]과 [안녕|안녕]을 [위하여 긴급히 필요한|긴급히 필요] 경우
+  - id: L011357.A15.P2
+    label: "②"
+    code: [A15.P2.matter, A15.P2.inform, A15.P2.onChange]
+    text: |-
+      [개인정보처리자|개인정보처리자]는 [제1항제1호에 따른 동의를 받을|동의받음] [때|때]에는 [다음 각 호의 사항|A15.P2.matter]을 [정보주체|정보주체]에게 [알려야 한다|알렸음 obligation]. [다음 각 호의 어느 하나의 사항|A15.P2.matter]을 [변경|변경]하는 경우에도 [이를|변경] [알리고|알렸음] [동의를 받아야 한다|동의받음 obligation].
+  - id: L011357.A15.P2.I1
+    label: "1."
+    code: [A15.P2.I1]
+    text: |-
+      개인정보의 [수집|목적의]{ㆍ이용|usePurpose} [목적|목적]
+  - id: L011357.A15.P2.I2
+    label: "2."
+    code: [A15.P2.I2]
+    text: |-
+      수집하려는 개인정보[의|항목의] [항목|항목]
+  - id: L011357.A15.P2.I3
+    label: "3."
+    code: [A15.P2.I3]
+    text: |-
+      개인정보의 [보유|보유] 및 [이용|이용] [기간|기간 동안]
+  - id: L011357.A15.P2.I4
+    label: "4."
+    code: [A15.P2.I4.refusal, A15.P2.I4.detriment]
+    text: |-
+      동의를 [거부|거부][할|내용] [권리|권리]가 있다는 사실 및 동의 [거부|거부]에 [따른|결과] [불이익|불이익]이 있는 경우에는 그 [불이익|불이익]의 {내용|content}
+  - id: L011357.A15.P3
+    label: "③"
+    code: [A15.P3.use, A15.P3.favours|.disadvantage, A15.P3.weighed, A15.P3.delegated, A15.P3.applies_without_consent]
+    text: |-
+      [개인정보처리자|개인정보처리자]는 [당초 수집|수집함] [목적|목적 목적의]과 [합리적으로|합리적] [관련된|관련] [범위|범위][에서|범위안] [정보주체|정보주체]에게 [불이익|불이익]이 [발생|결과]하는지 [여부|.disadvantage], [암호화|암호화] [등|등] {안전성 확보에 필요한|safety} [조치|조치]를 [하였는지|행위자] [여부|.safeguards] [등을 고려하여|고려함 A15.P3.weighed] [대통령령으로 정하는 바에 따라|A15.P3.delegated] [정보주체의 동의 없이|A15.P3.applies_without_consent] [개인정보|개인정보]를 [이용|이용]할 [수 있다|permission].
+  - id: L011468.A14_2.P1
+    label: "시행령 제14조의2 ①"
+    code: [A15.P3.Factor, «고려함»]
+    text: |-
+      [개인정보처리자|개인정보처리자]는 [법 제15조제3항|A15.P3.delegated] {또는 제17조제4항|art17}에 따라 [정보주체의 동의 없이|A15.P3.applies_without_consent] [개인정보|개인정보]를 [이용|이용] {또는 제공(이하 "개인정보의 추가적인 이용 또는 제공"이라 한다)|art17}하려는 경우에는 [다음 각 호의 사항|A15.P3.Factor]을 [고려해야 한다|고려함].
+  - id: L011468.A14_2.P1.I1
+    label: "1."
+    code: [A15.P3.favours|.related]
+    text: |-
+      [당초 수집 목적|목적의]과 [관련성|관련]이 있는지 [여부|.related]
+  - id: L011468.A14_2.P1.I2
+    label: "2."
+    code: [A15.P3.favours|.foreseeable]
+    text: |-
+      {개인정보를 수집한 정황 또는 처리 관행에 비추어 볼 때|basis} 개인정보의 추가적인 [이용|이용] {또는 제공|art17}에 대한 [예측 가능성이 있는지|예측가능] [여부|.foreseeable]
+  - id: L011468.A14_2.P1.I3
+    label: "3."
+    code: [A15.P3.favours|.undueHarm]
+    text: |-
+      [정보주체|정보주체][의|귀속] [이익|이익]을 [부당하게|부당하게] [침해|침해]하는지 [여부|.undueHarm]
+  - id: L011468.A14_2.P1.I4
+    label: "4."
+    code: [A15.P3.favours|.safeguards]
+    text: |-
+      [가명처리|가명처리] 또는 [암호화|암호화] [등|등] {안전성 확보에 필요한|safety} [조치|조치]를 [하였는지|행위자] [여부|.safeguards]
+  - id: L011468.A14_2.P2
+    label: "시행령 제14조의2 ②"
+    code: [Decree.A14_2.P2]
+    text: |-
+      [개인정보처리자|개인정보처리자]는 개인정보의 추가적인 [이용|이용] 또는 [제공|제공]이 [지속적으로|지속적] 발생하는 경우에는 {제1항 각 호의 고려사항에 대한|criteria} [판단 기준|판단기준]을 {법 제30조제1항에 따른|xref} [개인정보 처리방침|처리방침]에 [공개|공개]하고, {법 제31조제1항에 따른|xref} [개인정보 보호책임자|보호책임자]가 {해당 기준에 따라|criteria} 개인정보의 추가적인 이용 또는 제공을 하고 있는지 여부를 [점검|점검][해야 한다|obligation].
+
+groups:
+  defined: { en: "Defined terms and acts (제2조, Examples/SymPIPA.lean)", ko: "정의된 용어와 행위 (제2조, Examples/SymPIPA.lean)" }
+  base: { en: "Shared legal vocabulary (Lawlean.Base)", ko: "공통 법률 어휘 (Lawlean.Base)" }
+  role: { en: "Roles of an event (Lawlean.Sym)", ko: "사건의 역할 (Lawlean.Sym)" }
+  noun: { en: "Things", ko: "대상이 되는 것" }
+  event: { en: "Acts", ko: "행위" }
+  relation: { en: "Relations", ko: "관계" }
+  open: { en: "Open words (meaning kept per unit)", ko: "열린 말 (뜻은 단위마다 따로)" }
+  phrase: { en: "Phrases built from the parts", ko: "부분으로 짠 구절" }
+  norm: { en: "Norms, grounds and readings", ko: "규범, 근거, 읽기" }
+
+# key: { group, ko, en, lean? }  `lean` defaults to «key» for Korean keys and to the key itself otherwise.
+elements:
+  개인정보: { group: defined, ko: "살아 있는 개인에 관한 정보 (제2조제1호).", en: "Information about a living individual (Art. 2(1))." }
+  정보주체: { group: defined, ko: "정보 i 로 알아볼 수 있는 사람. «정보주체» w y i: y 는 i 의 정보주체.", en: "The person the information identifies. «정보주체» w y i: y is the data subject of i." }
+  개인정보처리자: { group: defined, ko: "개인정보를 처리하는 자 (제2조제5호). 모든 규범의 주체.", en: "Whoever processes personal information (Art. 2(5)); the subject of every norm here." }
+  공공기관: { group: defined, ko: "제2조제6호의 공공기관.", en: "A public institution (Art. 2(6))." }
+  수집: { group: defined, ko: "수집 행위. 누가(«행위자») 무엇을(«대상») 모으는지는 역할로 붙인다.", en: "An act of collecting. Who («행위자») and what («대상») are attached as roles." }
+  이용: { group: defined, ko: "이용 행위. ①, ②제3호, ③, 시행령이 같은 기호를 쓴다.", en: "An act of use. ①, ②(3), ③ and the Decree use the same symbol." }
+  제공: { group: defined, ko: "제공 행위. 여기서는 시행령 제14조의2제2항에만 나온다.", en: "An act of providing; here only in Decree Art. 14-2(2)." }
+  알림: { group: defined, ko: "알리는 행위.", en: "An act of informing." }
+  동의: { group: defined, ko: "동의 행위. 동의하는 사람이 «행위자», 동의를 받는 사람이 «상대방».", en: "An act of consent: the one who consents is «행위자», the one who receives it «상대방»." }
+  공개: { group: defined, ko: "공개하는 행위.", en: "An act of making public." }
+
+  권리: { group: base, ko: "권리.", en: "A right." }
+  의무: { group: base, ko: "의무.", en: "A duty." }
+  법령: { group: base, ko: "법령 (법률, 대통령령 등).", en: "A statute or regulation." }
+  법률: { group: base, ko: "법률 (국회가 만든 법).", en: "An Act of the National Assembly." }
+  계약: { group: base, ko: "계약.", en: "A contract." }
+  당사자: { group: base, ko: "«당사자» w x k: x 는 계약 k 의 당사자.", en: "«당사자» w x k: x is a party to contract k." }
+  채무: { group: base, ko: "채무. 계약이 정하고(«정함») 처리자에게 속한다(«귀속»).", en: "An obligation under a contract («정함») owed by the controller («귀속»)." }
+  이행: { group: base, ko: "«이행» w j o: 행위 j 는 채무 o 의 이행.", en: "«이행» w j o: act j performs obligation o." }
+  기간: { group: base, ko: "기간.", en: "A period of time." }
+
+  행위자: { group: role, ko: "행위를 하는 사람 (누가).", en: "Who does the act." }
+  상대방: { group: role, ko: "행위가 향하는 사람 (누구에게, 누구와).", en: "To or with whom the act is done." }
+  대상: { group: role, ko: "행위가 다루는 것 (무엇을).", en: "What the act is about or acts on." }
+  내용: { group: role, ko: "행위나 권리가 담은 것 (무엇을 알리는지, 무엇을 요청하는지).", en: "What an act or right carries: what is told, what is asked." }
+
+  목적: { group: noun, ko: "목적. ①의 이용 범위, ②제1호의 알릴 사항, ③의 당초 목적이 같은 목적 p 다.", en: "A purpose. The same purpose p bounds use in ①, is matter 1 of ②, and is the original purpose in ③." }
+  이익: { group: noun, ko: "이익. 누구의 것인지는 «귀속» 으로 따로 적는다.", en: "An interest; whose it is is stated with «귀속»." }
+  업무: { group: noun, ko: "업무 (공공기관의 소관 업무).", en: "A task (of a public institution)." }
+  규정: { group: noun, ko: "법률 속의 규정.", en: "A provision inside an Act." }
+  조치: { group: noun, ko: "조치. ①제4호의 요청에 따른 조치, ③과 시행령의 안전 조치.", en: "A measure: one asked for (①4) or a safeguard (③, Decree)." }
+  범위: { group: noun, ko: "범위. 무엇이 정하는지(«기준»)와 무엇이 그 안에 있는지(«범위안»)로 쓴다.", en: "A range; what sets it («기준») and what lies inside it («범위안»)." }
+  항목: { group: noun, ko: "개인정보의 항목.", en: "An item of the personal information." }
+  불이익: { group: noun, ko: "불이익. ②제4호와 ③이 같은 기호를 쓴다.", en: "A detriment; ②(4) and ③ use the same symbol." }
+  생명: { group: noun, ko: "생명.", en: "Life." }
+  신체: { group: noun, ko: "신체.", en: "Body." }
+  재산: { group: noun, ko: "재산.", en: "Property." }
+  공공: { group: noun, ko: "공공 (사회 전체).", en: "The public." }
+  안전: { group: noun, ko: "안전.", en: "Safety." }
+  안녕: { group: noun, ko: "안녕.", en: "Well-being (안녕)." }
+  공중위생: { group: noun, ko: "공중위생. 제7호에서 예시로 나온다.", en: "Public health; an example in ①7." }
+  처리방침: { group: noun, ko: "개인정보 처리방침 (법 제30조제1항).", en: "The privacy policy (Art. 30(1))." }
+  보호책임자: { group: noun, ko: "개인정보 보호책임자 (법 제31조제1항).", en: "The privacy officer (Art. 31(1))." }
+  판단기준: { group: noun, ko: "판단 기준.", en: "Criteria for the decision." }
+
+  준수: { group: event, ko: "의무를 지키는 행위.", en: "Complying with a duty." }
+  수행: { group: event, ko: "업무를 수행하는 행위.", en: "Carrying out a task." }
+  체결: { group: event, ko: "계약을 맺는 행위.", en: "Concluding a contract." }
+  요청: { group: event, ko: "요청하는 행위.", en: "A request." }
+  달성: { group: event, ko: "이익을 이루는 행위.", en: "Achieving an interest." }
+  변경: { group: event, ko: "알린 사항을 바꾸는 행위.", en: "Changing a matter that was told." }
+  거부: { group: event, ko: "동의를 거부하는 행위.", en: "Refusing consent." }
+  보유: { group: event, ko: "개인정보를 보유하는 행위.", en: "Keeping the personal information." }
+  점검: { group: event, ko: "점검하는 행위.", en: "Checking." }
+  암호화: { group: event, ko: "암호화 조치.", en: "Encryption as a measure." }
+  가명처리: { group: event, ko: "가명처리 조치.", en: "Pseudonymisation as a measure." }
+
+  귀속: { group: relation, ko: "«귀속» w a b: a 는 b 의 것 (\"~의\", \"소관\").", en: "«귀속» w a b: a belongs to b (Korean \"~의\", \"소관\")." }
+  목적의: { group: relation, ko: "«목적의» w a p: p 는 행위 a 의 목적 (\"수집 목적\").", en: "«목적의» w a p: p is the purpose of act a (\"수집 목적\")." }
+  기준: { group: relation, ko: "«기준» w s z: 범위 s 는 z 가 정한다 (\"목적의 범위\").", en: "«기준» w s z: range s is set by z (\"the range of the purpose\")." }
+  범위안: { group: relation, ko: "«범위안» w a s: 행위 a 가 범위 s 안에 있다 (\"범위에서\", \"초과하지 아니하는\").", en: "«범위안» w a s: act a lies inside range s." }
+  관련: { group: relation, ko: "«관련» w a b: a 는 b 와 관련된다.", en: "«관련» w a b: a is related to b." }
+  관한: { group: relation, ko: "«관한» w a b: a 는 b 에 관한 것 (생명에 관한 이익, 정보에 관한 권리).", en: "«관한» w a b: a concerns b (an interest in life, a right over the information)." }
+  정함: { group: relation, ko: "«정함» w l z: 법령·규정·계약 l 이 z 를 정한다.", en: "«정함» w l z: law, provision or contract l lays down z." }
+  속함: { group: relation, ko: "«속함» w r l: 규정 r 은 법률 l 안에 있다.", en: "«속함» w r l: provision r is part of Act l." }
+  결과: { group: relation, ko: "«결과» w n g: n 은 행위 g 에 따른 결과.", en: "«결과» w n g: n results from act g." }
+  과정: { group: relation, ko: "«과정» w q t: 행위 q 는 행위 t 의 과정에서 일어난다.", en: "«과정» w q t: act q happens in the course of act t." }
+  때: { group: relation, ko: "«때» w e d: 행위 e 는 행위 d 를 할 때 일어난다.", en: "«때» w e d: act e happens when act d is done." }
+  동안: { group: relation, ko: "«동안» w a t: 행위 a 는 기간 t 동안 이어진다.", en: "«동안» w a t: act a lasts for period t." }
+  항목의: { group: relation, ko: "«항목의» w h i: h 는 정보 i 의 항목.", en: "«항목의» w h i: h is an item of information i." }
+  침해: { group: relation, ko: "«침해» w e b: 행위 e 가 이익 b 를 침해한다.", en: "«침해» w e b: act e harms interest b." }
+  동의유효: { group: relation, ko: "동의가 제1항제1호의 동의로 인정됨. 이 조문 밖의 규칙(제22조 등)이 정하므로 열어 둔다.", en: "The consent counts as consent under ①1. Rules outside this Article decide, so it stays open." }
+
+  필요: { group: open, ko: "\"필요한\". 제4호·제5호·제6호·제7호가 같은 말을 쓰지만 뜻은 호마다 따로 둔다.", en: "\"필요한\" (necessary). Items 4, 5, 6 and 7 share the word; its meaning is kept per item." }
+  불가피: { group: open, ko: "\"불가피한\" (제2호, 제3호).", en: "\"불가피한\" (unavoidable), items 2 and 3." }
+  명백히: { group: open, ko: "\"명백히\", \"명백하게\" (제5호, 제6호).", en: "\"명백히\" (clearly), items 5 and 6." }
+  긴급히: { group: open, ko: "\"긴급히\" (제7호).", en: "\"긴급히\" (urgently), item 7." }
+  우선: { group: open, ko: "\"우선하는\": 이익이 권리보다 앞섬.", en: "\"우선하는\": the interest outweighs the right." }
+  상당한: { group: open, ko: "\"상당한\" (관련).", en: "\"상당한\" (substantial) relation." }
+  합리적: { group: open, ko: "\"합리적인\", \"합리적으로\" (①제6호, ③). 단위마다 따로.", en: "\"합리적\" (reasonable), ①6 and ③, kept apart." }
+  부당하게: { group: open, ko: "\"부당하게\" (시행령 제3호).", en: "\"부당하게\" (unduly), Decree item 3." }
+  예측가능: { group: open, ko: "\"예측 가능성이 있는\" (시행령 제2호).", en: "\"예측 가능성\" (foreseeable), Decree item 2." }
+  급박한: { group: open, ko: "\"급박한\" (제5호).", en: "\"급박한\" (imminent), item 5." }
+  정당한: { group: open, ko: "\"정당한\" (제6호).", en: "\"정당한\" (legitimate), item 6." }
+  특별한: { group: open, ko: "\"특별한\" (제2호).", en: "\"특별한\" (specific), item 2." }
+  지속적: { group: open, ko: "\"지속적으로\" (시행령 제2항).", en: "\"지속적으로\" (continuously), Decree ②." }
+  등: { group: open, ko: "\"등\": 목록이 열려 있음. 적힌 것 말고도 더 있을 수 있다.", en: "\"등\" (and the like): the list is open." }
+
+  수집함: { group: phrase, ko: "x 가 행위 c 로 정보 i 를 수집함: «수집» + «행위자» + «대상».", en: "x collects i by act c: «수집» + «행위자» + «대상»." }
+  동의받음: { group: phrase, ko: "x 가 y 에게서 a 에 대한 동의 d 를 받음. ①제1호와 ②가 같은 기호를 쓴다. ③의 조건에는 없다.", en: "x receives consent d from y to a. ①1 and ② use the same symbol; it is not a condition of ③." }
+  알렸음: { group: phrase, ko: "동의 d 를 받을 때 x 가 y 에게 z 를 알림.", en: "x tells y about z when receiving consent d." }
+  법령등: { group: phrase, ko: "\"법령 등\": 법령, 또는 열린 \"등\".", en: "\"법령 등\": a statute, or something like it." }
+  제3자: { group: phrase, ko: "정보주체도 처리자도 아닌 자 (읽기 R6).", en: "Anyone who is neither the data subject nor the controller (reading R6)." }
+
+  permission: { group: norm, lean: ".permission", ko: "\"~할 수 있다\": 허용 규범.", en: "\"may\": a permission." }
+  obligation: { group: norm, lean: ".obligation", ko: "\"~하여야 한다\": 의무 규범.", en: "\"must\": an obligation." }
+  A15.P1.ground: { group: norm, ko: "\"다음 각 호의 어느 하나\": 제1호부터 제7호까지를 ∨ 로 묶은 근거.", en: "\"any of the following items\": items 1 to 7 joined by ∨." }
+  A15.P1.I6.proviso: { group: norm, ko: "제6호 제2문. 제1문과 같은 이익 b 에 붙는 추가 조건 (읽기 R3).", en: "Second sentence of item 6: a further condition on the same interest b (reading R3)." }
+  A15.reading.publicHealth: { group: norm, ko: "이름 붙인 읽기: 공중위생은 공공의 안전·안녕의 한 예다.", en: "Named reading: public health is one case of public safety or well-being." }
+  A15.P2.matter: { group: norm, ko: "②의 알릴 사항: 각 호를 ∨ 로 묶음.", en: "The matters to tell under ②: the items joined by ∨." }
+  A15.P3.weighed: { group: norm, ko: "고려한 결과 이용이 허용되는 쪽으로 판단됨. 판단 방법은 법령이 정하지 않아 열어 둔다 (읽기 R5).", en: "The weighing comes out for the use. The law gives no method, so it stays open (reading R5)." }
+  A15.P3.delegated: { group: norm, ko: "\"대통령령으로 정하는 바에 따라\": 시행령 제14조의2로 위임.", en: "\"as the Presidential Decree provides\": delegated to Decree Art. 14-2." }
+  A15.P3.applies_without_consent: { group: norm, ko: "정리: ③은 동의가 전혀 없어도 적용된다. 조건에 «동의받음» 이 없기 때문이다.", en: "Theorem: ③ applies with no consent at all, because its condition has no «동의받음»." }
+  A15.P3.Factor: { group: norm, ko: "고려할 사항의 목록: 법률이 든 것과 시행령 각 호.", en: "The matters to consider: those in the Act and the Decree's items." }
+  고려함: { group: norm, ko: "x 가 이용 e 에 대해 사항 f 를 고려함.", en: "x considers matter f for use e." }
+  .disadvantage: { group: norm, ko: "불이익이 발생하는지 (법 ③).", en: "Whether a detriment arises (Act ③)." }
+  .related: { group: norm, ko: "당초 목적과 관련되는지 (시행령 제1호).", en: "Whether it relates to the original purpose (Decree 1)." }
+  .foreseeable: { group: norm, ko: "예측할 수 있는지 (시행령 제2호).", en: "Whether it was foreseeable (Decree 2)." }
+  .undueHarm: { group: norm, ko: "정보주체의 이익을 부당하게 침해하는지 (시행령 제3호).", en: "Whether it unduly harms the data subject's interest (Decree 3)." }
+  .safeguards: { group: norm, ko: "안전 조치를 했는지 (법 ③, 시행령 제4호).", en: "Whether safeguards were taken (Act ③, Decree 4)." }
+
+notes:
+  judge: { ko: "누가 인정하는지는 적지 않았다. 판단은 열린 말 «필요», «명백히» 에 맡긴다.", en: "Who recognises it is not modelled; the judgment is left to the open words «필요» and «명백히»." }
+  usePurpose: { ko: "이용 목적은 따로 두지 않았다. ①에서 이용은 수집 목적의 범위 안에 있으므로 수집 목적 하나로 읽었다.", en: "No separate purpose of use: under ① use stays within the collection purpose, so one purpose is read." }
+  content: { ko: "\"불이익의 내용\" 은 불이익 자체로 읽었다.", en: "\"The content of the detriment\" is read as the detriment itself." }
+  safety: { ko: "\"안전성 확보에 필요한\" 은 따로 적지 않았다. 조치의 종류(가명처리, 암호화, 등)만 적었다.", en: "\"Needed to secure safety\" is not written out; only the kinds of measure are." }
+  art17: { ko: "제17조제4항(제공)은 이 예시 밖이다.", en: "Art. 17(4) (providing to others) is outside this example." }
+  basis: { ko: "판단의 근거(정황, 관행)는 열린 말 «예측가능» 에 맡긴다.", en: "The basis of the judgment (circumstances, practice) is left to the open word «예측가능»." }
+  criteria: { ko: "판단 기준과 고려사항, 점검과 기준 사이의 연결은 적지 않았다.", en: "The links between the criteria, the matters, and the check are not written out." }
+  xref: { ko: "다른 조문(제30조, 제31조)의 참조는 따라가지 않았다.", en: "The cross-reference (Art. 30, 31) is not followed." }
