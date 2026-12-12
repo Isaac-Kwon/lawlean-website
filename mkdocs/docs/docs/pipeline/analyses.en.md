@@ -106,4 +106,4 @@ The open-texture registry built by stage 3c is described in [Open texture & case
 - **Norm conflict detection**: one law prohibits what another permits — prove or refute `Conflict` in Lean.
 - **Interpretive difficulty**: depth of exception-of-exception chains, length of *mutatis mutandis* chains.
 - **Amendment history** (git log): which articles change most, how long subordinate laws lag after an amendment.
-- **Case-law links**: how courts actually decide open-textured concepts → [Roadmap](../roadmap.md).
+- **Case-law links**: how courts actually decide open-textured concepts → [Roadmap](../../roadmap.md).

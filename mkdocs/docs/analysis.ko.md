@@ -206,7 +206,7 @@ hide: [navigation, toc, footer]
 <div class="lx-chart" style="margin-top:1rem">
 <h4>규칙 우선 기호화 파이프라인 (진행 중)</h4>
 <div class="lx-pipe"><span>08 term clusters</span> <b>→</b> <span>09 predicates</span> <b>→</b> <span class="on">10 decompose</span> <b>→</b> <span>11 term types</span> <b>→</b> <span>12 base vocab</span> <b>→</b> <span class="on">13 sym run</span> <b>→</b> <span>14 sym axes</span> <b>→</b> <span>15 sym merge</span></div>
-<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 결과가 나오면 이 페이지에 추가할 예정입니다. → <a href="../docs/lean/">Lean 설계</a> · <a href="../docs/roadmap/">로드맵</a></p>
+<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 결과가 나오면 이 페이지에 추가할 예정입니다. → <a href="../docs/lean/">Lean 설계</a> · <a href="../roadmap/">로드맵</a></p>
 </div>
 </section>
 

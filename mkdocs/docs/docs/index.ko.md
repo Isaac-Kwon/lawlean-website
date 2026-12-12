@@ -55,7 +55,7 @@ flowchart LR
 | Lean 타입과 규약 | [Lean 설계](lean/index.md), [예시](lean/example.md), [불확정 개념과 판례](lean/open-texture.md) |
 | 결과 둘러보기 | [뷰어와 시각화](viewer.md) |
 | 규칙 기반으로 찾은 법령 정합성 문제 | [3. 정합성 분석](pipeline/analyses.md) |
-| 다음 계획 | [로드맵](roadmap.md) |
+| 다음 계획 | [로드맵](../roadmap.md) |
 
 !!! warning "현재 상태"
     규칙 기반 단계는 네 코퍼스 모두에서 돌아갑니다. LLM 단계(4)는 프롬프트·스크립트·벤치마크가 준비돼 있고, 전체 코퍼스 LLM 결과는 아직 공개되지 않았습니다. `lean/Lawlean/Core.lean` 은 아직 `lake build` 로 확인해야 합니다.
