@@ -1,10 +1,19 @@
+---
+template: home.html
+title: Analysis
+description: "What rule-based analysis of the whole Korean statute corpus reveals: citation graph, cycles, consistency findings, open texture, and model accuracy."
+og_title: "5,786 Korean statutes, analysed by rule · Lawlean"
+hide: [navigation, toc, footer]
+---
+
 <section class="lx-hero">
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">Corpus analysis · snapshot 2026-12-09</p>
-<h1 class="lx-title">5,786 Korean statutes,<br><span class="lx-soft">analysed by rule</span></h1>
+<h1 class="lx-title">5,786 Korean statutes,<br><span class="lx-grad">analysed by rule</span></h1>
 <p class="lx-lede">Results of parsing, linking and checking the statute corpus with deterministic rules, before any Lean proof. Each figure names the script or CSV it comes from.</p>
 <div class="lx-toc"><a href="#vanished">Vanished laws</a><a href="#cases">Two laws up close</a><a href="#graph">Citation graph</a><a href="#cycles">Cycles</a><a href="#consistency">Consistency</a><a href="#terms">Defined terms</a><a href="#open-texture">Open texture</a><a href="#models">Model accuracy</a><a href="#lean">Toward Lean</a></div>
+<!-- DOI hidden until the dataset is uploaded -->
 </div>
 </div>
 </section>
@@ -81,7 +90,7 @@
 <li>Article 4 gives priority to special provisions in other Acts such as 「문화재보호법」, so the vanished name sits in the clause that orders this Act against others.</li>
 </ul>
 </div>
-<p class="lx-cap">→ <a href="%DOCS%pipeline/graph/">2. Reference graph</a> · <code>scripts/03g_implicit_terms.py</code> · <a href="%DOCS%lean/example/">Example — Personal Information Protection Act</a></p>
+<p class="lx-cap">→ <a href="../docs/pipeline/graph/">2. Reference graph</a> · <code>scripts/03g_implicit_terms.py</code> · <a href="../docs/lean/example/">Example — Personal Information Protection Act</a></p>
 </section>
 
 <section class="lx-section" id="graph">
@@ -107,7 +116,7 @@
 <div class="lx-bar" title="건축법 (Building Act): 2,896"><span>Building Act</span><span class="lx-track"><span class="lx-fill" style="width:57.4%"></span></span><em>2,896</em></div>
 <div class="lx-bar" title="상법 (Commercial Act): 2,720"><span>Commercial Act</span><span class="lx-track"><span class="lx-fill" style="width:53.9%"></span></span><em>2,720</em></div>
 <div class="lx-bar" title="고등교육법 (Higher Education Act): 2,474"><span>Higher Education Act</span><span class="lx-track"><span class="lx-fill" style="width:49.0%"></span></span><em>2,474</em></div>
-<p class="lx-cap">Source: <code>analysis/hub_laws.csv</code> · English titles are informal glosses; hover for the Korean title. → <a href="%DOCS%pipeline/graph/">2. Reference graph</a></p>
+<p class="lx-cap">Source: <code>analysis/hub_laws.csv</code> · English titles are informal glosses; hover for the Korean title. → <a href="../docs/pipeline/graph/">2. Reference graph</a></p>
 </div>
 </section>
 
@@ -119,7 +128,7 @@
 <div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,536 articles</b><span>article graph · largest SCC (across 619 laws)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 units</b><span>clause graph · largest SCC</span></div>
 </div>
-<p class="lx-cap">That is why vocabulary and norms are separate Lean layers. The defined-term graph has only 61 cycles, the largest of 8 terms. → <a href="%DOCS%lean/#two-layer">Lean design</a> · <a href="%DOCS%pipeline/graph/#cycles">Cycles by granularity</a></p>
+<p class="lx-cap">That is why vocabulary and norms are separate Lean layers. The defined-term graph has only 61 cycles, the largest of 8 terms. → <a href="../docs/lean/#two-layer">Lean design</a> · <a href="../docs/pipeline/graph/#cycles">Cycles by granularity</a></p>
 </section>
 
 <section class="lx-section" id="consistency">
@@ -133,7 +142,7 @@
 <div class="lx-card"><span class="lx-big">28,095</span><h3>Unsanctioned duties</h3><p>Duty or prohibition wording in Acts with no sanction pointing at it: hortatory or binding?</p><p class="lx-file">unsanctioned_duties.csv</p></div>
 <div class="lx-card"><span class="lx-big">331</span><h3>Pending amendments</h3><p>Amendments taking effect after the snapshot date: where versioning is needed.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">→ <a href="%DOCS%pipeline/analyses/">3. Consistency analyses</a> · <a href="%DOCS%pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
+<p class="lx-cap">→ <a href="../docs/pipeline/analyses/">3. Consistency analyses</a> · <a href="../docs/pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
 </section>
 
 <section class="lx-section" id="terms">
@@ -160,7 +169,7 @@
 <div class="lx-bar" title="중대한 (serious): 2,493"><span>serious</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.4%"></span></span><em>2,493</em></div>
 <div class="lx-bar" title="상당한 (considerable): 2,315"><span>considerable</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,315</em></div>
 <div class="lx-bar" title="신의 (good faith): 1,825"><span>good faith</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,825</em></div>
-<p class="lx-cap">Source: <code>analysis/open_texture.csv</code> → <a href="%DOCS%lean/open-texture/">Open texture & case law</a></p>
+<p class="lx-cap">Source: <code>analysis/open_texture.csv</code> → <a href="../docs/lean/open-texture/">Open texture & case law</a></p>
 </div>
 </section>
 
@@ -183,7 +192,7 @@
 <tr><td>reference recall</td><td>—</td><td>—</td><td><span class="lx-cell"><i style="width:3.68rem"></i>0.92</span></td></tr>
 </tbody>
 </table>
-<p class="lx-cap">The model can be swapped for another provider with an OpenAI-compatible API, or for a locally hosted open model, which keeps the cost low. Figures are per-norm accuracy, measured 2026-12-09/10 against slightly different gold revisions, so treat it as indicative. Under the same setup nemotron-3.5 30B scored role 0.37, addressee class 0.46 and reference recall 0.27, far behind qwen4. → <a href="%DOCS%pipeline/bench/">LLM speed & accuracy</a></p>
+<p class="lx-cap">The model can be swapped for another provider with an OpenAI-compatible API, or for a locally hosted open model, which keeps the cost low. Figures are per-norm accuracy, measured 2026-12-09/10 against slightly different gold revisions, so treat it as indicative. Under the same setup nemotron-3.5 30B scored role 0.37, addressee class 0.46 and reference recall 0.27, far behind qwen4. → <a href="../docs/pipeline/bench/">LLM speed & accuracy</a></p>
 </section>
 
 <section class="lx-section" id="lean">
@@ -197,7 +206,7 @@
 <div class="lx-chart" style="margin-top:1rem">
 <h4>Rule-first symbolic pipeline (in progress)</h4>
 <div class="lx-pipe"><span>08 term clusters</span> <b>→</b> <span>09 predicates</span> <b>→</b> <span class="on">10 decompose</span> <b>→</b> <span>11 term types</span> <b>→</b> <span>12 base vocab</span> <b>→</b> <span class="on">13 sym run</span> <b>→</b> <span>14 sym axes</span> <b>→</b> <span>15 sym merge</span></div>
-<p class="lx-cap">Work is currently on compound-sentence decomposition (10) and the corpus-wide symbolic run (13). Results will be added here when they are ready. → <a href="%DOCS%lean/">Lean design</a> · <a href="../roadmap/">Roadmap</a></p>
+<p class="lx-cap">Work is currently on compound-sentence decomposition (10) and the corpus-wide symbolic run (13). Results will be added here when they are ready. → <a href="../docs/lean/">Lean design</a> · <a href="../docs/roadmap/">Roadmap</a></p>
 </div>
 </section>
 

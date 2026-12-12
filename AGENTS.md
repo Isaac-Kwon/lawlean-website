@@ -1,6 +1,6 @@
 # lawlean-website — agent guide
 
-The whole lawlean website: landing and introduction (Astro) and the documentation (mkdocs), published as one site. The lawlean repo's own docs cover usage and protocols only.
+The whole lawlean website: the original landing, analysis and documentation pages (mkdocs) plus extra pages (Astro), published as one site. The lawlean repo's own docs cover usage and protocols only.
 
 ## Content goals
 - Professional but enjoyable. It should make readers curious about formal logic and Lean, without looking AI-generated.
@@ -10,7 +10,7 @@ The whole lawlean website: landing and introduction (Astro) and the documentatio
 - Roadmap that shows the whole project, not only the analysis pipeline: the analysis track is the trunk, and tool tracks branch off it with value of their own (Korean legal NLP tools, Lean foundation library, platform/GUI, viewer, open datasets incl. Parquet releases, ML models, precedent verification). Source of truth: `src/data/roadmap.yaml`.
 
 ## Stack and design
-- Astro (static), English first with Korean pages. Hand-written CSS with design tokens.
+- The original site is mkdocs-material in `mkdocs/`; keep its pages as they are unless the maintainer asks for a change. Extra pages are Astro (static), English first with Korean pages, hand-written CSS with design tokens. The design and CDN rules here apply to the extra pages; the original pages load Pretendard (and mermaid) from a CDN.
 - Editorial design: typography and whitespace carry the page. No gradients, glassmorphism, emoji bullets, stock "AI" illustrations, or hype copy.
 - No external fonts/scripts from CDNs; no analytics.
 
@@ -21,9 +21,9 @@ The whole lawlean website: landing and introduction (Astro) and the documentatio
 
 ## Layout and commands
 - `npm ci`, `npm run dev`, `npm run build` (output `dist/`), `npm run preview`. The build needs Python with `mkdocs/requirements.txt` (README, "Documentation").
-- Documentation: `mkdocs/` (mkdocs-material, en and ko by file suffix), served at `/docs/` and `/ko/docs/`; `scripts/build-docs.mjs` adds it to `dist/` after Astro, and Astro files win over mkdocs files of the same path. `npm run docs:dev` serves the docs alone (the dev server of Astro does not).
+- Original site: `mkdocs/` (mkdocs-material, en and ko by file suffix): landing `/`, `/analysis/`, `/docs/`, and `/ko/...`. `scripts/build-docs.mjs` adds it to `dist/` after Astro. `npm run docs:dev` serves it alone (Astro's dev server serves only the extra pages).
 - `mkdocs/snippets/` holds copies of lawlean files that the docs include; do not edit them. Refresh with `npm run sync:snippets -- <lawlean checkout> [ref]`; `SOURCE.json` records the commit.
-- Pages: `src/pages/` (English at the root, Korean under `ko/`). Page bodies are HTML fragments in `src/fragments/<lang>/`; `%DOCS%` expands to the docs URL of that language (`src/site.ts`).
+- Extra pages: `src/pages/` (`/showcase/`, `/lean/`, `/roadmap/`; Korean under `ko/`). Original pages do not link to them.
 - Interactive provision: `src/components/Showcase.astro`; phrase-to-Lean links in `src/data/showcase.ts`; data in `src/data/fixtures/export/` (lawlean.export/v1 layout; the Lean files are unedited emitter output and need `Lawlean.Sym` with its role aliases). `src/data/consent.lean` is the hand-written proof shown on the Lean page.
 - Styles: `src/styles/tokens.css` (roles, light/dark) and `site.css`.
 - Canonical address: `https://lawlean.isaack.dev/` (Vercel, domain root). Canonical, hreflang and social-card URLs use it on every deploy.

@@ -1,5 +1,5 @@
-// Build the mkdocs documentation and add it to the Astro output in dist/.
-// Run after `astro build`. Publishes /docs/ and /ko/docs/.
+// Build the mkdocs site (landing, analysis, docs) and add it to the Astro
+// output in dist/. Run after `astro build`, which writes only the extra pages.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -27,15 +27,22 @@ const run = spawnSync(mkdocs, ["build", "--strict"], {
   env: { ...process.env, SITE_URL: served, PYTHONUTF8: "1" },
 });
 if (run.error) {
-  console.error(`Cannot run ${mkdocs}: ${run.error.message}\nSee README.md, "Documentation".`);
+  console.error(`Cannot run ${mkdocs}: ${run.error.message}\nSee README.md, "mkdocs site".`);
 }
 if (run.status !== 0) process.exit(run.status ?? 1);
 
-// Files that Astro wrote win (the landing pages, /analysis/, /lean/, /roadmap/).
+// Where both wrote a path, Astro wins. That may only hide a redirect stub
+// (/lean/, /roadmap/), never a page of the original site.
 const added = readdirSync(site, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile())
   .map((e) => relative(site, join(e.parentPath, e.name)))
   .filter((p) => !existsSync(join(dist, p)));
+for (const p of readdirSync(site, { recursive: true }).map(String)) {
+  if (p.endsWith(".html") && existsSync(join(dist, p)) && !readFileSync(join(site, p), "utf8").includes("<title>Moved</title>")) {
+    console.error(`docs: ${p} is written by both Astro and mkdocs`);
+    process.exit(1);
+  }
+}
 cpSync(site, dist, { recursive: true, force: false });
 
 if (served !== CANONICAL) {
