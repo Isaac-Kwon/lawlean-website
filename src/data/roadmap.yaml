@@ -1,200 +1,345 @@
 # Source of truth for the roadmap page. Public wording only.
-# status: done | doing | planned. A track's status follows from its items.
+# Columns of the chart are stages of work, not dates.
+# status: done | doing | planned. `waits` says what an unfinished item is waiting for.
+# `needs` lists items this one builds on; they must sit in an earlier stage.
 updated: "2026-12-12"
 
-# The analysis pipeline, in order.
-trunk:
-  - id: enumerate
-    name: { en: "Enumerate", ko: "열거" }
-    status: done
-    gives:
-      en: "Every article, paragraph and item has a stable ID you can cite and link to."
-      ko: "모든 조·항·호에 인용하고 연결할 수 있는 고정 ID가 있습니다."
-  - id: graph
-    name: { en: "Reference graph", ko: "참조 관계도" }
-    status: done
-    gives:
-      en: "Shows what a provision cites, what cites it and where a term is defined."
-      ko: "조문이 무엇을 인용하고 어디에서 인용되는지, 용어가 어디서 정의되는지 보여 줍니다."
-  - id: rules
-    name: { en: "Rule-based checks", ko: "규칙 검사" }
-    status: done
-    gives:
-      en: "Lists review candidates such as broken references and differing definitions, without a language model."
-      ko: "깨진 참조, 서로 다른 정의 같은 검토 후보를 언어모델 없이 찾습니다."
-  - id: sym
-    name: { en: "Logical form", ko: "논리식" }
-    status: doing
-    gives:
-      en: "States who must or may do what, and when, as formulas that can be compared across laws."
-      ko: "누가 언제 무엇을 해야 하고 할 수 있는지를 법령끼리 비교할 수 있는 식으로 적습니다."
-  - id: lean
-    name: { en: "Lean code", ko: "Lean 코드" }
-    status: doing
-    gives:
-      en: "Turns the formulas into code that a computer checks and a person can read."
-      ko: "식을 컴퓨터가 검사하고 사람이 읽을 수 있는 코드로 옮깁니다."
-  - id: checks
-    name: { en: "Proof checks", ko: "증명 검사" }
-    status: doing
-    gives:
-      en: "Statements that must prove and statements that must fail, to catch a wrong formalization."
-      ko: "증명되어야 하는 문장과 증명되면 안 되는 문장으로 잘못된 형식화를 잡아냅니다."
+stages:
+  - { id: base, name: { en: "Groundwork", ko: "기반" } }
+  - { id: structure, name: { en: "Structure", ko: "구조" } }
+  - { id: analysis, name: { en: "Analysis", ko: "분석" } }
+  - { id: formal, name: { en: "Formalization", ko: "형식화" } }
+  - { id: connect, name: { en: "Integration", ko: "연결" } }
+  - { id: extend, name: { en: "Extension", ko: "확장" } }
 
-# Tool tracks. Each one is useful by itself.
 tracks:
-  - id: docs
-    name: { en: "Method and docs", ko: "방법과 문서" }
+  - id: trunk
+    name: { en: "Analysis pipeline", ko: "분석 파이프라인" }
     items:
-      - name: { en: "Purpose and evaluation method", ko: "목적과 평가 방법" }
+      - id: enumerate
+        stage: base
+        name: { en: "Enumerate", ko: "열거" }
         status: done
-        gives:
-          en: "Says what the results can be trusted for, and what they cannot."
-          ko: "결과를 어디까지 믿을 수 있는지 밝힙니다."
-      - name: { en: "Pipeline manual", ko: "파이프라인 설명서" }
+        what: { en: "Gives every article, paragraph and item a stable ID.", ko: "모든 조·항·호에 고정 ID를 붙입니다." }
+        why: { en: "Every later result can cite the exact text it came from.", ko: "뒤의 모든 결과가 어느 문구에서 왔는지 가리킬 수 있습니다." }
+      - id: graph
+        stage: structure
+        needs: [enumerate]
+        name: { en: "Reference graph", ko: "참조 관계도" }
         status: done
-        gives:
-          en: "Lets others rerun each step and see what it reads and writes."
-          ko: "단계마다 무엇을 읽고 쓰는지 알고 직접 다시 돌릴 수 있습니다."
-  - id: datasets
-    name: { en: "Open datasets", ko: "공개 데이터셋" }
-    items:
-      - name: { en: "Export format", ko: "내보내기 형식" }
+        what: { en: "What a provision cites, what cites it and where a term is defined.", ko: "조문이 무엇을 인용하고 어디에서 인용되는지, 용어가 어디서 정의되는지를 담습니다." }
+        why: { en: "A provision can rarely be read without the ones it points to.", ko: "조문은 가리키는 다른 조문 없이 읽기 어렵습니다." }
+      - id: rules
+        stage: analysis
+        needs: [graph]
+        name: { en: "Rule-based checks", ko: "규칙 검사" }
         status: done
-        gives:
-          en: "A documented, diff-friendly layout for laws, references and Lean."
-          ko: "법령, 참조, Lean을 담는 문서화된 형식입니다. 변경분을 비교하기 쉽습니다."
-      - name: { en: "Data served as files", ko: "파일로 제공하는 데이터" }
+        what: { en: "Lists broken references and differing definitions without a language model.", ko: "깨진 참조와 서로 다른 정의를 언어모델 없이 찾습니다." }
+        why: { en: "Gives review candidates that anyone can reproduce.", ko: "누구나 다시 만들 수 있는 검토 후보를 줍니다." }
+      - id: sym
+        stage: formal
+        needs: [graph, prompts]
+        name: { en: "Logical form", ko: "논리식" }
         status: doing
-        gives:
-          en: "Read the analysis over the web without running the pipeline."
-          ko: "파이프라인을 돌리지 않고도 웹에서 분석 결과를 읽을 수 있습니다."
-      - name: { en: "Parquet releases", ko: "Parquet 배포본" }
-        status: planned
-        gives:
-          en: "Load the tables into pandas, R, DuckDB or Spark for your own research."
-          ko: "pandas, R, DuckDB, Spark에 바로 불러 직접 분석할 수 있습니다."
+        what: { en: "States who must or may do what, and when, as formulas.", ko: "누가 언제 무엇을 해야 하고 할 수 있는지를 식으로 적습니다." }
+        why: { en: "Formulas can be compared across laws. Sentences cannot.", ko: "문장과 달리 식은 법령끼리 비교할 수 있습니다." }
+      - id: lean-code
+        stage: connect
+        needs: [sym, emitter]
+        name: { en: "Lean code", ko: "Lean 코드" }
+        status: doing
+        what: { en: "Turns the formulas into code that a computer checks and a person can read.", ko: "식을 컴퓨터가 검사하고 사람이 읽을 수 있는 코드로 옮깁니다." }
+        why: { en: "A gap or a contradiction shows up as code that does not check.", ko: "빈틈이나 모순이 검사에 실패하는 코드로 드러납니다." }
+      - id: checks
+        stage: extend
+        needs: [lean-code, contrary]
+        name: { en: "Proof checks", ko: "증명 검사" }
+        status: doing
+        what: { en: "Statements that must prove and statements that must fail.", ko: "증명되어야 하는 문장과 증명되면 안 되는 문장을 둡니다." }
+        why: { en: "Code that compiles can still say the wrong thing. These catch it.", ko: "컴파일되는 코드도 틀린 말을 할 수 있어 이를 잡아냅니다." }
+
   - id: nlp
-    name: { en: "Korean legal NLP", ko: "한국어 법령 NLP" }
+    name: { en: "Text analysis", ko: "문장 분석" }
     items:
-      - name: { en: "Clause splitting and particle roles", ko: "절 분리와 조사 역할" }
+      - id: clauses
+        stage: structure
+        needs: [enumerate]
+        name: { en: "Clauses and particle roles", ko: "절 분리와 조사 역할" }
         status: done
-        gives:
-          en: "Finds candidate subjects, objects and recipients in a long legal sentence."
-          ko: "긴 법령 문장에서 주어, 목적어, 상대방 후보를 찾습니다."
-      - name: { en: "Grounding check", ko: "근거 확인" }
+        what: { en: "Finds candidate subjects, objects and recipients in a long legal sentence.", ko: "긴 법령 문장에서 주어, 목적어, 상대방 후보를 찾습니다." }
+        why: { en: "A model can be held to words that are really in the sentence.", ko: "모델이 문장에 실제로 있는 말만 고르게 할 수 있습니다." }
+      - id: dates
+        stage: structure
+        needs: [enumerate]
+        name: { en: "Table of dates", ko: "날짜 표" }
         status: done
-        gives:
-          en: "Flags words in a model's output that the statute never uses."
-          ko: "모델 출력에서 법령에 없는 말을 표시합니다."
-      - name: { en: "Legal verb lexicon", ko: "법령 동사 사전" }
+        what: { en: "Promulgation and effective dates of every law and rule.", ko: "모든 법령과 규칙의 공포일과 시행일을 모읍니다." }
+        why: { en: "Answers which provisions are in force on a given day.", ko: "특정 날짜에 시행 중인 조문을 알 수 있습니다." }
+      - id: admrule
+        stage: analysis
+        needs: [graph]
+        name: { en: "Administrative rule links", ko: "행정규칙 연결" }
+        status: done
+        what: { en: "Connects notices and directives to the statute provisions they rest on.", ko: "고시와 훈령을 근거가 되는 법령 조문에 잇습니다." }
+        why: { en: "Much of the practical detail lives outside the statute.", ko: "실무의 세부 내용은 법률 밖에 있는 경우가 많습니다." }
+      - id: official
+        stage: connect
+        needs: [graph]
+        name: { en: "Cross-check with law.go.kr", ko: "법제처 자료와 대조" }
         status: doing
-        gives:
-          en: "Common legal verbs with examples, and which near-synonyms need to be kept apart."
-          ko: "자주 쓰는 법령 동사와 예문, 구별해야 하는 비슷한 말을 정리합니다."
-      - name: { en: "Word flow and glossary", ko: "단어 흐름과 용어집" }
-        status: planned
-        gives:
-          en: "Shows which words disappear between the text and the Lean."
-          ko: "조문에서 Lean으로 가면서 사라지는 단어를 보여 줍니다."
+        waits: { en: "collection from the official API", ko: "공식 API 수집" }
+        what: { en: "Builds the network between laws from the official API and compares the two.", ko: "공식 API로 법령 사이의 관계도를 따로 만들어 비교합니다." }
+        why: { en: "An outside reference to check our own graph against.", ko: "우리 관계도를 확인할 외부 기준이 됩니다." }
+      - id: grounding
+        stage: analysis
+        needs: [clauses]
+        name: { en: "Grounding check", ko: "근거 확인" }
+        status: done
+        what: { en: "Flags words in a model's output that the statute never uses.", ko: "모델 출력에서 법령에 없는 말을 표시합니다." }
+        why: { en: "Invented words are an easy model mistake to miss.", ko: "지어낸 말은 놓치기 쉬운 모델의 실수입니다." }
+      - id: verbs
+        stage: formal
+        needs: [clauses]
+        name: { en: "Legal verb lexicon", ko: "법령 동사 사전" }
+        status: doing
+        waits: { en: "review of the word notes", ko: "단어 설명 검토" }
+        what: { en: "Common legal verbs with examples and near-synonyms to keep apart.", ko: "자주 쓰는 법령 동사의 예문과 구별할 비슷한 말을 정리합니다." }
+        why: { en: "Two verbs that look alike can have different legal effects.", ko: "비슷해 보이는 동사가 다른 법적 효과를 가질 수 있습니다." }
+      - id: quality
+        stage: connect
+        needs: [grounding, sym, rules]
+        name: { en: "Corpus-wide comparisons", ko: "전체 비교 분석" }
+        status: doing
+        what: { en: "Compares text, references and formulas over all laws: unsupported words, missing links, lost words.", ko: "모든 법령에서 본문, 참조, 식을 비교해 근거 없는 말, 빠진 연결, 사라진 단어를 찾습니다." }
+        why: { en: "Numbers pick the articles worth a second look.", ko: "다시 볼 조문을 숫자로 고릅니다." }
+
   - id: llm
     name: { en: "Model runs", ko: "언어모델 실행" }
     items:
-      - name: { en: "Batch recovery and statistics", ko: "배치 결과 회수와 통계" }
+      - id: batches
+        stage: structure
+        needs: [enumerate]
+        name: { en: "Batch recovery and statistics", ko: "배치 결과 회수" }
+        status: done
+        what: { en: "Fetches paid batch results, maps them to articles and counts them.", ko: "비용을 낸 배치 결과를 내려받아 조문에 맞추고 셉니다." }
+        why: { en: "Results are kept instead of being run again.", ko: "다시 돌리지 않고 결과를 보존합니다." }
+      - id: prompts
+        stage: analysis
+        needs: [clauses, batches]
+        name: { en: "Per-law prompts with candidates", ko: "법령별 프롬프트" }
+        status: done
+        what: { en: "One prompt block per law; the model chooses among the clause candidates.", ko: "법령마다 프롬프트를 묶고 모델이 절 분석 후보 안에서 고르게 합니다." }
+        why: { en: "Cheaper runs and fewer words from nowhere.", ko: "비용이 줄고 근거 없는 말이 줄어듭니다." }
+      - id: ladder
+        stage: connect
+        needs: [prompts, grounding]
+        name: { en: "Staged model trials", ko: "단계별 모델 시험" }
         status: doing
-        gives:
-          en: "Paid model results are kept and counted instead of being run again."
-          ko: "이미 실행한 모델 결과를 다시 돌리지 않고 모아서 셉니다."
-      - name: { en: "Cheaper, targeted reruns", ko: "필요한 부분만 다시 실행" }
+        waits: { en: "access keys for the real runs", ko: "실제 실행에 쓸 API 키" }
+        what: { en: "A small sample first, then larger ones, each passing a quality gate.", ko: "작은 표본부터 시작해 품질 기준을 넘어야 다음으로 갑니다." }
+        why: { en: "Stops a weak setup before it costs a full run.", ko: "부족한 설정을 전체 실행 전에 걸러냅니다." }
+      - id: reruns
+        stage: extend
+        needs: [quality, ladder]
+        name: { en: "Targeted reruns", ko: "필요한 부분 재실행" }
         status: planned
-        gives:
-          en: "Only the articles that look wrong are sent to a model again, small samples first."
-          ko: "이상해 보이는 조문만 작은 표본부터 다시 모델에 보냅니다."
+        what: { en: "Sends only the articles that look wrong back to a model.", ko: "이상해 보이는 조문만 다시 모델에 보냅니다." }
+        why: { en: "Improves results without paying for the whole corpus again.", ko: "전체를 다시 돌리지 않고 결과를 고칩니다." }
+
   - id: lean
-    name: { en: "Lean foundation library", ko: "Lean 기초 라이브러리" }
+    name: { en: "Lean library", ko: "Lean 라이브러리" }
     items:
-      - name: { en: "Common legal vocabulary", ko: "공통 법률 어휘" }
+      - id: vocab
+        stage: base
+        name: { en: "Common legal vocabulary", ko: "공통 법률 어휘" }
         status: done
-        gives:
-          en: "Shared types for norms, sanctions and deeming clauses."
-          ko: "규범, 제재, 간주 규정을 위한 공통 타입입니다."
-      - name: { en: "Annotated and plain Lean", ko: "주석 있는 Lean과 없는 Lean" }
-        status: done
-        gives:
-          en: "One version for reading next to the statute, one for building on."
-          ko: "조문 옆에서 읽는 판과 다른 코드의 바탕이 되는 판을 함께 만듭니다."
-      - name: { en: "Contrary reading, switchable", ko: "켜고 끌 수 있는 반대해석" }
-        status: done
-        gives:
-          en: "Argue from the opposite case only when you say so explicitly."
-          ko: "명시한 경우에만 반대해석을 가정으로 씁니다."
-      - name: { en: "Lean back to plain Korean", ko: "Lean을 다시 우리말로" }
-        status: done
-        gives:
-          en: "Reads the code back as sentences, so a missing object or condition is easier to spot."
-          ko: "코드를 문장으로 되읽어 빠진 목적어나 조건을 찾기 쉽게 합니다."
-      - name: { en: "Constitution and Civil Act core", ko: "헌법과 민법 총칙" }
-        status: planned
-        gives:
-          en: "Hand-written foundations that other statutes can import."
-          ko: "다른 법령이 가져다 쓸 수 있도록 손으로 쓴 기초입니다."
-  - id: viewer
-    name: { en: "Viewer", ko: "뷰어" }
-    items:
-      - name: { en: "Statute, term and Lean views", ko: "법령·용어·Lean 보기" }
+        what: { en: "Shared types for norms, sanctions and deeming clauses.", ko: "규범, 제재, 간주 규정을 위한 공통 타입입니다." }
+        why: { en: "Laws formalized separately can still be combined.", ko: "따로 형식화한 법령을 함께 쓸 수 있습니다." }
+      - id: foundation
+        stage: analysis
+        needs: [vocab]
+        name: { en: "Constitution and Civil Act core", ko: "헌법과 민법 총칙" }
         status: doing
-        gives:
-          en: "Browse the structure of a law and see which text each Lean line comes from."
-          ko: "법령 구조를 훑고 Lean의 각 줄이 어느 문구에서 왔는지 봅니다."
-      - name: { en: "Statistics with phrase filters", ko: "문구 조건 통계" }
-        status: planned
-        gives:
-          en: "Count provisions that contain, or leave out, a given phrase."
-          ko: "특정 문구가 있거나 없는 조문을 셉니다."
+        waits: { en: "legal review of the readings", ko: "해석에 대한 법률 검토" }
+        what: { en: "Hand-written foundations that other statutes can import.", ko: "다른 법령이 가져다 쓸 수 있도록 손으로 씁니다." }
+        why: { en: "Periods, validity and rights are written once, with care.", ko: "기간, 효력, 권리를 한 번 신중하게 씁니다." }
+      - id: emitter
+        stage: formal
+        needs: [vocab]
+        name: { en: "Annotated and plain Lean", ko: "주석판과 순수판 Lean" }
+        status: done
+        what: { en: "One version to read next to the statute, one to build on.", ko: "조문 옆에서 읽는 판과 다른 코드의 바탕이 되는 판을 만듭니다." }
+        why: { en: "Readers and programs need different things from the same code.", ko: "사람과 프로그램이 같은 코드에서 바라는 것이 다릅니다." }
+      - id: contrary
+        stage: formal
+        needs: [vocab]
+        name: { en: "Switchable contrary reading", ko: "선택형 반대해석" }
+        status: done
+        what: { en: "Argues from the opposite case only when you say so.", ko: "명시한 경우에만 반대해석을 가정으로 씁니다." }
+        why: { en: "Contrary reading is a choice of interpretation, so it stays visible.", ko: "반대해석은 해석의 선택이므로 드러나게 둡니다." }
+      - id: backtrans
+        stage: connect
+        needs: [emitter]
+        name: { en: "Lean back to Korean", ko: "Lean을 다시 우리말로" }
+        status: done
+        what: { en: "Reads the code back as sentences and compares them with the source.", ko: "코드를 문장으로 되읽어 원문과 비교합니다." }
+        why: { en: "A missing object or condition is easier to spot.", ko: "빠진 목적어나 조건을 찾기 쉽습니다." }
+
+  - id: datasets
+    name: { en: "Open datasets", ko: "공개 데이터" }
+    items:
+      - id: format
+        stage: base
+        name: { en: "Export format", ko: "내보내기 형식" }
+        status: done
+        what: { en: "A documented, diff-friendly layout for laws, references and Lean.", ko: "법령, 참조, Lean을 담는 문서화된 형식입니다." }
+        why: { en: "Changes between two runs can be read line by line.", ko: "두 실행의 차이를 줄 단위로 볼 수 있습니다." }
+      - id: pilot
+        stage: formal
+        needs: [format]
+        name: { en: "Data served as files", ko: "파일로 주는 데이터" }
+        status: doing
+        waits: { en: "publication by the maintainer", ko: "관리자의 공개" }
+        what: { en: "Analysis results for a first set of laws, readable over the web.", ko: "첫 법령 묶음의 분석 결과를 웹에서 읽을 수 있게 합니다." }
+        why: { en: "No need to run the pipeline to use the results.", ko: "파이프라인을 돌리지 않고 결과를 쓸 수 있습니다." }
+      - id: fulldata
+        stage: connect
+        needs: [pilot, sym]
+        name: { en: "All laws exported", ko: "전체 법령 내보내기" }
+        status: doing
+        waits: { en: "a decision on what to publish", ko: "공개 범위 결정" }
+        what: { en: "Analysis values for the whole corpus, referenced by dates and article numbers.", ko: "전체 법령의 분석 값을 날짜와 조문 번호로 가리킵니다." }
+        why: { en: "A few laws cannot answer questions about all of them.", ko: "몇 개 법령만으로는 전체에 대한 질문에 답할 수 없습니다." }
+      - id: parquet
+        stage: extend
+        needs: [fulldata]
+        name: { en: "Parquet releases", ko: "Parquet 배포본" }
+        status: doing
+        waits: { en: "publication by the maintainer", ko: "관리자의 공개" }
+        what: { en: "Tables for pandas, R, DuckDB or Spark. A first local bundle holds graph and dates.", ko: "pandas, R, DuckDB, Spark용 표입니다. 관계도와 날짜를 담은 첫 묶음을 만들었습니다." }
+        why: { en: "Others can run their own analysis.", ko: "다른 사람이 직접 분석할 수 있습니다." }
+
   - id: platform
     name: { en: "Platform", ko: "플랫폼" }
     items:
-      - name: { en: "Run records and command line", ko: "실행 기록과 명령줄 도구" }
-        status: doing
-        gives:
-          en: "Every result records what it was made from, so it can be reproduced."
-          ko: "결과마다 무엇으로 만들었는지 기록해 다시 만들 수 있습니다."
-      - name: { en: "Background service and job balancer", ko: "백그라운드 서비스와 작업 분배" }
-        status: planned
-        gives:
-          en: "Long jobs keep running while you close the window."
-          ko: "창을 닫아도 긴 작업이 계속 돌아갑니다."
-      - name: { en: "Terminal and desktop apps", ko: "터미널·데스크톱 앱" }
-        status: planned
-        gives:
-          en: "Start and watch analyses without typing commands."
-          ko: "명령어를 입력하지 않고 분석을 실행하고 지켜봅니다."
-  - id: ml
-    name: { en: "Dedicated models", ko: "전용 모델" }
-    items:
-      - name: { en: "Small models for legal tasks", ko: "법령 작업용 작은 모델" }
-        status: planned
-        gives:
-          en: "Cheaper, local models for repeated steps, measured against checked examples."
-          ko: "반복되는 단계를 로컬의 작은 모델로 처리하고 확인된 예시로 성능을 잽니다."
-  - id: website
-    name: { en: "Website", ko: "웹사이트" }
-    items:
-      - name: { en: "One provision, explorable", ko: "조문 하나 직접 살펴보기" }
+      - id: runs
+        stage: base
+        name: { en: "Run records and command line", ko: "실행 기록과 명령줄" }
         status: done
-        gives:
-          en: "Point at a phrase and see its Lean, with a guide to reading it."
-          ko: "문구를 짚으면 Lean이 보이고, 읽는 법도 함께 안내합니다."
-      - name: { en: "Embedded viewer", ko: "뷰어 넣기" }
+        what: { en: "Every result records what it was made from.", ko: "결과마다 무엇으로 만들었는지 기록합니다." }
+        why: { en: "A result can be reproduced and compared.", ko: "결과를 다시 만들고 비교할 수 있습니다." }
+      - id: daemon
+        stage: analysis
+        needs: [runs]
+        name: { en: "Background jobs and terminal app", ko: "백그라운드 작업과 TUI" }
+        status: done
+        what: { en: "A local service that queues jobs, with a terminal screen to watch them.", ko: "작업을 줄 세워 돌리는 로컬 서비스와 이를 지켜보는 터미널 화면입니다." }
+        why: { en: "Long runs keep going after the window closes and can resume.", ko: "창을 닫아도 긴 작업이 돌고 이어서 실행됩니다." }
+      - id: desktop
+        stage: connect
+        needs: [daemon, views]
+        name: { en: "Desktop app", ko: "데스크톱 앱" }
+        status: doing
+        what: { en: "The viewer with run controls and a job monitor. Not yet packaged.", ko: "실행 제어와 작업 목록이 있는 뷰어입니다. 아직 배포용으로 묶지 않았습니다." }
+        why: { en: "Start and watch analyses without typing commands.", ko: "명령어 없이 분석을 실행하고 지켜봅니다." }
+
+  - id: viewer
+    name: { en: "Viewer", ko: "뷰어" }
+    items:
+      - id: views
+        stage: analysis
+        needs: [format, graph]
+        name: { en: "Law, term and Lean views", ko: "법령·용어·Lean 보기" }
+        status: done
+        what: { en: "Browse a law's structure and see which text each Lean line comes from.", ko: "법령 구조를 훑고 Lean의 각 줄이 어느 문구에서 왔는지 봅니다." }
+        why: { en: "Results can be checked by eye.", ko: "결과를 눈으로 확인할 수 있습니다." }
+      - id: stats
+        stage: formal
+        needs: [views, clauses]
+        name: { en: "Statistics and clause views", ko: "통계와 절 구조 보기" }
+        status: done
+        what: { en: "Counts with phrase filters, and how words move from a sentence into a formula.", ko: "문구 조건 통계와, 문장의 단어가 식으로 옮겨 가는 모습을 보여 줍니다." }
+        why: { en: "Questions can be asked without writing queries.", ko: "질의를 쓰지 않고도 물어볼 수 있습니다." }
+      - id: webfull
+        stage: extend
+        needs: [stats, fulldata]
+        name: { en: "All laws on the web", ko: "웹에서 전체 법령" }
         status: planned
-        gives:
-          en: "Explore real results without leaving the page."
-          ko: "페이지를 벗어나지 않고 실제 결과를 살펴봅니다."
+        what: { en: "The web viewer reading the full published data.", ko: "웹 뷰어가 공개된 전체 데이터를 읽습니다." }
+        why: { en: "Anyone can look up any law without installing anything.", ko: "설치 없이 누구나 모든 법령을 찾아봅니다." }
+
   - id: precedent
     name: { en: "Court decisions", ko: "판례" }
     items:
-      - name: { en: "Checking decisions against Lean", ko: "판례를 Lean과 대조" }
+      - id: cases
+        stage: connect
+        needs: [emitter, foundation]
+        name: { en: "Decisions set against Lean", ko: "판례를 Lean과 대조" }
+        status: doing
+        waits: { en: "legal review of the readings", ko: "해석에 대한 법률 검토" }
+        what: { en: "A few recent decisions converted by hand, next to the provisions they apply.", ko: "최근 판결 몇 건을 손으로 옮겨 적용 조문 옆에 놓습니다." }
+        why: { en: "Shows how far formal statutes can carry a real case.", ko: "형식화한 법령이 실제 사건에 어디까지 쓰이는지 보여 줍니다." }
+      - id: cases-wide
+        stage: extend
+        needs: [cases]
+        name: { en: "Wider case analysis", ko: "판례 분석 확대" }
         status: planned
-        gives:
-          en: "A few recent decisions set next to the provisions they apply, converted by hand."
-          ko: "최근 판결 몇 건을 손으로 옮겨 적용 조문 옆에 놓고 봅니다."
+        what: { en: "Decisions analyzed in larger numbers. The scope is not decided.", ko: "더 많은 판결을 분석합니다. 범위는 정하지 않았습니다." }
+        why: { en: "Interpretation by courts is part of what a statute means.", ko: "법원의 해석도 법령이 뜻하는 바의 일부입니다." }
+
+  - id: ml
+    name: { en: "Dedicated models", ko: "전용 모델" }
+    items:
+      - id: mlharness
+        stage: connect
+        needs: [sym]
+        name: { en: "Training data and evaluation", ko: "학습 자료와 평가" }
+        status: doing
+        what: { en: "Sorts results into training data and builds a way to measure a model.", ko: "결과를 학습 자료로 가르고 모델 성능을 재는 틀을 만듭니다." }
+        why: { en: "Without a measure, a new model cannot be judged.", ko: "재는 방법이 없으면 새 모델을 판단할 수 없습니다." }
+      - id: models
+        stage: extend
+        needs: [mlharness]
+        name: { en: "Small local models", ko: "작은 로컬 모델" }
+        status: planned
+        what: { en: "Models for repeated steps, trained once the formula format is frozen.", ko: "식의 형식이 굳으면 반복 단계를 맡을 모델을 학습합니다." }
+        why: { en: "Cheaper and independent of outside services.", ko: "비용이 적고 외부 서비스에 덜 기댑니다." }
+
+  - id: docs
+    name: { en: "Docs and website", ko: "문서와 웹" }
+    items:
+      - id: method
+        stage: base
+        name: { en: "Purpose and evaluation", ko: "목적과 평가 방법" }
+        status: done
+        what: { en: "States what the results can be trusted for, and what they cannot.", ko: "결과를 어디까지 믿을 수 있는지 밝힙니다." }
+        why: { en: "Findings are candidates for review, not verdicts.", ko: "발견한 것은 검토 후보이며 판정이 아닙니다." }
+      - id: manual
+        stage: structure
+        needs: [method]
+        name: { en: "Pipeline manual", ko: "파이프라인 설명서" }
+        status: done
+        what: { en: "What each step reads and writes, and in which order.", ko: "단계마다 읽고 쓰는 것과 순서를 적습니다." }
+        why: { en: "Others can rerun a step themselves.", ko: "다른 사람이 직접 다시 돌릴 수 있습니다." }
+      - id: siteviewer
+        stage: formal
+        needs: [views]
+        name: { en: "Viewer panel on the site", ko: "사이트 속 뷰어" }
+        status: done
+        what: { en: "The reference panel for the Personal Information Protection Act, on the website.", ko: "개인정보 보호법의 참조 패널을 웹사이트에 넣었습니다." }
+        why: { en: "Real results can be explored without leaving the page.", ko: "페이지를 벗어나지 않고 실제 결과를 살펴봅니다." }
+      - id: usage
+        stage: connect
+        needs: [daemon, manual]
+        name: { en: "Usage and protocol docs", ko: "사용법과 규약 문서" }
+        status: doing
+        waits: { en: "publication of the code it describes", ko: "설명 대상 코드의 공개" }
+        what: { en: "Install, command line and file formats. Written, not yet published.", ko: "설치, 명령줄, 파일 형식을 설명합니다. 작성했고 아직 공개 전입니다." }
+        why: { en: "Others can use the tools without asking.", ko: "묻지 않고도 도구를 쓸 수 있습니다." }
+      - id: explore
+        stage: extend
+        needs: [backtrans]
+        name: { en: "One provision, explorable", ko: "조문 하나 살펴보기" }
+        status: done
+        what: { en: "Point at a phrase and see its Lean, with a guide to reading it.", ko: "문구를 짚으면 Lean이 보이고 읽는 법도 안내합니다." }
+        why: { en: "A short way to see what the project does.", ko: "이 프로젝트가 하는 일을 빨리 볼 수 있습니다." }
