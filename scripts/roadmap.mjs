@@ -12,15 +12,15 @@ const roadmap = parse(readFileSync(fileURLToPath(new URL("../src/data/roadmap.ya
 const T = {
   en: {
     h1: "Roadmap", lede: "Columns are stages of work, not dates.", as: "Status as of", all: "all", byStatus: "Filter by status", byTrack: "Filter by track", every: "All tracks",
-    waitLegend: "waiting on a key, review or publication", list: "All items", needs: "Builds on", waitsFor: "Waiting for",
-    chart: "Roadmap chart. Stages run left to right, one row per track. Lines go from an item to the items that build on it.", waits: "waiting", hint: "Point at or select an item to see what it builds on and what it unblocks.",
+    list: "All items", needs: "Builds on",
+    chart: "Roadmap chart. Stages run left to right, one row per track. Lines go from an item to the items that build on it.", hint: "Point at or select an item to see what it builds on and what it unblocks.",
     unblocks: "Unblocks", none: "nothing", tech: "Technology", techPlanned: "Planned technology", undecided: "not decided yet", why: "Why it matters", stage: "Stage", close: "Close",
     status: { done: "done", doing: "in progress", planned: "planned" },
   },
   ko: {
     h1: "로드맵", lede: "가로축은 날짜가 아니라 작업 단계입니다.", as: "상태 기준일", all: "전체", byStatus: "상태로 거르기", byTrack: "갈래로 거르기", every: "모든 갈래",
-    waitLegend: "키, 검토, 공개를 기다림", list: "전체 항목", needs: "바탕", waitsFor: "기다리는 것",
-    chart: "로드맵 도표입니다. 단계는 왼쪽에서 오른쪽으로, 갈래는 줄마다 놓았습니다. 선은 한 항목에서 그것을 바탕으로 하는 항목으로 갑니다.", waits: "대기", hint: "항목을 짚거나 고르면 무엇을 바탕으로 하고 무엇을 열어 주는지 보입니다.",
+    list: "전체 항목", needs: "바탕",
+    chart: "로드맵 도표입니다. 단계는 왼쪽에서 오른쪽으로, 갈래는 줄마다 놓았습니다. 선은 한 항목에서 그것을 바탕으로 하는 항목으로 갑니다.", hint: "항목을 짚거나 고르면 무엇을 바탕으로 하고 무엇을 열어 주는지 보입니다.",
     unblocks: "이어지는 항목", none: "없음", tech: "사용 기술", techPlanned: "예정 기술", undecided: "미정", why: "필요한 이유", stage: "단계", close: "닫기",
     status: { done: "완료", doing: "진행 중", planned: "계획" },
   },
@@ -109,9 +109,9 @@ function render(lang) {
   const dot = (status) => `<i class="gt-dot ${status}" aria-hidden="true"></i>`;
   const techLabel = (i) => (i.status === "planned" ? t.techPlanned : t.tech);
   const tech = (i) => i.tech.map((k) => roadmap.technologies[k][lang]).join(" · ") || t.undecided;
-  const label = (c) => `${c.name[lang]}. ${t.status[c.status]}${c.waits ? `, ${t.waits}` : ""}. ${t.stage}: ${roadmap.stages[c.col].name[lang]}.`;
+  const label = (c) => `${c.name[lang]}. ${t.status[c.status]}. ${t.stage}: ${roadmap.stages[c.col].name[lang]}.`;
   const data = Object.fromEntries(items.map((i) => [i.id, {
-    name: i.name[lang], status: i.status, statusName: t.status[i.status], waits: i.waits?.[lang], what: i.what[lang], why: i.why[lang], tech: tech(i), techLabel: techLabel(i),
+    name: i.name[lang], status: i.status, statusName: t.status[i.status], what: i.what[lang], why: i.why[lang], tech: tech(i), techLabel: techLabel(i),
     needs: i.needs ?? [], unblocks: items.filter((o) => o.needs?.includes(i.id)).map((o) => o.id),
     place: `${roadmap.tracks.find((tr) => tr.id === i.track).name[lang]} · ${roadmap.stages[column(i.stage)].name[lang]}`,
   }]));
@@ -126,7 +126,7 @@ function render(lang) {
     `<svg class="gt-edges" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}" style="width:${WIDTH}px;height:${height}px" aria-hidden="true">`,
     ...edges.map((e) => `<path d="${e.d}" data-from="${e.from}" data-to="${e.to}"/>`),
     `</svg>`,
-    ...cards.map((c) => `<a class="gt-card ${c.status}" href="#item-${c.id}" data-id="${c.id}" data-track="${c.track}" data-status="${c.status}" aria-label="${esc(label(c))}" style="left:${c.x}px;top:${c.y}px;width:${CARD_W}px;height:${CARD_H}px"><span>${name(c)}</span>${c.waits ? `<i class="gt-wait" aria-hidden="true"></i>` : ""}</a>`),
+    ...cards.map((c) => `<a class="gt-card ${c.status}" href="#item-${c.id}" data-id="${c.id}" data-track="${c.track}" data-status="${c.status}" aria-label="${esc(label(c))}" style="left:${c.x}px;top:${c.y}px;width:${CARD_W}px;height:${CARD_H}px"><span>${name(c)}</span></a>`),
     `</div></div>`,
   ];
   const list = roadmap.tracks.map((track) => [
@@ -136,7 +136,6 @@ function render(lang) {
       `<span>${dot(i.status)}${t.status[i.status]} · ${name(roadmap.stages[column(i.stage)])}</span>`,
       `<div>${esc(i.what[lang])} ${esc(i.why[lang])}`,
       `<small>${techLabel(i)}: ${esc(tech(i))}</small>`,
-      i.waits ? `<small>${t.waitsFor}: ${esc(i.waits[lang])}</small>` : "",
       i.needs ? `<small>${t.needs}: ${i.needs.map((n) => name(byId.get(n))).join(", ")}</small>` : "",
       `</div></li>`,
     ].join("")),
@@ -147,7 +146,7 @@ function render(lang) {
     `<div class="gt-head"><h1>${t.h1}</h1><p>${t.lede} ${t.as} ${esc(roadmap.updated)}.</p></div>`,
     `<div class="gt-bar"><div class="gt-legend">`,
     ...STATUSES.map((s) => `<span>${dot(s)}${t.status[s]}</span>`),
-    `<span><i class="gt-wait" aria-hidden="true"></i>${t.waitLegend}</span></div>`,
+    `</div>`,
     `<div class="gt-filters" hidden><div role="group" aria-label="${t.byStatus}"><button type="button" data-status="" aria-pressed="true">${t.all}</button>`,
     ...STATUSES.map((s) => `<button type="button" data-status="${s}" aria-pressed="false">${t.status[s]}</button>`),
     `</div><select aria-label="${t.byTrack}"><option value="">${t.every}</option>`,
@@ -156,7 +155,7 @@ function render(lang) {
     `<div class="gt" data-gantt>`,
     ...chart,
     `<div class="gt-panel" hidden><p class="gt-hint">${t.hint}</p>`,
-    `<div class="gt-detail" hidden><div><h2></h2><p class="gt-meta"><i class="gt-dot" aria-hidden="true"></i><span></span></p><p class="gt-what"></p><p class="gt-waits"><b>${t.waitsFor}:</b> <span></span></p></div>`,
+    `<div class="gt-detail" hidden><div><h2></h2><p class="gt-meta"><i class="gt-dot" aria-hidden="true"></i><span></span></p><p class="gt-what"></p></div>`,
     `<dl><dt>${t.why}</dt><dd class="gt-why"></dd><dt class="gt-tech-label"></dt><dd class="gt-tech"></dd><dt class="gt-up">${t.needs}</dt><dd class="gt-needs"></dd><dt class="gt-down">${t.unblocks}</dt><dd class="gt-unblocks"></dd></dl>`,
     `<button type="button" class="gt-close">${t.close}</button></div>`,
     `<script type="application/json" class="gt-data">${JSON.stringify({ items: data, none: t.none }).replace(/</g, "\\u003c")}</script>`,

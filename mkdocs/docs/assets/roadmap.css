@@ -31,8 +31,6 @@
 .gt-dot.done { background: var(--gt-ink); }
 .gt-dot.doing { background: var(--gt-mark); }
 .gt-dot.planned { border-style: dashed; }
-.gt-wait { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gt-down); }
-.gt-legend .gt-wait { margin-right: 6px; }
 
 /* chart; sizes in px match the geometry in scripts/roadmap.mjs */
 .gt-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
@@ -54,7 +52,6 @@
 .md-typeset a.gt-card.done { border-left: 5px solid var(--gt-ink); padding-left: 5px; }
 .md-typeset a.gt-card.doing { background: var(--gt-mark); }
 .md-typeset a.gt-card.planned { border-style: dashed; color: var(--gt-soft); }
-.gt-card .gt-wait { position: absolute; top: 3px; right: 3px; }
 .md-typeset a.gt-card:hover { border-color: var(--gt-ink); }
 .md-typeset a.gt-card.off { opacity: .22; }
 .gt-edges path.off { opacity: .15; }

@@ -59,8 +59,6 @@ if (root) {
     detail.querySelector(".gt-dot").className = `gt-dot ${info.status}`;
     set(".gt-meta span", `${info.statusName} · ${info.place}`);
     set(".gt-what", info.what);
-    detail.querySelector(".gt-waits").hidden = !info.waits;
-    set(".gt-waits span", info.waits ?? "");
     set(".gt-why", info.why);
     set(".gt-tech-label", info.techLabel);
     set(".gt-tech", info.tech);

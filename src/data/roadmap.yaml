@@ -1,6 +1,6 @@
 # Source of truth for the roadmap page. Public wording only.
 # Columns of the chart are stages of work, not dates.
-# status: done | doing | planned. `waits` says what an unfinished item is waiting for.
+# status: done | doing | planned.
 # `tech` lists keys of `technologies`: what the step uses (for planned items: intends to use); [] means not decided.
 # Name a technology by what it does, with the product in parentheses.
 # Do not name machines, hosts or computing services.
@@ -121,7 +121,6 @@ tracks:
         name: { en: "Tracking amendments", ko: "개정 이력 추적" }
         status: planned
         tech: [py]
-        waits: { en: "older versions of the source texts", ko: "옛 판본 원문" }
         what: { en: "Compares versions over time and shows references an amendment broke.", ko: "시점별 판본을 비교해 개정으로 끊긴 참조를 보여 줍니다." }
         why: { en: "Law changes, and an analysis of one day goes stale.", ko: "법은 바뀌므로 한 시점의 분석은 낡습니다." }
 
@@ -158,7 +157,6 @@ tracks:
         name: { en: "Cross-check with law.go.kr", ko: "법제처 자료와 대조" }
         status: doing
         tech: [lawapi, py]
-        waits: { en: "collection from the official API", ko: "공식 API 수집" }
         what: { en: "Builds the network between laws from the official API and compares the two.", ko: "공식 API로 법령 사이의 관계도를 따로 만들어 비교합니다." }
         why: { en: "An outside reference to check our own graph against.", ko: "우리 관계도를 확인할 외부 기준이 됩니다." }
       - id: grounding
@@ -175,7 +173,6 @@ tracks:
         name: { en: "Legal verb lexicon", ko: "법령 동사 사전" }
         status: doing
         tech: [rules, py]
-        waits: { en: "review of the word notes", ko: "단어 설명 검토" }
         what: { en: "Common legal verbs with examples and near-synonyms to keep apart.", ko: "자주 쓰는 법령 동사의 예문과 구별할 비슷한 말을 정리합니다." }
         why: { en: "Two verbs that look alike can have different legal effects.", ko: "비슷해 보이는 동사가 다른 법적 효과를 가질 수 있습니다." }
       - id: quality
@@ -228,7 +225,6 @@ tracks:
         name: { en: "Staged model trials", ko: "단계별 모델 시험" }
         status: doing
         tech: [llm, compat, localrun, py]
-        waits: { en: "access keys for the real runs", ko: "실제 실행에 쓸 API 키" }
         what: { en: "A small sample first, then larger ones, each passing a quality gate.", ko: "작은 표본부터 시작해 품질 기준을 넘어야 다음으로 갑니다." }
         why: { en: "Stops a weak setup before it costs a full run.", ko: "부족한 설정을 전체 실행 전에 걸러냅니다." }
       - id: reruns
@@ -256,7 +252,6 @@ tracks:
         name: { en: "Constitution and Civil Act core", ko: "헌법과 민법 총칙" }
         status: doing
         tech: [lean]
-        waits: { en: "legal review of the readings", ko: "해석에 대한 법률 검토" }
         what: { en: "Hand-written foundations that other statutes can import.", ko: "다른 법령이 가져다 쓸 수 있도록 손으로 씁니다." }
         why: { en: "Periods, validity and rights are written once, with care.", ko: "기간, 효력, 권리를 한 번 신중하게 씁니다." }
       - id: emitter
@@ -324,7 +319,6 @@ tracks:
         name: { en: "Data served as files", ko: "파일로 주는 데이터" }
         status: doing
         tech: [py, jsonl]
-        waits: { en: "publication by the maintainer", ko: "관리자의 공개" }
         what: { en: "Analysis results for a first set of laws, readable over the web.", ko: "첫 법령 묶음의 분석 결과를 웹에서 읽을 수 있게 합니다." }
         why: { en: "No need to run the pipeline to use the results.", ko: "파이프라인을 돌리지 않고 결과를 쓸 수 있습니다." }
       - id: fulldata
@@ -333,7 +327,6 @@ tracks:
         name: { en: "All laws exported", ko: "전체 법령 내보내기" }
         status: doing
         tech: [py, jsonl]
-        waits: { en: "a decision on what to publish", ko: "공개 범위 결정" }
         what: { en: "Analysis values for the whole corpus, referenced by dates and article numbers.", ko: "전체 법령의 분석 값을 날짜와 조문 번호로 가리킵니다." }
         why: { en: "A few laws cannot answer questions about all of them.", ko: "몇 개 법령만으로는 전체에 대한 질문에 답할 수 없습니다." }
       - id: parquet
@@ -342,7 +335,6 @@ tracks:
         name: { en: "Parquet releases", ko: "Parquet 배포본" }
         status: doing
         tech: [parquet, duckdb]
-        waits: { en: "publication by the maintainer", ko: "관리자의 공개" }
         what: { en: "Tables for pandas, R, DuckDB and other Parquet tools. A first local bundle holds graph and dates.", ko: "pandas, R, DuckDB 같은 Parquet 도구로 읽는 표입니다. 관계도와 날짜를 담은 첫 묶음을 만들었습니다." }
         why: { en: "Others can run their own analysis.", ko: "다른 사람이 직접 분석할 수 있습니다." }
 
@@ -378,7 +370,6 @@ tracks:
         name: { en: "Public release", ko: "코드와 자료 공개" }
         status: planned
         tech: [hosting]
-        waits: { en: "the maintainer's decision", ko: "관리자의 결정" }
         what: { en: "Publishing the code, data and viewer that are finished but not yet public.", ko: "만들었지만 아직 공개하지 않은 코드, 자료, 뷰어를 공개합니다." }
         why: { en: "Others can check and reuse the work.", ko: "다른 사람이 확인하고 다시 쓸 수 있습니다." }
 
@@ -419,7 +410,6 @@ tracks:
         name: { en: "Decisions set against Lean", ko: "판례를 Lean과 대조" }
         status: doing
         tech: [lean, py]
-        waits: { en: "legal review of the readings", ko: "해석에 대한 법률 검토" }
         what: { en: "A few recent decisions converted by hand, next to the provisions they apply.", ko: "최근 판결 몇 건을 손으로 옮겨 적용 조문 옆에 놓습니다." }
         why: { en: "Shows how far formal statutes can carry a real case.", ko: "형식화한 법령이 실제 사건에 어디까지 쓰이는지 보여 줍니다." }
       - id: cases-wide
@@ -499,7 +489,6 @@ tracks:
         name: { en: "Usage and protocol docs", ko: "사용법과 규약 문서" }
         status: doing
         tech: [docsite, markdown]
-        waits: { en: "publication of the code it describes", ko: "설명 대상 코드의 공개" }
         what: { en: "Install, command line and file formats. Written, not yet published.", ko: "설치, 명령줄, 파일 형식을 설명합니다. 작성했고 아직 공개 전입니다." }
         why: { en: "Others can use the tools without asking.", ko: "묻지 않고도 도구를 쓸 수 있습니다." }
       - id: explore
