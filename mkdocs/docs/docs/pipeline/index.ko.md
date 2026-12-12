@@ -74,7 +74,7 @@ lawlean/    parse.py           마크다운 파서
             log.py             출력 수준·진행 막대
 scripts/    01 … 07, bench_llm.py, run_all.sh, run_rules.sh, run_llm_all.sh
 prompts/    system_base.md + task_*.md + schemas/*.json
-lean/       Lawlean/Core.lean, Lawlean/Legal.lean, Examples/PIPA_A15.lean, Examples/Precedent_Template.lean
+lean/       Lawlean/Core.lean, Lawlean/Legal.lean, Examples/PIPA_A15_Reading.lean, Examples/Precedent_Template.lean
 viewer/     indexer/build_index.py, app/ (Electron + 웹 서버)
 server/     Ollama 튜닝·vLLM 실행 스크립트
 gold/       bench_llm 용 사람 정답

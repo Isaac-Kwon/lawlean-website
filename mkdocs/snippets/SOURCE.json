@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/Isaac-Kwon/lawlean",
-  "commit": "5de5c13b60429129a26c7cd6d79c85e74454b6c8",
+  "commit": "e8323515419d5de851c826014c4faeed2dc21541",
   "files": [
     "lean/Lawlean/Core.lean",
-    "lean/Lawlean/Examples/PIPA_A15.lean",
+    "lean/Lawlean/Examples/PIPA_A15_Reading.lean",
     "lean/Lawlean/Examples/Precedent_Template.lean",
     "lean/Lawlean/Legal.lean",
     "prompts/schemas/ir.json",

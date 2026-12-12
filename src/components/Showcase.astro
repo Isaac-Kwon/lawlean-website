@@ -1,128 +1,43 @@
 ---
-import { parts, type Part } from "../data/showcase";
-import { decl, unit, units } from "../data/fixture";
-import { pageUrl, type Lang } from "../site";
+// The Article 15 comparison, shared with the mkdocs page /article15/ (scripts/article15.mjs).
+import { renderCompare, renderVocab, LEAN_PATH } from "../../scripts/article15.mjs";
+import source from "../../mkdocs/snippets/SOURCE.json";
+import "../../mkdocs/docs/assets/a15.css";
+import { articleUrl, pageUrl, type Lang } from "../site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const t = {
   en: {
-    h: "One provision, text and Lean side by side",
-    sub: "Article 15(1) of the Personal Information Protection Act. Point at a phrase or a line of Lean to see its partner. Select “each of the following items” to open the seven items.",
-    statute: "Statute text", lean: "Lean", rest: "Paragraphs 2 and 3 are not formalised here.",
-    pick: "Point at or select a part of the text or of the Lean.", src: "Source", gloss: "In plain words",
-    fixed: "Where this Lean comes from, and what it misses",
-    fixes: [
-      "The Lean is generator output from a hand-written intermediate form, and was not edited. For display, statute comments are omitted and the long condition is wrapped.",
-      "An earlier hand-written Lean version of this provision said only “collect”, with no object. This one states it.",
-      "Not yet expressed: the second sentence of item 6, a further limit on the legitimate-interest ground.",
-      "Simplified: the second norm (use) asks only that the information was collected, not that it was collected lawfully.",
-    ],
-    note: "A worked example. The Lean compiles, but compiling does not show that it says what the law says.",
+    h: "One article, text and Lean side by side",
+    sub: "Article 15(1)–(3) of the Personal Information Protection Act, with the Decree article that paragraph 3 delegates to. Point at, tap or focus a word: the same element lights up in every paragraph and in the Lean.",
+    vocab: "All elements, with their relations",
+    note: `Hand-written Lean. The code is copied unchanged from ${LEAN_PATH} (lawlean ${source.commit.slice(0, 7)}), which compiles in the Lawlean library; the statute text is its Source text, which a test compares with the pinned corpus. Compiling does not show that it says what the law says.`,
+    more: "The article page: shared vocabulary, the six norms, and what follows from them",
     how: "How to read this Lean",
   },
   ko: {
     h: "조문 하나를 원문과 Lean으로 나란히",
-    sub: "개인정보 보호법 제15조제1항입니다. 문구나 Lean 줄을 가리키면 짝이 표시됩니다. ‘다음 각 호의 어느 하나’를 누르면 일곱 개 호가 펼쳐집니다.",
-    statute: "조문", lean: "Lean", rest: "제2항과 제3항은 여기서 형식화하지 않았습니다.",
-    pick: "조문이나 Lean의 한 부분을 가리키거나 누르세요.", src: "원문", gloss: "쉬운 말로",
-    fixed: "이 Lean의 출처와 빠진 부분",
-    fixes: [
-      "사람이 쓴 중간 표현에서 프로그램이 생성한 Lean이며 손대지 않았습니다. 화면에서는 조문 주석을 생략하고 긴 조건 줄을 나누었습니다.",
-      "이 조문의 이전 손작성 Lean은 목적어 없이 ‘수집’만 적었습니다. 여기에는 목적어가 있습니다.",
-      "아직 표현하지 못한 부분: 정당한 이익 사유를 다시 제한하는 제6호의 둘째 문장.",
-      "단순화한 부분: 두 번째 규범(이용)은 수집했는지만 묻고, 적법하게 수집했는지는 묻지 않습니다.",
-    ],
-    note: "설명용 예시입니다. Lean은 컴파일되지만, 컴파일된다고 법의 뜻과 같다는 것이 증명되지는 않습니다.",
+    sub: "개인정보 보호법 제15조 제1항부터 제3항까지와, 제3항이 위임한 시행령 조문입니다. 낱말을 가리키거나 누르거나 Tab 으로 고르면 같은 요소가 모든 항과 Lean 에서 함께 표시됩니다.",
+    vocab: "요소 전체와 관계",
+    note: `손으로 쓴 Lean 입니다. 코드는 Lawlean 라이브러리에서 컴파일되는 ${LEAN_PATH} (lawlean ${source.commit.slice(0, 7)}) 에서 그대로 가져왔습니다. 조문은 그 파일의 Source 문자열이며, 테스트가 고정된 코퍼스와 비교합니다. 컴파일된다고 법의 뜻과 같다는 것이 증명되지는 않습니다.`,
+    more: "조문 페이지: 공통 어휘, 규범 여섯 개, 그로부터 증명되는 것",
     how: "이 Lean 읽는 법",
   },
 }[lang];
-
-const P1 = unit("L011357.A15.P1");
-const inline = parts.filter((p) => p.unit === P1.uid);
-const itemUnits = units.filter((u) => u.uid.startsWith(P1.uid + ".I"));
-
-/** Split a unit text into plain strings and linked parts, in order. */
-function segments(uid: string): (string | Part)[] {
-  const text = unit(uid).text;
-  const found = parts
-    .filter((p) => p.unit === uid)
-    .map((p) => {
-      const at = text.indexOf(p.text);
-      if (at < 0) throw new Error(`showcase: "${p.text}" is not in ${uid}`);
-      return { p, at };
-    })
-    .sort((a, b) => a.at - b.at);
-  const out: (string | Part)[] = [];
-  let pos = 0;
-  for (const { p, at } of found) {
-    out.push(text.slice(pos, at), p);
-    pos = at + p.text.length;
-  }
-  out.push(text.slice(pos));
-  return out.filter((s) => s !== "");
-}
-
-const lean = [...decl("A15.P1.N1"), "", ...decl("A15.P1.N2")];
-const has = (line: string, m: string) => (m.endsWith("$") ? line.endsWith(m.slice(0, -1)) : line.includes(m));
-const keysOf = (line: string) => parts.filter((p) => p.lean.some((m) => has(line, m))).map((p) => p.key);
-for (const p of parts)
-  for (const m of p.lean)
-    if (!lean.some((l) => has(l, m))) throw new Error(`showcase: Lean marker "${m}" not found`);
-const rest = units.filter((u) => u.kind === "paragraph" && u.uid !== P1.uid);
-const circled = (uid: string) => "①②③④⑤"[Number(uid.split(".P")[1]) - 1];
 ---
 <section class="lx-section" id="provision">
   <h2 class="lx-h2">{t.h}</h2>
   <p class="lx-sub">{t.sub}</p>
-  <div class="sc">
-    <div class="sc-law" lang="ko">
-      <h3 class="sc-head" lang={lang}>{t.statute}</h3>
-      <p class="sc-title">제15조 (개인정보의 수집ㆍ이용)</p>
-      <p class="sc-para"><b>①</b> {segments(P1.uid).map((s) => typeof s === "string" ? s : (
-        <span role="button" tabindex="0" class="sc-part" data-part={s.key} aria-expanded={s.key === "cond" ? "true" : undefined} aria-controls={s.key === "cond" ? "sc-items" : undefined}>{s.text}</span>
-      ))} <small>{P1.tags.join(" ")}</small></p>
-      <ol class="sc-items" id="sc-items">
-        {itemUnits.map((u) => (
-          <li>{segments(u.uid).map((s) => typeof s === "string" ? s : <span role="button" tabindex="0" class="sc-part" data-part={s.key}>{s.text}</span>)}</li>
-        ))}
-      </ol>
-      {rest.map((u) => (
-        <div class="sc-rest">
-          <p><b>{circled(u.uid)}</b> {u.text}</p>
-          <ol>{units.filter((x) => x.uid.startsWith(u.uid + ".I")).map((x) => <li>{x.text}</li>)}</ol>
-        </div>
-      ))}
-      <p class="sc-note" lang={lang}>{t.rest}</p>
-    </div>
-
-    <div class="sc-code">
-      <h3 class="sc-head">{t.lean}</h3>
-      <pre class="sc-lean"><code>{lean.map((line) => {
-        const keys = keysOf(line);
-        return keys.length
-          ? <span class="sc-line sc-linked" tabindex="0" data-keys={keys.join(" ")}>{line || " "}</span>
-          : <span class="sc-line">{line || " "}</span>;
-      })}</code></pre>
-      <div class="sc-inspect" aria-live="polite">
-        <p class="sc-hint">{t.pick}</p>
-        {parts.map((p) => (
-          <div data-info={p.key} hidden>
-            <p><b>{t.src}</b> <span lang="ko">{p.text}</span></p>
-            {p.lean.length > 0 && <pre><code>{(p.key === "cond" ? lean.filter((l) => has(l, p.lean[0])) : lean.filter((l) => p.lean.some((m) => has(l, m)))).map((l) => l.trim()).join("\n")}</code></pre>}
-            <p><b>{t.gloss}</b> {p[lang]}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-  <details class="sc-fixes">
-    <summary>{t.fixed}</summary>
-    <ul>{t.fixes.map((f) => <li>{f}</li>)}</ul>
+  <Fragment set:html={renderCompare(lang)} />
+  <details class="sc-vocab">
+    <summary>{t.vocab}</summary>
+    <Fragment set:html={renderVocab(lang)} />
   </details>
-  <p class="lx-note">{t.note} <a href={pageUrl(lang, "lean/")}>{t.how} →</a></p>
+  <p class="lx-note">{t.note}</p>
+  <p class="lx-note"><a href={articleUrl(lang)}>{t.more} →</a> · <a href={pageUrl(lang, "lean/")}>{t.how} →</a></p>
 </section>
 <script>
-  import "../scripts/showcase";
+  import "../../mkdocs/docs/assets/a15.js";
 </script>

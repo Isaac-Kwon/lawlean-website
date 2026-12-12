@@ -36,12 +36,15 @@ theme:
 
 hooks:
   - hooks/redirects.py
+  - hooks/article15.py
 
 extra_css:
   - assets/extra.css
+  - assets/a15.css
 
 extra_javascript:
   - assets/dep.js
+  - assets/a15.js
 
 plugins:
   - search:
@@ -60,6 +63,7 @@ plugins:
           nav_translations:
             Home: 홈
             Analysis: 분석
+            Art. 15: 제15조
             Docs: 문서
             Getting started: 시작하기
             Methodology: 방법론
@@ -108,6 +112,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Analysis: analysis.md
+  - Art. 15: article15.md
   - Docs:
       - docs/index.md
       - Getting started: docs/getting-started.md
