@@ -1,6 +1,7 @@
 """Write redirect stubs for docs pages that moved from / to /docs/ (2026-12-10).
 
 Old links such as /lawlean/pipeline/graph/ and /lawlean/ko/lean/ keep working.
+The old docs roadmap /docs/roadmap/ goes to the roadmap page, /roadmap/ (2026-12-12).
 """
 import os
 
@@ -22,9 +23,10 @@ STUB = """<!doctype html><html><head><meta charset="utf-8"><title>Moved</title>
 def on_post_build(config, **kwargs):
     site = config["site_dir"]
     for prefix in ("", "ko/"):
-        for old in OLD:
+        moved = [(old, "docs/" + old) for old in OLD] + [("docs/roadmap", "roadmap")]
+        for old, new in moved:
             depth = (prefix + old).count("/") + 1
-            to = "../" * depth + prefix + "docs/" + old + "/"
+            to = "../" * depth + prefix + new + "/"
             path = os.path.join(site, prefix, old, "index.html")
             if os.path.exists(path):
                 continue

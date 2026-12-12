@@ -137,5 +137,4 @@ nav:
           - Law-specific problems: docs/lean/legal.md
           - Defect checks & concept closure: docs/lean/checks.md
       - Viewer: docs/viewer.md
-      - Roadmap: docs/roadmap.md
   - Roadmap: roadmap.md

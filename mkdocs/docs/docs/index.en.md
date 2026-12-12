@@ -55,7 +55,7 @@ flowchart LR
 | Lean types and conventions | [Lean design](lean/index.md), [Example](lean/example.md), [Open texture & case law](lean/open-texture.md) |
 | Browse the results | [Viewer & visualization](viewer.md) |
 | Consistency problems found by rules alone | [3. Consistency analyses](pipeline/analyses.md) |
-| What comes next | [Roadmap](roadmap.md) |
+| What comes next | [Roadmap](../roadmap.md) |
 
 !!! warning "Status"
     The rule-based stages run on all four corpora. The LLM stage (4) has prompts, scripts and a benchmark ready; full-corpus LLM results are not published yet. `lean/Lawlean/Core.lean` still has to be confirmed with `lake build`.
