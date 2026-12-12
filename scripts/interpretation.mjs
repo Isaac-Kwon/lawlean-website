@@ -1,9 +1,9 @@
 // Element-by-element comparison of 개인정보 보호법 제15조 ①②③ with its hand-written Lean.
 //
-// Data: src/data/article15.yaml. Lean: the copy in mkdocs/snippets (npm run sync:snippets).
-// Used by the mkdocs hook (mkdocs/hooks/article15.py runs `node scripts/article15.mjs`) and by the
+// Data: src/data/interpretation.yaml. Lean: the copy in mkdocs/snippets (npm run sync:snippets).
+// Used by the mkdocs hook (mkdocs/hooks/interpretation.py runs `node scripts/interpretation.mjs`) and by the
 // Astro /showcase/ pages (import). Throws, and so fails either build, when the data and the Lean disagree.
-// `node scripts/article15.mjs --check` runs the checks alone.
+// `node scripts/interpretation.mjs --check` runs the checks alone.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
@@ -12,7 +12,7 @@ import { parse as parseYaml } from "yaml";
 const root = `${process.cwd().replace(/\\/g, "/").replace(/\/$/, "")}/`;
 export const LEAN_PATH = "lean/Lawlean/Examples/PIPA_A15_Reading.lean";
 const leanFile = `${root}mkdocs/snippets/${LEAN_PATH}`;
-const dataFile = `${root}src/data/article15.yaml`;
+const dataFile = `${root}src/data/interpretation.yaml`;
 
 const T = {
   en: {
@@ -157,7 +157,7 @@ export function load() {
     });
     return { ...u, segs, code };
   });
-  if (errors.length) throw new Error(`article15: ${errors.length} problem(s)\n- ${errors.join("\n- ")}`);
+  if (errors.length) throw new Error(`interpretation: ${errors.length} problem(s)\n- ${errors.join("\n- ")}`);
 
   // Relations, read from the atoms of every declaration. In a `Ground` x, i, c are the controller,
   // the information and the collection (see the file), so they are typed even when not stated.
@@ -205,11 +205,11 @@ function renderCode(lines, tokenKey, vars = {}) {
     .map((line) =>
       (line.match(TOKEN) ?? [])
         .map((t) => {
-          if (t.startsWith("--")) return `<span class="a15-cm">${esc(t)}</span>`;
-          if (t.startsWith('"')) return `<span class="a15-str">${esc(t)}</span>`;
+          if (t.startsWith("--")) return `<span class="ix-cm">${esc(t)}</span>`;
+          if (t.startsWith('"')) return `<span class="ix-str">${esc(t)}</span>`;
           const k = tokenKey.get(t) ?? (Object.hasOwn(vars, t) ? vars[t] : undefined);
-          if (k) return `<span class="a15-x" ${attrs([k])}>${esc(t)}</span>`;
-          if (KEYWORDS.has(t)) return `<span class="a15-kw">${esc(t)}</span>`;
+          if (k) return `<span class="ix-x" ${attrs([k])}>${esc(t)}</span>`;
+          if (KEYWORDS.has(t)) return `<span class="ix-kw">${esc(t)}</span>`;
           return esc(t);
         })
         .join(""),
@@ -220,15 +220,15 @@ function renderCode(lines, tokenKey, vars = {}) {
 function renderSegs(segs, lang, notes) {
   return segs
     .map((s) => {
-      if (s.keys) return `<span class="a15-w" ${attrs(s.keys)}>${esc(s.text)}</span>`;
+      if (s.keys) return `<span class="ix-w" ${attrs(s.keys)}>${esc(s.text)}</span>`;
       if (s.note)
-        return `<span class="a15-none" tabindex="0" data-note="${esc(s.note)}" title="${esc(T[lang].noneTitle)}: ${esc(notes[s.note][lang])}">${esc(s.text)}</span>`;
+        return `<span class="ix-none" tabindex="0" data-note="${esc(s.note)}" title="${esc(T[lang].noneTitle)}: ${esc(notes[s.note][lang])}">${esc(s.text)}</span>`;
       return esc(s.text);
     })
     .join("");
 }
 
-/** The comparison: the statute on the left, its Lean on the right, and an info panel (filled by a15.js). */
+/** The comparison: the statute on the left, its Lean on the right, and an info panel (filled by interp.js). */
 export function renderCompare(lang) {
   const { units, tokenKey, data } = load();
   const t = T[lang];
@@ -239,37 +239,37 @@ export function renderCompare(lang) {
     const l = u.id.split(".")[0];
     if (l !== law) {
       const title = esc(l === "L011468" ? t.decreeTitle : t.title);
-      text.push(`<p class="a15-art" lang="ko">${title}</p>`);
-      code.push(`<p class="a15-art" lang="ko">${title}</p>`);
+      text.push(`<p class="ix-art" lang="ko">${title}</p>`);
+      code.push(`<p class="ix-art" lang="ko">${title}</p>`);
       law = l;
     }
-    const item = u.id.includes(".I") ? " a15-item" : "";
+    const item = u.id.includes(".I") ? " ix-item" : "";
     const uid = esc(u.id.replace(/\./g, "-"));
     text.push(
-      `<p class="a15-u a15-law${item}" id="a15-${uid}" data-u="${uid}" lang="ko"><span class="a15-lab">${esc(u.label)}</span> ${renderSegs(u.segs, lang, data.notes)}</p>`,
+      `<p class="ix-u ix-law${item}" id="ix-${uid}" data-u="${uid}" lang="ko"><span class="ix-lab">${esc(u.label)}</span> ${renderSegs(u.segs, lang, data.notes)}</p>`,
     );
     // In a `Ground` (the items of ①) x, i and c are the controller, the information and the collection.
     const vars = /\.A15\.P1\.I\d+$/.test(u.id)
       ? Object.fromEntries(Object.entries({ x: "«개인정보처리자»", i: "«개인정보»", c: "«수집»" }).map(([v, tok]) => [v, tokenKey.get(tok)]))
       : {};
     code.push(
-      `<div class="a15-c" data-u="${uid}"><p class="a15-c-lab">${esc(unitLabel(u, lang))}</p>`,
-      `<pre class="a15-code"><code>${u.code.map((c) => renderCode(c, tokenKey, vars)).join("\n\n")}</code></pre></div>`,
+      `<div class="ix-c" data-u="${uid}"><p class="ix-c-lab">${esc(unitLabel(u, lang))}</p>`,
+      `<pre class="ix-code"><code>${u.code.map((c) => renderCode(c, tokenKey, vars)).join("\n\n")}</code></pre></div>`,
     );
   }
   return [
-    `<div class="a15-cmp" data-a15>`,
-    `<p class="a15-legend"><span class="a15-w">${esc(t.legendLinked)}</span> <span class="a15-none">${esc(t.legendNone)}</span> <span>${esc(t.legendPlain)}</span></p>`,
-    `<div class="a15-split">`,
-    `<div class="a15-col"><p class="a15-col-h">${esc(t.textHead)}</p><div class="a15-text">`,
+    `<div class="ix-cmp" data-ix>`,
+    `<p class="ix-legend"><span class="ix-w">${esc(t.legendLinked)}</span> <span class="ix-none">${esc(t.legendNone)}</span> <span>${esc(t.legendPlain)}</span></p>`,
+    `<div class="ix-split">`,
+    `<div class="ix-col"><p class="ix-col-h">${esc(t.textHead)}</p><div class="ix-text">`,
     ...text,
     `</div></div>`,
-    `<div class="a15-col a15-side"><p class="a15-col-h">${esc(t.leanHead)}</p><div class="a15-lean" tabindex="-1">`,
+    `<div class="ix-col ix-side"><p class="ix-col-h">${esc(t.leanHead)}</p><div class="ix-lean" tabindex="-1">`,
     ...code,
     `</div>`,
-    `<aside class="a15-info" aria-live="polite" hidden><p class="a15-hint">${esc(t.hint)}</p><div class="a15-info-body"></div><button type="button" class="a15-clear" hidden>${esc(t.clear)}</button></aside>`,
+    `<aside class="ix-info" aria-live="polite" hidden><p class="ix-hint">${esc(t.hint)}</p><div class="ix-info-body"></div><button type="button" class="ix-clear" hidden>${esc(t.clear)}</button></aside>`,
     `</div>`,
-    `<svg class="a15-wires" aria-hidden="true"></svg>`,
+    `<svg class="ix-wires" aria-hidden="true"></svg>`,
     `</div>`,
     `</div>`,
   ].join("\n");
@@ -293,9 +293,9 @@ export function renderVocab(lang) {
       if (k) note(k, label);
     }
   }
-  const out = [`<div class="a15-vocab">`];
+  const out = [`<div class="ix-vocab">`];
   for (const [g, gl] of Object.entries(data.groups)) {
-    out.push(`<section class="a15-group"><p class="a15-group-h">${esc(gl[lang])}</p>`);
+    out.push(`<section class="ix-group"><p class="ix-group-h">${esc(gl[lang])}</p>`);
     for (const [k, el] of Object.entries(elements)) {
       if (el.group !== g) continue;
       const tok = tokenOf(k, el);
@@ -303,25 +303,25 @@ export function renderVocab(lang) {
       const l = [...(links.get(tok) ?? [])];
       const decl = decls.get(tok);
       out.push(
-        `<div class="a15-entry" data-entry="${esc(k)}" data-rel="${esc(r.map((x) => cache.tokenKey.get(x)).join(" "))}">`,
-        `<p class="a15-entry-h"><code class="a15-x" ${attrs([k])}>${esc(tok)}</code>${words.has(k) ? ` <span lang="ko">${esc(words.get(k).join(" · "))}</span>` : ""}</p>`,
+        `<div class="ix-entry" data-entry="${esc(k)}" data-rel="${esc(r.map((x) => cache.tokenKey.get(x)).join(" "))}">`,
+        `<p class="ix-entry-h"><code class="ix-x" ${attrs([k])}>${esc(tok)}</code>${words.has(k) ? ` <span lang="ko">${esc(words.get(k).join(" · "))}</span>` : ""}</p>`,
         `<p>${esc(el[lang])}</p>`,
         decl && decl.length === 1 && g !== "phrase"
-          ? `<p class="a15-entry-m"><code>${esc(decl[0])}</code></p>`
+          ? `<p class="ix-entry-m"><code>${esc(decl[0])}</code></p>`
           : t.from[g]
-            ? `<p class="a15-entry-m">${esc(t.from[g])}</p>`
+            ? `<p class="ix-entry-m">${esc(t.from[g])}</p>`
             : "",
-        r.length ? `<p class="a15-entry-m"><b>${esc(t.rel)}</b> ${r.map(esc).join(" ")}</p>` : "",
-        l.length ? `<p class="a15-entry-m"><b>${esc(t.links)}</b> ${l.map(esc).join(", ")}</p>` : "",
-        where.has(k) ? `<p class="a15-entry-m"><b>${esc(t.where)}</b> ${where.get(k).map(esc).join(" ")}</p>` : "",
+        r.length ? `<p class="ix-entry-m"><b>${esc(t.rel)}</b> ${r.map(esc).join(" ")}</p>` : "",
+        l.length ? `<p class="ix-entry-m"><b>${esc(t.links)}</b> ${l.map(esc).join(", ")}</p>` : "",
+        where.has(k) ? `<p class="ix-entry-m"><b>${esc(t.where)}</b> ${where.get(k).map(esc).join(" ")}</p>` : "",
         `</div>`,
       );
     }
     out.push(`</section>`);
   }
-  out.push(`<section class="a15-group"><p class="a15-group-h">${esc(t.none)}</p>`);
+  out.push(`<section class="ix-group"><p class="ix-group-h">${esc(t.none)}</p>`);
   for (const [k, n] of Object.entries(data.notes))
-    out.push(`<div class="a15-entry" data-entry="note:${esc(k)}"><p>${esc(n[lang])}</p></div>`);
+    out.push(`<div class="ix-entry" data-entry="note:${esc(k)}"><p>${esc(n[lang])}</p></div>`);
   out.push(`</section></div>`);
   return out.join("\n");
 }
@@ -329,7 +329,7 @@ export function renderVocab(lang) {
 /** One declaration as a code block, its elements marked like in the comparison. */
 export function declHtml(...names) {
   const { tokenKey } = load();
-  return `<pre class="a15-code a15-decl"><code>${names.map((n) => renderCode(declText(n).split("\n"), tokenKey)).join("\n\n")}</code></pre>`;
+  return `<pre class="ix-code ix-decl"><code>${names.map((n) => renderCode(declText(n).split("\n"), tokenKey)).join("\n\n")}</code></pre>`;
 }
 
 /** Exact lines of named declarations, for showing a norm outside the comparison. */
@@ -337,7 +337,7 @@ export function declText(...names) {
   const { decls } = load();
   return names.map((n) => {
     const d = decls.get(n);
-    if (!d) throw new Error(`article15: declaration ${n} not found`);
+    if (!d) throw new Error(`interpretation: declaration ${n} not found`);
     return d.join("\n");
   }).join("\n\n");
 }
@@ -345,7 +345,7 @@ export function declText(...names) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   load();
   if (process.argv.includes("--check")) {
-    console.log(`article15: ${cache.units.length} units match ${LEAN_PATH}`);
+    console.log(`interpretation: ${cache.units.length} units match ${LEAN_PATH}`);
   } else {
     const out = { decls: {} };
     for (const lang of ["en", "ko"]) out[lang] = { compare: renderCompare(lang), vocab: renderVocab(lang) };

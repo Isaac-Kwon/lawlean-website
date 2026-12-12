@@ -46,7 +46,7 @@
 .md-typeset .lx-card-more { margin: 0; padding: .45rem .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .66rem; }
 
 .lx-hero-in > * { min-width: 0; } /* long code lines scroll inside the card instead of widening the grid */
-.lx-card-code .a15-kw { color: var(--md-code-hl-keyword-color); } .lx-card-code .a15-str { color: var(--md-code-hl-string-color); }
+.lx-card-code .ix-kw { color: var(--md-code-hl-keyword-color); } .lx-card-code .ix-str { color: var(--md-code-hl-string-color); }
 
 .lx-strip { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 61rem; margin: 0 auto; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
 .lx-strip div { padding: 1.1rem .2rem; }

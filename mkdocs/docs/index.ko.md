@@ -22,8 +22,8 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-card" aria-label="예시: 개인정보 보호법 제15조제1항">
 <div class="lx-card-head"><span class="lx-dot"></span><span class="lx-dot"></span><span class="lx-dot"></span><span class="lx-card-name">L011357.A15.P1 · 수집</span></div>
 <div class="lx-card-law" lang="ko">개인정보처리자는 다음 각 호의 어느 하나에 해당하는 경우에는 개인정보를 수집할 수 있으며 그 수집 목적의 범위에서 이용할 수 있다.<small lang="ko">개인정보 보호법 제15조제1항. 아래 코드는 이 문장의 두 허용 가운데 수집이며, 컴파일된 파일에서 그대로 옮겼습니다.</small></div>
-<!-- a15:decl A15.P1.collect .lx-card-code -->
-<p class="lx-card-more"><a href="interpretation-example/">제15조 전체를 낱말별로 보기 →</a></p>
+<!-- ix:decl A15.P1.collect .lx-card-code -->
+<p class="lx-card-more"><a href="interpretation-example/">해석예시 보기 →</a></p>
 </div>
 </div>
 </section>

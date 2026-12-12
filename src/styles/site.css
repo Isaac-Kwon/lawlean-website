@@ -125,15 +125,15 @@ main > .lx-section { padding-top: clamp(3rem, 7vw, 5rem); }
   .lx-bar { grid-template-columns: 8rem 1fr 3rem; }
 }
 
-/* one provision: the Article 15 comparison (styles in mkdocs/docs/assets/a15.css, sized here for this root) */
-main .a15-code { font-size: .78rem; }
-main .a15-info, main .a15-vocab, main .a15-legend { font-size: .84rem; }
-main .a15-info { top: 1rem; }
+/* one provision: the Article 15 comparison (styles in mkdocs/docs/assets/interp.css, sized here for this root) */
+main .ix-code { font-size: .78rem; }
+main .ix-info, main .ix-vocab, main .ix-legend { font-size: .84rem; }
+main .ix-info { top: 1rem; }
 .sc-vocab { margin-top: 1rem; }
 .sc-vocab summary { cursor: pointer; margin-bottom: .8rem; }
 .lx-code { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .5rem; padding: .5rem .7rem; border-left: 1px solid var(--rule-strong); font-size: .76rem; line-height: 1.65; }
 @media (max-width: 34rem) {
-  main .a15-code { font-size: .7rem; }
+  main .ix-code { font-size: .7rem; }
 }
 
 /* how to read Lean */

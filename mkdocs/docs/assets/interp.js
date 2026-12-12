@@ -1,25 +1,25 @@
 // Article 15 comparison: statute on the left, Lean on the right. The statute scrolls with the page; the Lean
 // stays on screen and follows the unit being read. Pointing at, tapping or focusing a part of
 // one side shows where it is on the other: the element lights up, that side scrolls to it and lines join
-// the two. The panel explains the element. Markup: scripts/article15.mjs.
+// the two. The panel explains the element. Markup: scripts/interpretation.mjs.
 (function () {
   function init() {
-    var root = document.querySelector("[data-a15]");
+    var root = document.querySelector("[data-ix]");
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
-    var info = root.querySelector(".a15-info");
-    var body = info.querySelector(".a15-info-body");
-    var clearBtn = info.querySelector(".a15-clear");
+    var info = root.querySelector(".ix-info");
+    var body = info.querySelector(".ix-info-body");
+    var clearBtn = info.querySelector(".ix-clear");
     var entries = {};
     document.querySelectorAll("[data-entry]").forEach(function (e) { entries[e.dataset.entry] = e; });
     var byKey = {};
     document.querySelectorAll("[data-k]").forEach(function (n) {
       n.dataset.k.split(" ").forEach(function (k) { (byKey[k] = byKey[k] || []).push(n); });
     });
-    var split = root.querySelector(".a15-split");
-    var textPane = root.querySelector(".a15-text");
-    var leanPane = root.querySelector(".a15-lean");
-    var wires = root.querySelector(".a15-wires");
+    var split = root.querySelector(".ix-split");
+    var textPane = root.querySelector(".ix-text");
+    var leanPane = root.querySelector(".ix-lean");
+    var wires = root.querySelector(".ix-wires");
     var lit = [];
     var pinned = null;
     var from = null;
@@ -27,7 +27,7 @@
     var timer = 0;
     info.hidden = false;
 
-    var side = root.querySelector(".a15-side");
+    var side = root.querySelector(".ix-side");
     var units = Array.prototype.slice.call(textPane.querySelectorAll("[data-u]"));
     var blocks = units.map(function (u) { return leanPane.querySelector('[data-u="' + u.dataset.u + '"]'); });
     var at = -1;
@@ -138,7 +138,7 @@
         from = node;
         to.forEach(function (n) { light(n, "to"); });
         // Nothing of this element is written in the unit's other side: point at the unit as a whole.
-        if (!to.length) to = [block.querySelector(".a15-c-lab, .a15-lab")];
+        if (!to.length) to = [block.querySelector(".ix-c-lab, .ix-lab")];
       }
       clearTimeout(timer);
       timer = setTimeout(function () { reveal(other, goal); draw(); }, 80);
@@ -153,22 +153,22 @@
       to = [];
       draw();
       body.textContent = "";
-      root.classList.remove("a15-has");
+      root.classList.remove("ix-has");
       clearBtn.hidden = true;
     }
     function light(n, cls) { n.classList.add(cls); lit.push(n); }
 
     function show(node) {
       reset();
-      root.classList.add("a15-has");
+      root.classList.add("ix-has");
       light(node, "cur");
       connect(node);
       if (!node.dataset.k && !node.dataset.note) {
         // A whole unit: the two blocks are marked, nothing to explain.
-        root.classList.remove("a15-has");
+        root.classList.remove("ix-has");
       } else if (node.dataset.note) {
         var p = document.createElement("p");
-        p.className = "a15-entry-h";
+        p.className = "ix-entry-h";
         p.textContent = node.textContent;
         body.appendChild(p);
         var e = entries["note:" + node.dataset.note];

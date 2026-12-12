@@ -1,9 +1,9 @@
 ---
-// The Article 15 comparison, shared with the mkdocs page /interpretation-example/ (scripts/article15.mjs).
-import { renderCompare, renderVocab, LEAN_PATH } from "../../scripts/article15.mjs";
+// The Article 15 comparison, shared with the mkdocs page /interpretation-example/ (scripts/interpretation.mjs).
+import { renderCompare, renderVocab, LEAN_PATH } from "../../scripts/interpretation.mjs";
 import source from "../../mkdocs/snippets/SOURCE.json";
-import "../../mkdocs/docs/assets/a15.css";
-import { articleUrl, pageUrl, type Lang } from "../site";
+import "../../mkdocs/docs/assets/interp.css";
+import { exampleUrl, pageUrl, type Lang } from "../site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -36,8 +36,8 @@ const t = {
     <Fragment set:html={renderVocab(lang)} />
   </details>
   <p class="lx-note">{t.note}</p>
-  <p class="lx-note"><a href={articleUrl(lang)}>{t.more} →</a> · <a href={pageUrl(lang, "lean/")}>{t.how} →</a></p>
+  <p class="lx-note"><a href={exampleUrl(lang)}>{t.more} →</a> · <a href={pageUrl(lang, "lean/")}>{t.how} →</a></p>
 </section>
 <script>
-  import "../../mkdocs/docs/assets/a15.js";
+  import "../../mkdocs/docs/assets/interp.js";
 </script>

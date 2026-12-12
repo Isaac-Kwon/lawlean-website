@@ -6,10 +6,10 @@ og_title: "PIPA Article 15, word by word in Lean · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
-<section class="lx-hero a15-top">
+<section class="lx-hero ix-top">
 <div class="lx-hero-in lx-one">
 <div>
-<p class="a15-notice">This is an example of how a statute can be read in Lean; it is not actual output of lawlean. It does not guarantee any interpretation of the law.</p>
+<p class="ix-notice">This is an example of how a statute can be read in Lean; it is not actual output of lawlean. It does not guarantee any interpretation of the law.</p>
 <p class="lx-eyebrow">Personal Information Protection Act · Article 15(1)–(3)</p>
 <h1 class="lx-title">One article,<br>word by word</h1>
 <p class="lx-lede">Article 15 says when personal information may be collected and used. We read its three paragraphs, and the Decree article that paragraph 3 delegates to, and wrote them in Lean by hand. Each word of the text became a small element of its own. The same element is reused wherever the word comes back, so the paragraphs are tied together by the same symbols.</p>
@@ -23,7 +23,7 @@ hide: [navigation, toc, footer]
 
 <p class="lx-sub">The statute is on the left, the Lean on the right. Point at a part of the statute: the matching Lean is marked on the right and joined to it by a line. Click to keep it, Esc to release. It works from the Lean side too. Words with nothing in the Lean are struck through.</p>
 
-<!-- a15:compare -->
+<!-- ix:compare -->
 
 </section>
 
@@ -74,15 +74,15 @@ The same symbols link the paragraphs. These links are what let a theorem carry a
 
 ### Paragraph 1
 
-<!-- a15:decl A15.P1.collect A15.P1.use -->
+<!-- ix:decl A15.P1.collect A15.P1.use -->
 
 ### Paragraph 2
 
-<!-- a15:decl A15.P2.inform A15.P2.onChange -->
+<!-- ix:decl A15.P2.inform A15.P2.onChange -->
 
 ### Paragraph 3
 
-<!-- a15:decl A15.P3.use -->
+<!-- ix:decl A15.P3.use -->
 
 </section>
 
@@ -92,10 +92,10 @@ The same symbols link the paragraphs. These links are what let a theorem carry a
 
 <p class="lx-sub">Every element used above, with its declaration, the relations it takes part in (read from the Lean) and where it appears.</p>
 
-<details class="a15-fold" markdown="1">
+<details class="ix-fold" markdown="1">
 <summary>Show all elements and their relations</summary>
 
-<!-- a15:vocab -->
+<!-- ix:vocab -->
 
 </details>
 
@@ -113,7 +113,7 @@ Proved from the text as written:
 - Collecting on the consent ground triggers the duty to inform of ② (`A15.P2.consent_ground_triggers_notice`).
 - If the duty of ② was met, the data subject was told the very purpose that bounds the use in ①:
 
-<!-- a15:decl A15.P2.purpose_bounding_use_was_told -->
+<!-- ix:decl A15.P2.purpose_bounding_use_was_told -->
 
 - Paragraph 3 applies with no consent at all (`A15.P3.applies_without_consent`).
 - Without the second sentence of item 6, item 6 is not a ground (`A15.P1.I6_needs_proviso`).
@@ -122,7 +122,7 @@ Not provable without a further step:
 
 - That the range of ① is a range “reasonably related” to the purpose in ③. Both use the same purpose and the same `«범위»`, but the text does not say the one is the other, so the theorem takes the link as a hypothesis. The same claim without it is a validation case that must fail to compile.
 
-<!-- a15:decl A15.P3.range_from_P1 -->
+<!-- ix:decl A15.P3.range_from_P1 -->
 
 - That consent given without the notice of ② does not count under item 1. This is the named reading `A15.reading.informedConsent`.
 - That each matter of the Decree must come out in favour of the use, so a use without safeguards is barred. This is the named reading `A15.reading.cumulative`; the opposite reading weighs them together.

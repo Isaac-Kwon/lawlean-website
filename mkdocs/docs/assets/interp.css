@@ -1,0 +1,95 @@
+/* Article 15 comparison and glossary (scripts/interpretation.mjs, assets/interp.js).
+   Colours come from mkdocs-material when present, else from the Astro tokens. */
+.ix-cmp, .ix-vocab, .ix-decl {
+  --ix-ink: var(--md-default-fg-color, var(--ink, #1c1b18));
+  --ix-soft: var(--md-default-fg-color--light, var(--ink-soft, #5a574f));
+  --ix-rule: var(--md-default-fg-color--lightest, var(--rule, #dedacf));
+  --ix-surface: var(--md-code-bg-color, var(--surface, #f2f0ea));
+  --ix-paper: var(--md-default-bg-color, var(--paper, #fbfaf7));
+  --ix-accent: var(--md-accent-fg-color, var(--link, #1f3f7a));
+  --ix-mark: var(--mark, #f3e6b3);
+  --ix-rel: var(--md-accent-fg-color--transparent, rgba(31, 63, 122, .12));
+  --ix-code: var(--md-code-font-family, var(--font-code, ui-monospace, Consolas, monospace));
+}
+[data-md-color-scheme="default"] .ix-cmp, [data-md-color-scheme="default"] .ix-vocab { --ix-mark: #f3e6b3; }
+[data-md-color-scheme="slate"] .ix-cmp, [data-md-color-scheme="slate"] .ix-vocab { --ix-mark: #4a4220; }
+
+/* The comparison is wider than the text column: the statute flows with the page on the left, the Lean stays on
+   screen on the right. */
+.ix-cmp { --ix-top: .5rem; width: min(96vw, 84rem); margin: 1rem 0 2rem 50%; transform: translateX(-50%); }
+[data-md-color-scheme] .ix-cmp { --ix-top: 2.8rem; }
+.ix-legend { font-size: .72rem; color: var(--ix-soft); display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .6rem; }
+.ix-split { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
+.ix-col { display: flex; flex-direction: column; min-width: 0; }
+.ix-side { position: sticky; top: var(--ix-top); height: calc(100vh - var(--ix-top) - .5rem); }
+.ix-col-h { font-size: .72rem; font-weight: 700; margin: 0; padding-bottom: .25rem; border-bottom: 1px solid var(--ix-ink); }
+.ix-lean { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 0 .4rem 50% 0; scrollbar-width: thin; }
+.ix-u.at, .ix-c.at { border-left-color: var(--ix-rule); }
+.ix-art { font-weight: 700; font-size: .8rem; margin: 1.2rem 0 .5rem; }
+.ix-u, .ix-c { border-left: 2px solid transparent; }
+.ix-law { font-size: .82rem; line-height: 2.1; margin: 0 0 .6rem; padding-left: .5rem; }
+.ix-item { margin-left: 1.2rem; }
+.ix-lab { font-weight: 700; margin-right: .2rem; }
+.ix-c { margin: 0 0 .8rem; padding-left: .4rem; }
+.ix-c-lab { font-size: .66rem; color: var(--ix-soft); margin: 0 0 .15rem; }
+.ix-u.here, .ix-c.here { border-left-color: var(--ix-accent); }
+.ix-c.here .ix-code { background: var(--ix-rel); }
+.ix-c.here .ix-c-lab { color: var(--ix-accent); font-weight: 700; }
+.ix-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ix-wires path { fill: none; stroke: var(--ix-accent); stroke-width: 1.5; opacity: .75; }
+.ix-code {
+  margin: 0; padding: .45rem .7rem; overflow-x: auto; background: var(--ix-surface);
+  border-left: 2px solid var(--ix-rule); font-family: var(--ix-code); font-size: .68rem; line-height: 1.6;
+  color: var(--ix-ink);
+}
+.ix-code code { font: inherit; background: none; padding: 0; color: inherit; white-space: pre; }
+.ix-kw { color: var(--code-keyword, var(--md-code-hl-keyword-color, inherit)); }
+.ix-str, .ix-cm { color: var(--ix-soft); }
+
+.ix-w { border-bottom: 1px solid var(--ix-soft); cursor: pointer; }
+.ix-none { color: var(--ix-soft); border-bottom: 1px dashed var(--ix-soft); text-decoration: line-through; text-decoration-color: var(--ix-rule); cursor: help; }
+.ix-legend .ix-none, .ix-legend .ix-w { cursor: default; }
+.ix-x { cursor: pointer; border-radius: 2px; }
+.ix-w:focus-visible, .ix-x:focus-visible, .ix-none:focus-visible { outline: 2px solid var(--ix-accent); outline-offset: 1px; }
+.ix-w.on, .ix-x.on, .ix-none.cur { background: var(--ix-mark); border-bottom-color: var(--ix-ink); }
+.ix-w.cur, .ix-x.cur { outline: 1px solid var(--ix-ink); }
+.ix-x.to, .ix-w.to { outline: 2px solid var(--ix-accent); font-weight: 700; }
+.ix-w.rel, .ix-x.rel { background: var(--ix-rel); }
+
+.ix-info { flex: none; height: 7.5rem; overflow: auto; font-size: .74rem; line-height: 1.5; border-top: 1px solid var(--ix-ink); margin-top: .5rem; padding-top: .5rem; }
+.ix-info-body { columns: 3 18rem; column-gap: 1.6rem; }
+.ix-hint { color: var(--ix-soft); margin: 0 0 .5rem; }
+.ix-has .ix-hint { display: none; }
+.ix-info .ix-entry { margin: 0 0 .6rem; }
+.ix-info .ix-entry-h { font-size: .82rem; }
+.ix-clear { float: right; font: inherit; font-size: .72rem; color: var(--ix-accent); background: none; border: 1px solid var(--ix-rule); padding: .1rem .5rem; cursor: pointer; }
+
+.ix-vocab { columns: 2 20rem; column-gap: 2rem; font-size: .74rem; line-height: 1.5; margin: 1rem 0 2rem; }
+.ix-group { break-inside: avoid-column; margin: 0 0 1.2rem; }
+.ix-group-h { font-weight: 700; margin: 0 0 .4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--ix-rule); }
+.ix-entry { break-inside: avoid; margin: 0 0 .6rem; }
+.ix-entry p { margin: 0; }
+.ix-entry-h code { font-weight: 700; }
+.ix-entry-m { color: var(--ix-soft); overflow-wrap: anywhere; }
+.ix-entry-m b { font-weight: 600; margin-right: .3rem; }
+.ix-entry code { font-family: var(--ix-code); font-size: .95em; background: none; padding: 0; }
+
+@media (max-width: 60em) {
+  /* Stacked: statute above, Lean below, no lines. */
+  .ix-split { grid-template-columns: minmax(0, 1fr); gap: .8rem; align-items: stretch; }
+  .ix-side { top: auto; bottom: 0; height: 45vh; background: var(--ix-paper); }
+  .ix-wires { display: none; }
+  .ix-info { height: 4.5rem; }
+}
+@media (max-width: 30em) {
+  .ix-item { margin-left: .6rem; }
+  .ix-code { font-size: .62rem; }
+}
+
+/* On the article page the hero is kept short, so the comparison starts on the first screen. */
+.lx-hero.ix-top { padding: 1.6rem 0 1rem; }
+.lx-hero.ix-top + .lx-section { padding-top: 1.2rem; }
+.md-typeset .ix-top .lx-title { font-size: 1.5rem; margin: .2rem 0 .5rem; }
+.md-typeset .ix-top .lx-lede { margin: 0; font-size: .76rem; }
+.ix-fold > summary { cursor: pointer; font-size: .8rem; }
+.md-typeset .ix-notice { margin: 0 0 1rem; padding: .5rem .8rem; border: 1px solid var(--md-default-fg-color--light); font-size: .76rem; }

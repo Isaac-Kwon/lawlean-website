@@ -1,7 +1,7 @@
 # Word-by-word links between 개인정보 보호법 제15조 ①②③ (with 시행령 제14조의2) and its hand-written Lean.
 #
 # Lean source: mkdocs/snippets/lean/Lawlean/Examples/PIPA_A15_Reading.lean (copied from lawlean by
-# `npm run sync:snippets`). scripts/article15.mjs renders this file and fails the build when
+# `npm run sync:snippets`). scripts/interpretation.mjs renders this file and fails the build when
 #   - a unit's text with the markup removed differs from the `Source` literal of that unit in the Lean file
 #     (lawlean tests those literals against the pinned corpus), or
 #   - a key or declaration named here is missing from the Lean file, or

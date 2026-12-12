@@ -1,5 +1,5 @@
 ---
-import { declText } from "../../scripts/article15.mjs";
+import { declText } from "../../scripts/interpretation.mjs";
 import { pageUrl, type Lang } from "../site";
 
 interface Props { lang: Lang }
@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const en = lang === "en";
 const L = (a: string, b: string) => (en ? a : b);
 
-// Every block below is copied from the hand-written, compiled PIPA_A15_Reading.lean (scripts/article15.mjs).
+// Every block below is copied from the hand-written, compiled PIPA_A15_Reading.lean (scripts/interpretation.mjs).
 const collect = declText("A15.P1.collect").split("\n");
 const line = (prefix: string) => {
   const a = collect.findIndex((l) => l.trimStart().startsWith(prefix));

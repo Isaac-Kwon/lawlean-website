@@ -6,10 +6,10 @@ og_title: "개인정보 보호법 제15조를 낱말 단위로 Lean 에 · Lawle
 hide: [navigation, toc, footer]
 ---
 
-<section class="lx-hero a15-top">
+<section class="lx-hero ix-top">
 <div class="lx-hero-in lx-one">
 <div>
-<p class="a15-notice">본 예시는 lean 으로 법 조문을 해석할 때의 예시이며, 실제 lawlean 의 결과물이 아닙니다. 법령 해석을 담보하지 않습니다.</p>
+<p class="ix-notice">본 예시는 lean 으로 법 조문을 해석할 때의 예시이며, 실제 lawlean 의 결과물이 아닙니다. 법령 해석을 담보하지 않습니다.</p>
 <p class="lx-eyebrow">개인정보 보호법 · 제15조 제1항–제3항</p>
 <h1 class="lx-title">조문 하나를 낱말 단위로</h1>
 <p class="lx-lede">제15조는 개인정보를 언제 수집하고 이용할 수 있는지 정합니다. 세 항과, 제3항이 위임한 시행령 조문을 읽고 Lean 으로 직접 썼습니다. 조문의 낱말 하나하나가 작은 요소가 됩니다. 같은 낱말이 다시 나오면 같은 요소를 다시 쓰므로, 세 항은 같은 기호로 이어집니다.</p>
@@ -23,7 +23,7 @@ hide: [navigation, toc, footer]
 
 <p class="lx-sub">왼쪽이 조문, 오른쪽이 Lean 입니다. 조문의 한 부분에 마우스를 올리면 오른쪽에서 대응하는 곳이 표시되고 선으로 이어집니다. 누르면 고정되고, Esc 로 풉니다. 반대로 Lean 에서 올려도 됩니다. Lean 에 대응하는 것이 없는 말에는 취소선을 그었습니다.</p>
 
-<!-- a15:compare -->
+<!-- ix:compare -->
 
 </section>
 
@@ -74,15 +74,15 @@ hide: [navigation, toc, footer]
 
 ### 제1항
 
-<!-- a15:decl A15.P1.collect A15.P1.use -->
+<!-- ix:decl A15.P1.collect A15.P1.use -->
 
 ### 제2항
 
-<!-- a15:decl A15.P2.inform A15.P2.onChange -->
+<!-- ix:decl A15.P2.inform A15.P2.onChange -->
 
 ### 제3항
 
-<!-- a15:decl A15.P3.use -->
+<!-- ix:decl A15.P3.use -->
 
 </section>
 
@@ -92,10 +92,10 @@ hide: [navigation, toc, footer]
 
 <p class="lx-sub">위에서 쓴 요소 전부입니다. 선언, Lean 에서 읽어 낸 관계, 나오는 곳을 함께 적었습니다.</p>
 
-<details class="a15-fold" markdown="1">
+<details class="ix-fold" markdown="1">
 <summary>요소 전체와 관계 펼치기</summary>
 
-<!-- a15:vocab -->
+<!-- ix:vocab -->
 
 </details>
 
@@ -113,7 +113,7 @@ hide: [navigation, toc, footer]
 - 동의를 근거로 수집하면 ②의 알릴 의무가 생깁니다 (`A15.P2.consent_ground_triggers_notice`).
 - ②의 의무를 다했다면, ①의 이용을 묶는 바로 그 수집 목적을 정보주체에게 알린 것입니다.
 
-<!-- a15:decl A15.P2.purpose_bounding_use_was_told -->
+<!-- ix:decl A15.P2.purpose_bounding_use_was_told -->
 
 - ③은 동의가 전혀 없어도 적용됩니다 (`A15.P3.applies_without_consent`).
 - 제6호 제2문이 맞지 않으면 제6호는 근거가 되지 않습니다 (`A15.P1.I6_needs_proviso`).
@@ -122,7 +122,7 @@ hide: [navigation, toc, footer]
 
 - ①의 범위가 ③의 “합리적으로 관련된 범위” 라는 것. 둘은 같은 목적과 같은 `«범위»` 를 쓰지만, 조문은 하나가 곧 다른 하나라고 말하지 않습니다. 그래서 정리는 그 연결을 가정으로 받습니다. 가정 없이 같은 주장을 하는 파일은 컴파일에 실패해야 하는 검증 사례입니다.
 
-<!-- a15:decl A15.P3.range_from_P1 -->
+<!-- ix:decl A15.P3.range_from_P1 -->
 
 - ②의 사항을 알리지 않고 받은 동의는 제1호의 동의가 아니라는 것. 이름 붙인 읽기 `A15.reading.informedConsent` 입니다.
 - 시행령의 사항이 모두 이용 쪽이어야 하므로 안전조치 없는 이용은 안 된다는 것. 이름 붙인 읽기 `A15.reading.cumulative` 이며, 반대 읽기는 사항들을 종합해서 판단합니다.
