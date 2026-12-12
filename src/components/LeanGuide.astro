@@ -1,0 +1,110 @@
+---
+import { decl } from "../data/fixture";
+import consent from "../data/consent.lean?raw";
+import { pageUrl, type Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const L = (a: string, b: string) => (en ? a : b);
+
+const n1 = decl("A15.P1.N1");
+const n2 = decl("A15.P1.N2");
+const slice = (from: string, to: string) => {
+  const a = n1.findIndex((l) => l.includes(from));
+  const b = n1.findIndex((l) => l.includes(to));
+  if (a < 0 || b < a) throw new Error(`lean guide: ${from} … ${to} not found`);
+  return n1.slice(a, b + 1).join("\n");
+};
+
+const symbols: [string, string, string][] = [
+  ["def A : T := …", "Gives the name A, of kind T, to what follows.", "T라는 종류의 것에 A라는 이름을 붙입니다."],
+  [":", "“has type”: what kind of thing this is.", "‘~의 종류이다’. 타입을 적습니다."],
+  [":=", "“is defined as”.", "‘~로 정의한다’."],
+  ["{ f := v, … }", "A record: a form with named fields, filled in.", "이름 붙은 칸을 채운 서식(레코드)입니다."],
+  ["fun w (x, i) => …", "A function: given a situation w, a person x and information i, …", "함수입니다. 상황 w, 사람 x, 정보 i가 주어지면 …"],
+  ["_", "A value that is given but not used.", "주어지지만 쓰지 않는 값입니다."],
+  ["P w x", "P holds of x in situation w. Arguments follow without brackets or commas.", "상황 w에서 x가 P이다. 괄호와 쉼표 없이 인자를 나열합니다."],
+  ["∧", "and", "그리고"],
+  ["∨", "or", "또는"],
+  ["¬", "not", "아니다"],
+  ["→", "if … then …", "~이면 ~이다"],
+  ["∃ y : Entity, …", "There is some y such that …", "…을 만족하는 y가 있다."],
+  ["∀ y, …", "For every y, …", "모든 y에 대해 …"],
+  ["«개인정보»", "A name written in Korean. The « » let a name hold any characters.", "한국어 이름입니다. « » 안에는 어떤 글자든 이름으로 쓸 수 있습니다."],
+  [".permission", "One value from a fixed list: here, the kind of norm.", "정해진 목록의 값 하나입니다. 여기서는 규범의 종류입니다."],
+  ["opaque", "Declared but not defined: Lean knows the name and its type, nothing more.", "선언만 하고 정의하지 않습니다. 이름과 타입만 압니다."],
+  ["theorem t (h : P) : Q := proof", "From the assumption h, Q follows, and here is the proof that Lean checks.", "가정 h에서 Q가 나오며, 뒤에 적은 증명을 Lean이 검사합니다."],
+  ["⟨a, b, …⟩", "Puts the pieces of evidence together.", "증거 조각을 하나로 묶습니다."],
+  ["--  and  /-- … -/  and  --|", "Comments for readers. Lean ignores them.", "사람이 읽는 주석입니다. Lean은 무시합니다."],
+];
+---
+<section class="lx-hero">
+  <div class="lx-hero-in lx-one">
+    <div>
+      <p class="lx-eyebrow">{L("How to read Lean", "Lean 읽는 법")}</p>
+      <h1 class="lx-title">{L("Lean that a machine checks", "기계가 검사하고")}<br /><span class="lx-soft">{L("and a person can read", "사람이 읽는 Lean")}</span></h1>
+      <p class="lx-lede">{L("Lean is a language for writing definitions and proofs that a computer verifies. No programming background is needed to follow one provision through it. The example is Article 15(1) of the Personal Information Protection Act.",
+        "Lean은 정의와 증명을 적으면 컴퓨터가 검증하는 언어입니다. 조문 하나를 따라 읽는 데 프로그래밍 지식은 필요하지 않습니다. 예시는 개인정보 보호법 제15조제1항입니다.")}</p>
+    </div>
+  </div>
+</section>
+
+<section class="lx-section">
+  <h2 class="lx-h2">{L("What the check covers", "검사가 다루는 범위")}</h2>
+  <div class="lx-grid2">
+    <div class="lx-feat"><h3>{L("Lean checks", "Lean이 확인하는 것")}</h3><p>{L("Every name is declared, every argument has the right kind, and every proof step really follows.", "모든 이름이 선언되었는지, 인자의 종류가 맞는지, 증명의 각 단계가 정말 따라 나오는지 확인합니다.")}</p></div>
+    <div class="lx-feat"><h3>{L("People check", "사람이 확인하는 것")}</h3><p>{L("Whether the Lean says what the statute says. A missing object or proviso can compile without complaint, so the text has to stay next to the code.", "Lean이 조문의 뜻을 그대로 담았는지는 사람이 봅니다. 목적어나 단서가 빠져도 컴파일은 되기 때문에 원문을 코드 옆에 두어야 합니다.")}</p></div>
+  </div>
+</section>
+
+<section class="lx-section" id="symbols">
+  <h2 class="lx-h2">{L("Symbol by symbol", "기호 하나씩")}</h2>
+  <table class="lx-score">
+    <thead><tr><th>{L("You see", "보이는 것")}</th><th>{L("It means", "뜻")}</th></tr></thead>
+    <tbody>{symbols.map(([s, e, k]) => <tr><td><code>{s}</code></td><td>{en ? e : k}</td></tr>)}</tbody>
+  </table>
+</section>
+
+<section class="lx-section" id="walk">
+  <h2 class="lx-h2">{L("Walking through Article 15(1)", "제15조제1항 따라 읽기")}</h2>
+  <p class="lx-sub" lang="ko">개인정보처리자는 다음 각 호의 어느 하나에 해당하는 경우에는 개인정보를 수집할 수 있으며 그 수집 목적의 범위에서 이용할 수 있다.</p>
+
+  <div class="lg-step">
+    <h3>{L("1. The name and the kind of rule", "1. 이름과 규범의 종류")}</h3>
+    <pre class="lx-code"><code>{slice("def A15.P1.N1", "kind :=")}</code></pre>
+    <p>{L("The name carries the provision: Article 15, paragraph 1, first norm. NormB is a form for a norm, and (Entity × Entity) says it is about a pair: a controller x and a piece of information i. “May” makes it a permission.",
+      "이름에 조문이 담겨 있습니다. 제15조 제1항의 첫 번째 규범입니다. NormB는 규범 서식이고, (Entity × Entity)는 개인정보처리자 x와 정보 i, 두 대상에 관한 규범이라는 뜻입니다. ‘할 수 있다’는 허용입니다.")}</p>
+  </div>
+  <div class="lg-step">
+    <h3>{L("2. Who", "2. 누구")}</h3>
+    <pre class="lx-code"><code>{slice("subject :=", "subject :=")}</code></pre>
+    <p>{L("Read it as: in situation w, x is a personal information controller. That word is defined in Article 2, so Lean refers to the definition instead of repeating it.",
+      "‘상황 w에서 x는 개인정보처리자이다’로 읽습니다. 제2조에 정의된 말이라서 정의를 다시 쓰지 않고 이름으로 가리킵니다.")}</p>
+  </div>
+  <div class="lg-step">
+    <h3>{L("3. When: seven items, joined by ∨", "3. 언제: 일곱 개 호를 ∨로 잇기")}</h3>
+    <pre class="lx-code"><code>{slice("cond :=", "P1.I7")}</code></pre>
+    <p>{L("The condition first says that i is personal information. “Any one of the following” then becomes a chain of ∨. Item 1 says there is a person y and a consent d: y is the data subject of i, and d goes from y to x about i. Items 5 to 7 use words such as “urgent” or “legitimate” that the law does not define. Lean stores the phrase as evaluative2 and does not decide what it means.",
+      "조건은 먼저 i가 개인정보라고 말합니다. ‘어느 하나’는 ∨의 연결이 됩니다. 제1호는 사람 y와 동의 d가 있다고 말합니다. y는 정보 i의 정보주체이고, d는 y가 x에게 i에 관해 한 것입니다. 제5호부터 제7호의 ‘긴급히’, ‘정당한’ 같은 말은 법이 뜻을 정하지 않았습니다. Lean은 evaluative2에 문구를 담아 두고 뜻을 정하지 않습니다.")}</p>
+  </div>
+  <div class="lg-step">
+    <h3>{L("4. What may be done, and to what", "4. 무엇에 대해 무엇을")}</h3>
+    <pre class="lx-code"><code>{n1.slice(n1.findIndex((l) => l.includes("act :="))).join("\n")}</code></pre>
+    <p>{L("There is an act e, it is a collection, x does it, and it is done to i, the personal information named in the condition. Without the object the sentence would permit “collecting” anything at all. An earlier hand-written Lean version of this provision did exactly that.",
+      "행위 e가 있고, e는 수집이며, x가 하고, 대상은 조건에서 개인정보라고 한 i입니다. 목적어가 없으면 무엇이든 ‘수집’할 수 있다는 말이 됩니다. 이 조문의 이전 손작성 Lean이 그랬습니다.")}</p>
+  </div>
+  <div class="lg-step">
+    <h3>{L("5. The second half of the sentence", "5. 문장의 뒷부분")}</h3>
+    <pre class="lx-code"><code>{n2.join("\n")}</code></pre>
+    <p>{L("Use is a second permission with its own condition: the information was collected by x. The limit “within the purpose of collection” is a symbol with no definition. It is also a simplification: the statute means lawfully collected.",
+      "이용은 조건이 따로 있는 두 번째 허용입니다. x가 그 정보를 수집했어야 합니다. ‘수집 목적의 범위’는 정의 없는 기호입니다. 조건은 단순화한 것입니다. 조문의 뜻은 적법하게 수집한 경우입니다.")}</p>
+  </div>
+  <div class="lg-step">
+    <h3>{L("6. A first proof", "6. 첫 번째 증명")}</h3>
+    <pre class="lx-code"><code>{consent.trim()}</code></pre>
+    <p>{L("This theorem was written by hand for this page. It says: if i is personal information and its data subject y has consented, the condition of the first norm holds. The proof is one line. Or.inl picks the left side of the first ∨ (item 1), and ⟨y, d, …⟩ hands over the pieces. If a hypothesis were missing, Lean would reject it.",
+      "이 페이지를 위해 손으로 쓴 정리입니다. i가 개인정보이고 정보주체 y의 동의가 있으면 첫 번째 규범의 조건이 성립합니다. 증명은 한 줄입니다. Or.inl은 첫 ∨의 왼쪽(제1호)을 고르고, ⟨y, d, …⟩는 필요한 조각을 넘깁니다. 가정이 하나라도 빠지면 Lean이 받아들이지 않습니다.")}</p>
+  </div>
+  <p class="lx-note">{L("The declarations are generator output; statute comments are omitted. ", "선언은 프로그램이 생성한 것이며 조문 주석은 생략했습니다. ")}<a href={pageUrl(lang) + "#provision"}>{L("Point through it phrase by phrase →", "문구별로 짚어 보기 →")}</a></p>
+</section>

@@ -2,11 +2,11 @@
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
-import { REPO_URL, docsUrl, pageUrl, type Lang } from "../site";
+import { REPO_URL, docsUrl, pageUrl, type Lang, type Page } from "../site";
 
 interface Props {
   lang: Lang;
-  page: "" | "analysis/";
+  page: Page;
   title: string;
   ogTitle: string;
   description: string;
@@ -14,13 +14,13 @@ interface Props {
 const { lang, page, title, ogTitle, description } = Astro.props;
 const other: Lang = lang === "en" ? "ko" : "en";
 const t = {
-  en: { home: "Home", analysis: "Analysis", docs: "Docs", skip: "Skip to content", other: "한국어", source: "Source data" },
-  ko: { home: "홈", analysis: "분석", docs: "문서", skip: "본문으로 건너뛰기", other: "English", source: "원문 데이터" },
+  en: { home: "Home", analysis: "Analysis", lean: "Read Lean", roadmap: "Roadmap", docs: "Docs", skip: "Skip to content", other: "한국어", source: "Source data" },
+  ko: { home: "홈", analysis: "분석", lean: "Lean 읽기", roadmap: "로드맵", docs: "문서", skip: "본문으로 건너뛰기", other: "English", source: "원문 데이터" },
 }[lang];
 // Paths here are relative to the canonical root, not to this build's base.
 const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = (l: Lang) => abs(`${l === "ko" ? "ko/" : ""}${page}`);
-const image = abs(`og-${page ? "analysis-" : ""}${lang}.png`);
+const image = abs(`og-${page === "analysis/" ? "analysis-" : ""}${lang}.png`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -52,6 +52,8 @@ const image = abs(`og-${page ? "analysis-" : ""}${lang}.png`);
       <nav>
         <a href={pageUrl(lang)} aria-current={page === "" ? "page" : undefined}>{t.home}</a>
         <a href={pageUrl(lang, "analysis/")} aria-current={page === "analysis/" ? "page" : undefined}>{t.analysis}</a>
+        <a href={pageUrl(lang, "lean/")} aria-current={page === "lean/" ? "page" : undefined}>{t.lean}</a>
+        <a href={pageUrl(lang, "roadmap/")} aria-current={page === "roadmap/" ? "page" : undefined}>{t.roadmap}</a>
         <a href={docsUrl(lang)}>{t.docs}</a>
         <a href={REPO_URL}>GitHub</a>
         <a href={pageUrl(other, page)} hreflang={other} lang={other}>{t.other}</a>

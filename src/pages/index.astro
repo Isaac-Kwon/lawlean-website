@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import body from "../fragments/en/home.html?raw";
-import { fill } from "../site";
+import Home from "../components/Home.astro";
 ---
 <Base
   lang="en"
@@ -10,5 +9,5 @@ import { fill } from "../site";
   ogTitle="Lawlean: Korean statutes as checkable logic"
   description="Parsing, cross-referencing and checking 5,786 Korean statutes, and translating them into Lean 4."
 >
-  <Fragment set:html={fill(body, "en")} />
+  <Home lang="en" />
 </Base>

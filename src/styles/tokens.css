@@ -10,6 +10,7 @@
   --code-keyword: #6b2f6b;
   --code-string: #2f5d3a;
   --bar: #4a5568;
+  --mark: #f3e6b3;
   /* data categories of the dependency strips */
   --cat-ext: #3f51b5;
   --cat-implicit: #b45309;
@@ -38,6 +39,7 @@
     --code-keyword: #d7a6d7;
     --code-string: #9fcfaa;
     --bar: #94a3b8;
+    --mark: #4a4220;
     --cat-ext: #8c9bf0;
     --cat-implicit: #f0b44c;
     --cat-deleg: #3cc7b4;

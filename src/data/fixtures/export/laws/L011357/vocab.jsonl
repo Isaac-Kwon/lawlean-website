@@ -1,0 +1,14 @@
+{"arity":1,"def":"(∃ p. 생존자(p) ∧ 관한정보(i,p) ∧ (직접식별(i,p) ∨ 결합식별(i,p))) ∨ 가명정보(i)","kind":"def","name":"개인정보","params":["i"],"src":"L011357.A2.I1"}
+{"arity":1,"def":"∃ f. 개인정보파일(f) ∧ 업무목적운용(x,f) ∧ ∃ i. 개인정보(i) ∧ 처리(x,i)","kind":"def","name":"개인정보처리자","params":["x"],"src":"L011357.A2.I5"}
+{"arity":2,"kind":"prim","name":"계약이행필요","src":"L011357.A15.P1.I4"}
+{"arity":1,"gloss":"가목 열거는 TODO","instrument":"대통령령","kind":"delegated","name":"공공기관","src":"L011357.A2.I6","what":"가목 기관 + 나목 대통령령으로 정하는 기관"}
+{"arity":2,"kind":"ot","name":"공공안전긴급","phrase":"공공의 안전과 안녕을 위하여 긴급히 필요","src":"L011357.A15.P1.I7"}
+{"arity":2,"kind":"ot","name":"급박한이익","phrase":"명백히 … 급박한 … 이익을 위하여 필요","src":"L011357.A15.P1.I5"}
+{"arity":1,"gloss":"e 는 동의 (행위자 = 정보주체, 상대방 = 처리자, 대상 = 정보)","kind":"prim","name":"동의","src":"L011357.A15.P1.I1"}
+{"arity":2,"gloss":"법률에 특별한 규정이 있거나 법령상 의무 준수에 불가피","kind":"prim","name":"법령상불가피","src":"L011357.A15.P1.I2"}
+{"arity":2,"kind":"prim","name":"소관업무불가피","src":"L011357.A15.P1.I3"}
+{"arity":1,"gloss":"e 는 수집 행위","kind":"prim","name":"수집","src":"L011357.A2.I2"}
+{"arity":2,"gloss":"이용 e 가 정보 i 의 수집 목적 범위 안","kind":"prim","name":"수집목적범위","src":"L011357.A15.P1"}
+{"arity":1,"kind":"prim","name":"이용","src":"L011357.A2.I2"}
+{"arity":2,"kind":"ot","name":"정당한이익우선","phrase":"정당한 이익 … 명백하게 정보주체의 권리보다 우선","src":"L011357.A15.P1.I6"}
+{"arity":2,"def":"관한정보(i,y) ∧ (직접식별(i,y) ∨ 결합식별(i,y))","gloss":"y 는 정보 i 의 정보주체","kind":"def","name":"정보주체","params":["y","i"],"src":"L011357.A2.I3"}
