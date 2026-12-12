@@ -1,6 +1,6 @@
 ---
 template: home.html
-title: Article 15
+title: Interpretation example
 description: "Article 15(1)-(3) of the Personal Information Protection Act in hand-written Lean 4, compared with the statute word by word."
 og_title: "PIPA Article 15, word by word in Lean · Lawlean"
 hide: [navigation, toc, footer]
