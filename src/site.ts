@@ -8,5 +8,5 @@ export const pageUrl = (lang: Lang, page: Page = "") => `${BASE}${lang === "ko" 
 
 // Documentation is built by mkdocs into the same output (mkdocs/, scripts/build-docs.mjs).
 export const docsUrl = (lang: Lang) => `${BASE}${lang === "ko" ? "ko/" : ""}docs/`;
-// The Article 15 page (mkdocs/docs/article15.*.md).
-export const articleUrl = (lang: Lang) => `${BASE}${lang === "ko" ? "ko/" : ""}article15/`;
+// The Article 15 page (mkdocs/docs/interpretation-example.*.md).
+export const articleUrl = (lang: Lang) => `${BASE}${lang === "ko" ? "ko/" : ""}interpretation-example/`;

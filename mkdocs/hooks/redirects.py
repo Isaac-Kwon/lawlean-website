@@ -19,15 +19,24 @@ STUB = """<!doctype html><html><head><meta charset="utf-8"><title>Moved</title>
 """
 
 
+# Renamed pages: old path -> new path, within the same language.
+RENAMED = {"article15": "interpretation-example"}
+
+
+def write(site, old, to):
+    path = os.path.join(site, old, "index.html")
+    if os.path.exists(path):
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(STUB.format(to=to))
+
+
 def on_post_build(config, **kwargs):
     site = config["site_dir"]
     for prefix in ("", "ko/"):
+        for old, new in RENAMED.items():
+            write(site, prefix + old, "../" + new + "/")
         for old in OLD:
             depth = (prefix + old).count("/") + 1
-            to = "../" * depth + prefix + "docs/" + old + "/"
-            path = os.path.join(site, prefix, old, "index.html")
-            if os.path.exists(path):
-                continue
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(STUB.format(to=to))
+            write(site, prefix + old, "../" * depth + prefix + "docs/" + old + "/")

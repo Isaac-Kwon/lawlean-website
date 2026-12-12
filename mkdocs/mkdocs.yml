@@ -112,7 +112,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Analysis: analysis.md
-  - Interpretation example: article15.md
+  - Interpretation example: interpretation-example.md
   - Docs:
       - docs/index.md
       - Getting started: docs/getting-started.md

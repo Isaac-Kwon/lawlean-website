@@ -36,7 +36,7 @@
 
 ## How to read it
 
-Each word of the text is a small element declared once and reused: defined terms and acts from Article 2 (`«개인정보»`, `«정보주체»`, `«수집»`, `«이용»`, `«동의»` …), roles of an act (`«행위자»` actor, `«상대방»` counterpart, `«대상»` object, `«내용»` content), nouns and acts of this article (`«목적»`, `«이익»`, `«범위»`, `«요청»` …), and relations for the small words that join them (`«귀속»` whose, `«목적의»` purpose of an act, `«기준»` range set by, `«범위안»` inside a range). No predicate stands for a whole phrase. The [Article 15 page](../../article15.md) compares text and Lean word by word.
+Each word of the text is a small element declared once and reused: defined terms and acts from Article 2 (`«개인정보»`, `«정보주체»`, `«수집»`, `«이용»`, `«동의»` …), roles of an act (`«행위자»` actor, `«상대방»` counterpart, `«대상»` object, `«내용»` content), nouns and acts of this article (`«목적»`, `«이익»`, `«범위»`, `«요청»` …), and relations for the small words that join them (`«귀속»` whose, `«목적의»` purpose of an act, `«기준»` range set by, `«범위안»` inside a range). No predicate stands for a whole phrase. The [Article 15 page](../../interpretation-example.md) compares text and Lean word by word.
 
 | Text | Lean |
 |---|---|

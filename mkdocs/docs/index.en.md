@@ -23,7 +23,7 @@ hide: [navigation, toc, footer]
 <div class="lx-card-head"><span class="lx-dot"></span><span class="lx-dot"></span><span class="lx-dot"></span><span class="lx-card-name">L011357.A15.P1 · collect</span></div>
 <div class="lx-card-law" lang="ko">개인정보처리자는 다음 각 호의 어느 하나에 해당하는 경우에는 개인정보를 수집할 수 있으며 그 수집 목적의 범위에서 이용할 수 있다.<small lang="en">Personal Information Protection Act, Art. 15(1). The code is the first of the sentence’s two permissions, collection, copied from the compiled file.</small></div>
 <!-- a15:decl A15.P1.collect .lx-card-code -->
-<p class="lx-card-more"><a href="article15/">Article 15 in full, word by word →</a></p>
+<p class="lx-card-more"><a href="interpretation-example/">Article 15 in full, word by word →</a></p>
 </div>
 </div>
 </section>
