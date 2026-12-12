@@ -8,5 +8,6 @@ export const pageUrl = (lang: Lang, page: Page = "") => `${BASE}${lang === "ko" 
 
 // Documentation is built by mkdocs into the same output (mkdocs/, scripts/build-docs.mjs).
 export const docsUrl = (lang: Lang) => `${BASE}${lang === "ko" ? "ko/" : ""}docs/`;
+// The roadmap ("roadmap/") is a mkdocs page too (mkdocs/docs/roadmap.*.md).
 // The Article 15 page (mkdocs/docs/interpretation-example.*.md).
 export const exampleUrl = (lang: Lang) => `${BASE}${lang === "ko" ? "ko/" : ""}interpretation-example/`;

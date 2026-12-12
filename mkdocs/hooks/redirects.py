@@ -5,7 +5,7 @@ Old links such as /lawlean/pipeline/graph/ and /lawlean/ko/lean/ keep working.
 import os
 
 OLD = [
-    "getting-started", "methodology", "ids", "viewer", "roadmap",
+    "getting-started", "methodology", "ids", "viewer",
     "pipeline", "pipeline/enumerate", "pipeline/graph", "pipeline/analyses",
     "pipeline/llm", "pipeline/lean-check", "pipeline/corpora", "pipeline/bench",
     "lean", "lean/example", "lean/open-texture", "lean/legal",

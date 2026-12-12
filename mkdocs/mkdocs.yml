@@ -37,14 +37,17 @@ theme:
 hooks:
   - hooks/redirects.py
   - hooks/interpretation.py
+  - hooks/roadmap.py
 
 extra_css:
   - assets/extra.css
   - assets/interp.css
+  - assets/roadmap.css
 
 extra_javascript:
   - assets/dep.js
   - assets/interp.js
+  - assets/roadmap.js
 
 plugins:
   - search:
@@ -135,3 +138,4 @@ nav:
           - Defect checks & concept closure: docs/lean/checks.md
       - Viewer: docs/viewer.md
       - Roadmap: docs/roadmap.md
+  - Roadmap: roadmap.md
