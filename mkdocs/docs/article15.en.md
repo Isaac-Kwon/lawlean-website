@@ -6,15 +6,24 @@ og_title: "PIPA Article 15, word by word in Lean · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
-<section class="lx-hero">
+<section class="lx-hero a15-top">
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">Personal Information Protection Act · Article 15(1)–(3)</p>
 <h1 class="lx-title">One article,<br>word by word</h1>
 <p class="lx-lede">Article 15 says when personal information may be collected and used. We read its three paragraphs, and the Decree article that paragraph 3 delegates to, and wrote them in Lean by hand. Each word of the text became a small element of its own. The same element is reused wherever the word comes back, so the paragraphs are tied together by the same symbols.</p>
-<p class="lx-lede">Every piece of Lean on this page is copied, at build time, from <code>lean/Lawlean/Examples/PIPA_A15_Reading.lean</code>, a file that compiles in the Lawlean library. The statute text is the <code>Source</code> text in that file, which a test compares with the pinned corpus. The build stops if the two drift apart.</p>
 </div>
 </div>
+</section>
+
+<section class="lx-section" markdown="1">
+
+## Text and Lean, element by element {: .lx-h2 }
+
+<p class="lx-sub">The statute is on the left, the Lean on the right. Point at a part of the statute: the matching Lean is marked on the right and joined to it by a line. Click to keep it, Esc to release. It works from the Lean side too. Words with nothing in the Lean are struck through.</p>
+
+<!-- a15:compare -->
+
 </section>
 
 <section class="lx-section" markdown="1">
@@ -78,21 +87,16 @@ The same symbols link the paragraphs. These links are what let a theorem carry a
 
 <section class="lx-section" markdown="1">
 
-## Text and Lean, element by element {: .lx-h2 }
-
-<p class="lx-sub">Point at a word, tap it, or move to it with Tab. The same element lights up wherever it comes back, in every paragraph and item, and in the Lean. Elements related to it in the same unit get a lighter mark. Words with no counterpart in the Lean are struck through.</p>
-
-<!-- a15:compare -->
-
-</section>
-
-<section class="lx-section" markdown="1">
-
 ## Shared vocabulary {: .lx-h2 }
 
 <p class="lx-sub">Every element used above, with its declaration, the relations it takes part in (read from the Lean) and where it appears.</p>
 
+<details class="a15-fold" markdown="1">
+<summary>Show all elements and their relations</summary>
+
 <!-- a15:vocab -->
+
+</details>
 
 </section>
 
@@ -127,5 +131,7 @@ Readings made in the definitions, for a lawyer to check: the ground of ① gover
 Not modelled: time (each formula speaks of one situation), Articles 16, 22 and 22-2, Article 17(4), and how ③ fits with Article 18(1). The whole file, with its header, is on the [example page](docs/lean/example.md).
 
 <p class="lx-note">That the Lean compiles does not show that it says what the law says. The readings are candidates for review.</p>
+
+<p class="lx-note">Every piece of Lean on this page is copied, at build time, from <code>lean/Lawlean/Examples/PIPA_A15_Reading.lean</code>, a file that compiles in the Lawlean library. The statute text is the <code>Source</code> text in that file, which a test compares with the pinned corpus. The build stops if the two drift apart.</p>
 
 </section>

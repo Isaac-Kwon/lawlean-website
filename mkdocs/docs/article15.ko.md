@@ -6,15 +6,24 @@ og_title: "개인정보 보호법 제15조를 낱말 단위로 Lean 에 · Lawle
 hide: [navigation, toc, footer]
 ---
 
-<section class="lx-hero">
+<section class="lx-hero a15-top">
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">개인정보 보호법 · 제15조 제1항–제3항</p>
-<h1 class="lx-title">조문 하나를<br>낱말 단위로</h1>
+<h1 class="lx-title">조문 하나를 낱말 단위로</h1>
 <p class="lx-lede">제15조는 개인정보를 언제 수집하고 이용할 수 있는지 정합니다. 세 항과, 제3항이 위임한 시행령 조문을 읽고 Lean 으로 직접 썼습니다. 조문의 낱말 하나하나가 작은 요소가 됩니다. 같은 낱말이 다시 나오면 같은 요소를 다시 쓰므로, 세 항은 같은 기호로 이어집니다.</p>
-<p class="lx-lede">이 페이지의 Lean 은 모두 빌드할 때 <code>lean/Lawlean/Examples/PIPA_A15_Reading.lean</code> 에서 그대로 가져옵니다. 이 파일은 Lawlean 라이브러리에서 컴파일됩니다. 조문은 같은 파일의 <code>Source</code> 문자열이며, 테스트가 고정된 코퍼스와 비교합니다. 둘이 어긋나면 빌드가 멈춥니다.</p>
 </div>
 </div>
+</section>
+
+<section class="lx-section" markdown="1">
+
+## 조문과 Lean, 요소별로 {: .lx-h2 }
+
+<p class="lx-sub">왼쪽이 조문, 오른쪽이 Lean 입니다. 조문의 한 부분에 마우스를 올리면 오른쪽에서 대응하는 곳이 표시되고 선으로 이어집니다. 누르면 고정되고, Esc 로 풉니다. 반대로 Lean 에서 올려도 됩니다. Lean 에 대응하는 것이 없는 말에는 취소선을 그었습니다.</p>
+
+<!-- a15:compare -->
+
 </section>
 
 <section class="lx-section" markdown="1">
@@ -78,21 +87,16 @@ hide: [navigation, toc, footer]
 
 <section class="lx-section" markdown="1">
 
-## 조문과 Lean, 요소별로 {: .lx-h2 }
-
-<p class="lx-sub">낱말을 가리키거나 누르거나 Tab 으로 옮겨 가 보세요. 같은 요소가 모든 항과 호, 그리고 Lean 에서 함께 표시됩니다. 같은 단위 안에서 그 요소와 관계로 이어진 요소는 옅게 표시됩니다. Lean 에 대응하는 것이 없는 말에는 취소선을 그었습니다.</p>
-
-<!-- a15:compare -->
-
-</section>
-
-<section class="lx-section" markdown="1">
-
 ## 공통 어휘 {: .lx-h2 }
 
 <p class="lx-sub">위에서 쓴 요소 전부입니다. 선언, Lean 에서 읽어 낸 관계, 나오는 곳을 함께 적었습니다.</p>
 
+<details class="a15-fold" markdown="1">
+<summary>요소 전체와 관계 펼치기</summary>
+
 <!-- a15:vocab -->
+
+</details>
 
 </section>
 
@@ -127,5 +131,7 @@ hide: [navigation, toc, footer]
 다루지 않은 것: 시간 (식 하나는 한 상황만 말함), 제16조, 제22조, 제22조의2, 제17조제4항, 그리고 ③과 제18조제1항의 관계. 머리말을 포함한 파일 전체는 [예시 페이지](docs/lean/example.md)에 있습니다.
 
 <p class="lx-note">Lean 이 컴파일된다고 해서 법의 뜻과 같다는 것이 증명되지는 않습니다. 위의 읽기는 검토 후보입니다.</p>
+
+<p class="lx-note">이 페이지의 Lean 은 모두 빌드할 때 <code>lean/Lawlean/Examples/PIPA_A15_Reading.lean</code> 에서 그대로 가져옵니다. 이 파일은 Lawlean 라이브러리에서 컴파일됩니다. 조문은 같은 파일의 <code>Source</code> 문자열이며, 테스트가 고정된 코퍼스와 비교합니다. 둘이 어긋나면 빌드가 멈춥니다.</p>
 
 </section>

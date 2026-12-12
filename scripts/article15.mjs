@@ -16,7 +16,8 @@ const dataFile = `${root}src/data/article15.yaml`;
 
 const T = {
   en: {
-    hint: "Point at, tap or focus a marked word, in the text or in the Lean.",
+    hint: "Point at a part of the statute to see where it is in the Lean, or the reverse. Click to keep it.",
+    textHead: "Statute", leanHead: "Lean 4",
     clear: "Clear",
     rel: "Relations", links: "Links", words: "In the text", where: "Appears in",
     none: "Not in the Lean", noneTitle: "No counterpart in the Lean",
@@ -31,7 +32,8 @@ const T = {
     decreeTitle: "시행령 제14조의2 (개인정보의 추가적인 이용ㆍ제공의 기준 등)",
   },
   ko: {
-    hint: "표시된 낱말을 가리키거나 누르거나 Tab 으로 고르세요. 조문 쪽이든 Lean 쪽이든 됩니다.",
+    hint: "조문의 한 부분에 마우스를 올리면 대응하는 Lean 이 표시됩니다. 반대쪽도 됩니다. 누르면 고정됩니다.",
+    textHead: "조문", leanHead: "Lean 4",
     clear: "지우기",
     rel: "관계", links: "잇는 것", words: "조문의 말", where: "나오는 곳",
     none: "Lean 에 없음", noneTitle: "Lean 에 대응하는 것이 없음",
@@ -197,14 +199,15 @@ function attrs(keys) {
   return `data-k="${esc(keys.join(" "))}" tabindex="0"`;
 }
 
-function renderCode(lines, tokenKey) {
+// `vars`: variable name → element key, for the declarations where a variable stands for a noun of the text.
+function renderCode(lines, tokenKey, vars = {}) {
   return lines
     .map((line) =>
       (line.match(TOKEN) ?? [])
         .map((t) => {
           if (t.startsWith("--")) return `<span class="a15-cm">${esc(t)}</span>`;
           if (t.startsWith('"')) return `<span class="a15-str">${esc(t)}</span>`;
-          const k = tokenKey.get(t);
+          const k = tokenKey.get(t) ?? (Object.hasOwn(vars, t) ? vars[t] : undefined);
           if (k) return `<span class="a15-x" ${attrs([k])}>${esc(t)}</span>`;
           if (KEYWORDS.has(t)) return `<span class="a15-kw">${esc(t)}</span>`;
           return esc(t);
@@ -225,35 +228,50 @@ function renderSegs(segs, lang, notes) {
     .join("");
 }
 
-/** The comparison: statute units with their Lean, and an info panel (filled by a15.js). */
+/** The comparison: the statute on the left, its Lean on the right, and an info panel (filled by a15.js). */
 export function renderCompare(lang) {
   const { units, tokenKey, data } = load();
   const t = T[lang];
-  const out = [`<div class="a15-cmp" data-a15>`, `<div class="a15-main">`];
-  out.push(
-    `<p class="a15-legend"><span class="a15-w">${esc(t.legendLinked)}</span> <span class="a15-none">${esc(t.legendNone)}</span> <span>${esc(t.legendPlain)}</span></p>`,
-  );
+  const text = [];
+  const code = [];
   let law = "";
   for (const u of units) {
     const l = u.id.split(".")[0];
     if (l !== law) {
-      out.push(`<p class="a15-art" lang="ko">${esc(l === "L011468" ? t.decreeTitle : t.title)}</p>`);
+      const title = esc(l === "L011468" ? t.decreeTitle : t.title);
+      text.push(`<p class="a15-art" lang="ko">${title}</p>`);
+      code.push(`<p class="a15-art" lang="ko">${title}</p>`);
       law = l;
     }
-    const item = u.id.includes(".I");
-    out.push(
-      `<div class="a15-u${item ? " a15-item" : ""}" id="a15-${esc(u.id.replace(/\./g, "-"))}" data-unit="${esc(unitLabel(u, lang))}">`,
-      `<p class="a15-law" lang="ko"><span class="a15-lab">${esc(item ? u.label : u.label)}</span> ${renderSegs(u.segs, lang, data.notes)}</p>`,
-      `<pre class="a15-code" aria-label="${esc(t.lean)}"><code>${u.code.map((c) => renderCode(c, tokenKey)).join("\n\n")}</code></pre>`,
-      `</div>`,
+    const item = u.id.includes(".I") ? " a15-item" : "";
+    const uid = esc(u.id.replace(/\./g, "-"));
+    text.push(
+      `<p class="a15-u a15-law${item}" id="a15-${uid}" data-u="${uid}" lang="ko"><span class="a15-lab">${esc(u.label)}</span> ${renderSegs(u.segs, lang, data.notes)}</p>`,
+    );
+    // In a `Ground` (the items of ①) x, i and c are the controller, the information and the collection.
+    const vars = /\.A15\.P1\.I\d+$/.test(u.id)
+      ? Object.fromEntries(Object.entries({ x: "«개인정보처리자»", i: "«개인정보»", c: "«수집»" }).map(([v, tok]) => [v, tokenKey.get(tok)]))
+      : {};
+    code.push(
+      `<div class="a15-c" data-u="${uid}"><p class="a15-c-lab">${esc(unitLabel(u, lang))}</p>`,
+      `<pre class="a15-code"><code>${u.code.map((c) => renderCode(c, tokenKey, vars)).join("\n\n")}</code></pre></div>`,
     );
   }
-  out.push(`</div>`);
-  out.push(
+  return [
+    `<div class="a15-cmp" data-a15>`,
+    `<p class="a15-legend"><span class="a15-w">${esc(t.legendLinked)}</span> <span class="a15-none">${esc(t.legendNone)}</span> <span>${esc(t.legendPlain)}</span></p>`,
+    `<div class="a15-split">`,
+    `<div class="a15-col"><p class="a15-col-h">${esc(t.textHead)}</p><div class="a15-pane a15-text" tabindex="-1">`,
+    ...text,
+    `</div></div>`,
+    `<div class="a15-col"><p class="a15-col-h">${esc(t.leanHead)}</p><div class="a15-pane a15-lean" tabindex="-1">`,
+    ...code,
+    `</div></div>`,
+    `<svg class="a15-wires" aria-hidden="true"></svg>`,
+    `</div>`,
     `<aside class="a15-info" aria-live="polite" hidden><p class="a15-hint">${esc(t.hint)}</p><div class="a15-info-body"></div><button type="button" class="a15-clear" hidden>${esc(t.clear)}</button></aside>`,
-  );
-  out.push(`</div>`);
-  return out.join("\n");
+    `</div>`,
+  ].join("\n");
 }
 
 /** Glossary of the shared elements, grouped; the info panel copies its entries. */

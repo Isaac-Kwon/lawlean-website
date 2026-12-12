@@ -14,15 +14,25 @@
 [data-md-color-scheme="default"] .a15-cmp, [data-md-color-scheme="default"] .a15-vocab { --a15-mark: #f3e6b3; }
 [data-md-color-scheme="slate"] .a15-cmp, [data-md-color-scheme="slate"] .a15-vocab { --a15-mark: #4a4220; }
 
-.a15-cmp { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1.6rem; align-items: start; margin: 1rem 0 2rem; }
-.a15-main { min-width: 0; }
-.a15-legend { font-size: .72rem; color: var(--a15-soft); display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 1rem; }
-.a15-art { font-weight: 700; margin: 1.6rem 0 .4rem; }
-.a15-art:first-of-type { margin-top: .4rem; }
-.a15-u { margin: 0 0 1.2rem; }
-.a15-item { margin-left: 1.4rem; }
-.a15-law { line-height: 2; margin: 0 0 .3rem; }
+/* The comparison is wider than the text column: statute left, Lean right, each scrolling on its own. */
+.a15-cmp { width: min(96vw, 84rem); margin: 1rem 0 2rem 50%; transform: translateX(-50%); }
+.a15-legend { font-size: .72rem; color: var(--a15-soft); display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .6rem; }
+.a15-split { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; height: max(22rem, calc(100vh - 17rem)); }
+.a15-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.a15-col-h { font-size: .72rem; font-weight: 700; margin: 0; padding-bottom: .25rem; border-bottom: 1px solid var(--a15-ink); }
+.a15-pane { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 .4rem 4rem 0; scrollbar-width: thin; }
+.a15-art { font-weight: 700; font-size: .8rem; margin: 1.2rem 0 .5rem; }
+.a15-u, .a15-c { border-left: 2px solid transparent; }
+.a15-law { font-size: .82rem; line-height: 2.1; margin: 0 0 .6rem; padding-left: .5rem; }
+.a15-item { margin-left: 1.2rem; }
 .a15-lab { font-weight: 700; margin-right: .2rem; }
+.a15-c { margin: 0 0 .8rem; padding-left: .4rem; }
+.a15-c-lab { font-size: .66rem; color: var(--a15-soft); margin: 0 0 .15rem; }
+.a15-u.here, .a15-c.here { border-left-color: var(--a15-accent); }
+.a15-c.here .a15-code { background: var(--a15-rel); }
+.a15-c.here .a15-c-lab { color: var(--a15-accent); font-weight: 700; }
+.a15-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.a15-wires path { fill: none; stroke: var(--a15-accent); stroke-width: 1.5; opacity: .75; }
 .a15-code {
   margin: 0; padding: .45rem .7rem; overflow-x: auto; background: var(--a15-surface);
   border-left: 2px solid var(--a15-rule); font-family: var(--a15-code); font-size: .68rem; line-height: 1.6;
@@ -39,14 +49,16 @@
 .a15-w:focus-visible, .a15-x:focus-visible, .a15-none:focus-visible { outline: 2px solid var(--a15-accent); outline-offset: 1px; }
 .a15-w.on, .a15-x.on, .a15-none.cur { background: var(--a15-mark); border-bottom-color: var(--a15-ink); }
 .a15-w.cur, .a15-x.cur { outline: 1px solid var(--a15-ink); }
+.a15-x.to, .a15-w.to { outline: 2px solid var(--a15-accent); font-weight: 700; }
 .a15-w.rel, .a15-x.rel { background: var(--a15-rel); }
 
-.a15-info { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto; font-size: .74rem; line-height: 1.5; border-top: 1px solid var(--a15-ink); padding-top: .5rem; }
+.a15-info { height: 7.5rem; overflow: auto; font-size: .74rem; line-height: 1.5; border-top: 1px solid var(--a15-ink); margin-top: .5rem; padding-top: .5rem; }
+.a15-info-body { columns: 3 18rem; column-gap: 1.6rem; }
 .a15-hint { color: var(--a15-soft); margin: 0 0 .5rem; }
 .a15-has .a15-hint { display: none; }
-.a15-info .a15-entry { margin: 0 0 .9rem; }
+.a15-info .a15-entry { margin: 0 0 .6rem; }
 .a15-info .a15-entry-h { font-size: .82rem; }
-.a15-clear { font: inherit; font-size: .72rem; color: var(--a15-accent); background: none; border: 1px solid var(--a15-rule); padding: .1rem .5rem; cursor: pointer; }
+.a15-clear { float: right; font: inherit; font-size: .72rem; color: var(--a15-accent); background: none; border: 1px solid var(--a15-rule); padding: .1rem .5rem; cursor: pointer; }
 
 .a15-vocab { columns: 2 20rem; column-gap: 2rem; font-size: .74rem; line-height: 1.5; margin: 1rem 0 2rem; }
 .a15-group { break-inside: avoid-column; margin: 0 0 1.2rem; }
@@ -59,11 +71,19 @@
 .a15-entry code { font-family: var(--a15-code); font-size: .95em; background: none; padding: 0; }
 
 @media (max-width: 60em) {
-  .a15-cmp { display: block; }
-  .a15-info { position: sticky; bottom: 0; top: auto; max-height: 40vh; background: var(--a15-paper); padding: .5rem .2rem; margin: 0 -.2rem; box-shadow: 0 -1px 0 var(--a15-ink); border-top: 0; }
-  .a15-cmp:not(.a15-has) .a15-info { max-height: 3.2rem; }
+  /* Stacked: statute above, Lean below, no lines. */
+  .a15-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; height: 78vh; }
+  .a15-wires { display: none; }
+  .a15-info { height: 5.5rem; }
 }
 @media (max-width: 30em) {
   .a15-item { margin-left: .6rem; }
   .a15-code { font-size: .62rem; }
 }
+
+/* On the article page the hero is kept short, so the comparison starts on the first screen. */
+.lx-hero.a15-top { padding: 1.6rem 0 1rem; }
+.lx-hero.a15-top + .lx-section { padding-top: 1.2rem; }
+.md-typeset .a15-top .lx-title { font-size: 1.5rem; margin: .2rem 0 .5rem; }
+.md-typeset .a15-top .lx-lede { margin: 0; font-size: .76rem; }
+.a15-fold > summary { cursor: pointer; font-size: .8rem; }

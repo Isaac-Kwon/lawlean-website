@@ -1,5 +1,6 @@
-// Article 15 comparison: pointing at, tapping or focusing a marked word lights up the same element in the
-// statute, in the Lean and in the glossary, and the panel explains it. Markup: scripts/article15.mjs.
+// Article 15 comparison: statute on the left, Lean on the right. Pointing at, tapping or focusing a part of
+// one side shows where it is on the other: the element lights up, that side scrolls to it and lines join
+// the two. The panel explains the element. Markup: scripts/article15.mjs.
 (function () {
   function init() {
     var root = document.querySelector("[data-a15]");
@@ -14,13 +15,100 @@
     document.querySelectorAll("[data-k]").forEach(function (n) {
       n.dataset.k.split(" ").forEach(function (k) { (byKey[k] = byKey[k] || []).push(n); });
     });
+    var split = root.querySelector(".a15-split");
+    var textPane = root.querySelector(".a15-text");
+    var leanPane = root.querySelector(".a15-lean");
+    var wires = root.querySelector(".a15-wires");
     var lit = [];
     var pinned = null;
+    var from = null;
+    var to = [];
+    var timer = 0;
     info.hidden = false;
 
+    function all(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
+    function has(n, keys) { return n.dataset.k.split(" ").some(function (k) { return keys.indexOf(k) >= 0; }); }
+
+    // Scroll one pane (never the page) until n is inside it.
+    function reveal(pane, n) {
+      var p = pane.getBoundingClientRect();
+      var r = n.getBoundingClientRect();
+      if (r.top < p.top + 8 || r.bottom > p.bottom - 8)
+        pane.scrollTo({ top: pane.scrollTop + r.top - p.top - Math.min(p.height / 3, 120), behavior: "smooth" });
+      var pre = n.closest("pre");
+      if (!pre) return;
+      var b = pre.getBoundingClientRect();
+      if (r.left < b.left || r.right > b.right) pre.scrollLeft += r.left - b.left - 24;
+    }
+
+    function seen(n, pane) {
+      var p = pane.getBoundingClientRect();
+      var r = n.getClientRects()[0];
+      if (!r || r.bottom <= p.top || r.top >= p.bottom) return null;
+      var pre = n.closest("pre");
+      if (pre) {
+        var b = pre.getBoundingClientRect();
+        if (r.right <= b.left || r.left >= b.right) return null;
+      }
+      return r;
+    }
+
+    // Lines from the pointed part to its counterparts that are in view (side-by-side layout only).
+    function draw() {
+      while (wires.firstChild) wires.removeChild(wires.firstChild);
+      if (!from || getComputedStyle(wires).display === "none") return;
+      var leftward = leanPane.contains(from);
+      var a = seen(from, leftward ? leanPane : textPane);
+      if (!a) return;
+      var o = split.getBoundingClientRect();
+      // Three lines at most; every match stays highlighted.
+      to.slice(0, 3).forEach(function (n) {
+        var b = seen(n, leftward ? textPane : leanPane);
+        if (!b) return;
+        var l = leftward ? b : a;
+        var r = leftward ? a : b;
+        var x1 = l.right - o.left, y1 = l.bottom - o.top - 2;
+        var x2 = r.left - o.left, y2 = r.bottom - o.top - 2;
+        var mid = (x2 - x1) / 2;
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M" + x1 + " " + y1 + "C" + (x1 + mid) + " " + y1 + " " + (x2 - mid) + " " + y2 + " " + x2 + " " + y2);
+        wires.appendChild(path);
+      });
+    }
+
+    // Mark the other side of `node` and bring it into view.
+    function connect(node) {
+      var inText = textPane.contains(node);
+      if (!inText && !leanPane.contains(node)) return;
+      var here = node.closest("[data-u]");
+      if (!here) return;
+      var other = inText ? leanPane : textPane;
+      var block = other.querySelector('[data-u="' + here.dataset.u + '"]');
+      light(here, "here");
+      light(block, "here");
+      var goal = block;
+      if (node.dataset.k) {
+        var keys = node.dataset.k.split(" ");
+        var match = function (el) { return all(el, "[data-k]").filter(function (n) { return has(n, keys); }); };
+        to = match(block);
+        if (to.length) goal = to[0];
+        from = node;
+        to.forEach(function (n) { light(n, "to"); });
+        // Nothing of this element is written in the unit's other side: point at the unit as a whole.
+        if (!to.length) to = [block.querySelector(".a15-c-lab, .a15-lab")];
+      }
+      clearTimeout(timer);
+      timer = setTimeout(function () { reveal(other, goal); draw(); }, 80);
+      draw();
+    }
+
     function reset() {
-      lit.forEach(function (n) { n.classList.remove("on", "rel", "cur"); });
+      lit.forEach(function (n) { n.classList.remove("on", "rel", "cur", "here", "to"); });
       lit = [];
+      clearTimeout(timer);
+      from = null;
+      to = [];
+      draw();
       body.textContent = "";
       root.classList.remove("a15-has");
       clearBtn.hidden = true;
@@ -31,7 +119,11 @@
       reset();
       root.classList.add("a15-has");
       light(node, "cur");
-      if (node.dataset.note) {
+      connect(node);
+      if (!node.dataset.k && !node.dataset.note) {
+        // A whole unit: the two blocks are marked, nothing to explain.
+        root.classList.remove("a15-has");
+      } else if (node.dataset.note) {
         var p = document.createElement("p");
         p.className = "a15-entry-h";
         p.textContent = node.textContent;
@@ -40,7 +132,8 @@
         if (e) body.appendChild(e.cloneNode(true));
       } else {
         var keys = node.dataset.k.split(" ");
-        var unit = node.closest(".a15-u");
+        var here = node.closest("[data-u]");
+        var units = here ? all(split, '[data-u="' + here.dataset.u + '"]') : [];
         keys.forEach(function (k) {
           (byKey[k] || []).forEach(function (n) { light(n, "on"); });
           var e = entries[k];
@@ -48,10 +141,12 @@
           var c = e.cloneNode(true);
           c.querySelectorAll("[tabindex]").forEach(function (x) { x.removeAttribute("tabindex"); });
           body.appendChild(c);
-          if (unit && e.dataset.rel)
+          if (e.dataset.rel)
             e.dataset.rel.split(" ").forEach(function (r) {
-              unit.querySelectorAll("[data-k]").forEach(function (n) {
-                if (n.dataset.k.split(" ").indexOf(r) >= 0 && !n.classList.contains("on")) light(n, "rel");
+              units.forEach(function (u) {
+                all(u, "[data-k]").forEach(function (n) {
+                  if (n.dataset.k.split(" ").indexOf(r) >= 0 && !n.classList.contains("on")) light(n, "rel");
+                });
               });
             });
         });
@@ -60,14 +155,15 @@
     }
 
     function target(ev) {
-      var t = ev.target.closest && ev.target.closest("[data-k], [data-note]");
+      var t = ev.target.closest && ev.target.closest("[data-k], [data-note], [data-u]");
       return t && document.contains(t) && !info.contains(t) ? t : null;
     }
 
     document.addEventListener("pointerover", function (ev) {
       if (ev.pointerType === "touch") return;
       var t = target(ev);
-      if (t) show(t);
+      // A kept selection is not replaced by merely passing over a unit.
+      if (t && !(pinned && !t.dataset.k && !t.dataset.note)) show(t);
     });
     document.addEventListener("pointerout", function (ev) {
       if (ev.pointerType === "touch" || !target(ev)) return;
@@ -93,6 +189,8 @@
       if ((ev.key === "Enter" || ev.key === " ") && target(ev)) ev.preventDefault();
     });
     clearBtn.addEventListener("click", function () { pinned = null; reset(); });
+    root.addEventListener("scroll", draw, true);
+    window.addEventListener("resize", draw);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
