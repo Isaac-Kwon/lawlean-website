@@ -92,3 +92,4 @@
 .md-typeset .a15-top .lx-title { font-size: 1.5rem; margin: .2rem 0 .5rem; }
 .md-typeset .a15-top .lx-lede { margin: 0; font-size: .76rem; }
 .a15-fold > summary { cursor: pointer; font-size: .8rem; }
+.md-typeset .a15-notice { margin: 0 0 1rem; padding: .5rem .8rem; border: 1px solid var(--md-default-fg-color--light); font-size: .76rem; }
