@@ -1,0 +1,195 @@
+# Source of truth for the roadmap page. Public wording only.
+# status: done | doing | planned. A track's status follows from its items.
+updated: "2026-12-12"
+
+# The analysis pipeline, in order.
+trunk:
+  - id: enumerate
+    name: { en: "Enumerate", ko: "열거" }
+    status: done
+    gives:
+      en: "Every article, paragraph and item has a stable ID you can cite and link to."
+      ko: "모든 조·항·호에 인용하고 연결할 수 있는 고정 ID가 있습니다."
+  - id: graph
+    name: { en: "Reference graph", ko: "참조 관계도" }
+    status: done
+    gives:
+      en: "Shows what a provision cites, what cites it and where a term is defined."
+      ko: "조문이 무엇을 인용하고 어디에서 인용되는지, 용어가 어디서 정의되는지 보여 줍니다."
+  - id: rules
+    name: { en: "Rule-based checks", ko: "규칙 검사" }
+    status: done
+    gives:
+      en: "Lists review candidates such as broken references and differing definitions, without a language model."
+      ko: "깨진 참조, 서로 다른 정의 같은 검토 후보를 언어모델 없이 찾습니다."
+  - id: sym
+    name: { en: "Logical form", ko: "논리식" }
+    status: doing
+    gives:
+      en: "States who must or may do what, and when, as formulas that can be compared across laws."
+      ko: "누가 언제 무엇을 해야 하고 할 수 있는지를 법령끼리 비교할 수 있는 식으로 적습니다."
+  - id: lean
+    name: { en: "Lean code", ko: "Lean 코드" }
+    status: doing
+    gives:
+      en: "Turns the formulas into code that a computer checks and a person can read."
+      ko: "식을 컴퓨터가 검사하고 사람이 읽을 수 있는 코드로 옮깁니다."
+  - id: checks
+    name: { en: "Proof checks", ko: "증명 검사" }
+    status: doing
+    gives:
+      en: "Statements that must prove and statements that must fail, to catch a wrong formalization."
+      ko: "증명되어야 하는 문장과 증명되면 안 되는 문장으로 잘못된 형식화를 잡아냅니다."
+
+# Tool tracks. Each one is useful by itself.
+tracks:
+  - id: docs
+    name: { en: "Method and docs", ko: "방법과 문서" }
+    items:
+      - name: { en: "Purpose and evaluation method", ko: "목적과 평가 방법" }
+        status: done
+        gives:
+          en: "Says what the results can be trusted for, and what they cannot."
+          ko: "결과를 어디까지 믿을 수 있는지 밝힙니다."
+      - name: { en: "Pipeline manual", ko: "파이프라인 설명서" }
+        status: done
+        gives:
+          en: "Lets others rerun each step and see what it reads and writes."
+          ko: "단계마다 무엇을 읽고 쓰는지 알고 직접 다시 돌릴 수 있습니다."
+  - id: datasets
+    name: { en: "Open datasets", ko: "공개 데이터셋" }
+    items:
+      - name: { en: "Export format", ko: "내보내기 형식" }
+        status: done
+        gives:
+          en: "A documented, diff-friendly layout for laws, references and Lean."
+          ko: "법령, 참조, Lean을 담는 문서화된 형식입니다. 변경분을 비교하기 쉽습니다."
+      - name: { en: "Data served as files", ko: "파일로 제공하는 데이터" }
+        status: doing
+        gives:
+          en: "Read the analysis over the web without running the pipeline."
+          ko: "파이프라인을 돌리지 않고도 웹에서 분석 결과를 읽을 수 있습니다."
+      - name: { en: "Parquet releases", ko: "Parquet 배포본" }
+        status: planned
+        gives:
+          en: "Load the tables into pandas, R, DuckDB or Spark for your own research."
+          ko: "pandas, R, DuckDB, Spark에 바로 불러 직접 분석할 수 있습니다."
+  - id: nlp
+    name: { en: "Korean legal NLP", ko: "한국어 법령 NLP" }
+    items:
+      - name: { en: "Clause splitting and particle roles", ko: "절 분리와 조사 역할" }
+        status: done
+        gives:
+          en: "Finds candidate subjects, objects and recipients in a long legal sentence."
+          ko: "긴 법령 문장에서 주어, 목적어, 상대방 후보를 찾습니다."
+      - name: { en: "Grounding check", ko: "근거 확인" }
+        status: done
+        gives:
+          en: "Flags words in a model's output that the statute never uses."
+          ko: "모델 출력에서 법령에 없는 말을 표시합니다."
+      - name: { en: "Legal verb lexicon", ko: "법령 동사 사전" }
+        status: doing
+        gives:
+          en: "Common legal verbs with examples, and which near-synonyms need to be kept apart."
+          ko: "자주 쓰는 법령 동사와 예문, 구별해야 하는 비슷한 말을 정리합니다."
+      - name: { en: "Word flow and glossary", ko: "단어 흐름과 용어집" }
+        status: planned
+        gives:
+          en: "Shows which words disappear between the text and the Lean."
+          ko: "조문에서 Lean으로 가면서 사라지는 단어를 보여 줍니다."
+  - id: llm
+    name: { en: "Model runs", ko: "언어모델 실행" }
+    items:
+      - name: { en: "Batch recovery and statistics", ko: "배치 결과 회수와 통계" }
+        status: doing
+        gives:
+          en: "Paid model results are kept and counted instead of being run again."
+          ko: "이미 실행한 모델 결과를 다시 돌리지 않고 모아서 셉니다."
+      - name: { en: "Cheaper, targeted reruns", ko: "필요한 부분만 다시 실행" }
+        status: planned
+        gives:
+          en: "Only the articles that look wrong are sent to a model again, small samples first."
+          ko: "이상해 보이는 조문만 작은 표본부터 다시 모델에 보냅니다."
+  - id: lean
+    name: { en: "Lean foundation library", ko: "Lean 기초 라이브러리" }
+    items:
+      - name: { en: "Common legal vocabulary", ko: "공통 법률 어휘" }
+        status: done
+        gives:
+          en: "Shared types for norms, sanctions and deeming clauses."
+          ko: "규범, 제재, 간주 규정을 위한 공통 타입입니다."
+      - name: { en: "Annotated and plain Lean", ko: "주석 있는 Lean과 없는 Lean" }
+        status: doing
+        gives:
+          en: "One version for reading next to the statute, one for building on."
+          ko: "조문 옆에서 읽는 판과 다른 코드의 바탕이 되는 판을 함께 만듭니다."
+      - name: { en: "Contrary reading, switchable", ko: "켜고 끌 수 있는 반대해석" }
+        status: doing
+        gives:
+          en: "Argue from the opposite case only when you say so explicitly."
+          ko: "명시한 경우에만 반대해석을 가정으로 씁니다."
+      - name: { en: "Constitution and Civil Act core", ko: "헌법과 민법 총칙" }
+        status: planned
+        gives:
+          en: "Hand-written foundations that other statutes can import."
+          ko: "다른 법령이 가져다 쓸 수 있도록 손으로 쓴 기초입니다."
+  - id: viewer
+    name: { en: "Viewer", ko: "뷰어" }
+    items:
+      - name: { en: "Statute, term and Lean views", ko: "법령·용어·Lean 보기" }
+        status: doing
+        gives:
+          en: "Browse the structure of a law and see which text each Lean line comes from."
+          ko: "법령 구조를 훑고 Lean의 각 줄이 어느 문구에서 왔는지 봅니다."
+      - name: { en: "Statistics with phrase filters", ko: "문구 조건 통계" }
+        status: planned
+        gives:
+          en: "Count provisions that contain, or leave out, a given phrase."
+          ko: "특정 문구가 있거나 없는 조문을 셉니다."
+  - id: platform
+    name: { en: "Platform", ko: "플랫폼" }
+    items:
+      - name: { en: "Run records and command line", ko: "실행 기록과 명령줄 도구" }
+        status: doing
+        gives:
+          en: "Every result records what it was made from, so it can be reproduced."
+          ko: "결과마다 무엇으로 만들었는지 기록해 다시 만들 수 있습니다."
+      - name: { en: "Background service and job balancer", ko: "백그라운드 서비스와 작업 분배" }
+        status: planned
+        gives:
+          en: "Long jobs keep running while you close the window."
+          ko: "창을 닫아도 긴 작업이 계속 돌아갑니다."
+      - name: { en: "Terminal and desktop apps", ko: "터미널·데스크톱 앱" }
+        status: planned
+        gives:
+          en: "Start and watch analyses without typing commands."
+          ko: "명령어를 입력하지 않고 분석을 실행하고 지켜봅니다."
+  - id: ml
+    name: { en: "Dedicated models", ko: "전용 모델" }
+    items:
+      - name: { en: "Small models for legal tasks", ko: "법령 작업용 작은 모델" }
+        status: planned
+        gives:
+          en: "Cheaper, local models for repeated steps, measured against checked examples."
+          ko: "반복되는 단계를 로컬의 작은 모델로 처리하고 확인된 예시로 성능을 잽니다."
+  - id: website
+    name: { en: "Website", ko: "웹사이트" }
+    items:
+      - name: { en: "One provision, explorable", ko: "조문 하나 직접 살펴보기" }
+        status: done
+        gives:
+          en: "Point at a phrase and see its Lean, with a guide to reading it."
+          ko: "문구를 짚으면 Lean이 보이고, 읽는 법도 함께 안내합니다."
+      - name: { en: "Embedded viewer", ko: "뷰어 넣기" }
+        status: planned
+        gives:
+          en: "Explore real results without leaving the page."
+          ko: "페이지를 벗어나지 않고 실제 결과를 살펴봅니다."
+  - id: precedent
+    name: { en: "Court decisions", ko: "판례" }
+    items:
+      - name: { en: "Checking decisions against Lean", ko: "판례를 Lean과 대조" }
+        status: planned
+        gives:
+          en: "A few recent decisions set next to the provisions they apply, converted by hand."
+          ko: "최근 판결 몇 건을 손으로 옮겨 적용 조문 옆에 놓고 봅니다."
