@@ -1,10 +1,19 @@
+---
+template: home.html
+title: 분석
+description: "한국 법령 전체를 규칙 기반으로 분석한 결과: 참조 관계도, 순환, 정합성 문제, 불확정 개념, 모델 정확도."
+og_title: "법령 5,786건, 규칙으로 분석한 결과 · Lawlean"
+hide: [navigation, toc, footer]
+---
+
 <section class="lx-hero">
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">코퍼스 분석 · 기준일 2026-12-09</p>
-<h1 class="lx-title">법령 5,786건,<br><span class="lx-soft">규칙으로 분석한 결과</span></h1>
+<h1 class="lx-title">법령 5,786건,<br><span class="lx-grad">규칙으로 분석한 결과</span></h1>
 <p class="lx-lede">Lean 증명에 앞서, 법령 코퍼스를 규칙만으로 파싱·연결·검사한 결과입니다. 각 수치에는 출처가 된 스크립트나 CSV를 함께 적었습니다.</p>
 <div class="lx-toc"><a href="#vanished">사라진 법령</a><a href="#cases">두 법률 자세히</a><a href="#graph">참조 관계도</a><a href="#cycles">순환</a><a href="#consistency">정합성</a><a href="#terms">정의어</a><a href="#open-texture">불확정 개념</a><a href="#models">모델 정확도</a><a href="#lean">Lean 현황</a></div>
+<!-- DOI hidden until the dataset is uploaded -->
 </div>
 </div>
 </section>
@@ -81,7 +90,7 @@
 <li>제4조는 「문화재보호법」 등 다른 법률에 특별한 규정이 있으면 그 법을 먼저 따르도록 정합니다. 사라진 이름이 법률 사이의 우선순위를 정하는 조항에 남아 있는 경우입니다.</li>
 </ul>
 </div>
-<p class="lx-cap">→ <a href="%DOCS%pipeline/graph/">2. 관계도</a> · <code>scripts/03g_implicit_terms.py</code> · <a href="%DOCS%lean/example/">예시 — 개인정보 보호법</a></p>
+<p class="lx-cap">→ <a href="../docs/pipeline/graph/">2. 관계도</a> · <code>scripts/03g_implicit_terms.py</code> · <a href="../docs/lean/example/">예시 — 개인정보 보호법</a></p>
 </section>
 
 <section class="lx-section" id="graph">
@@ -107,7 +116,7 @@
 <div class="lx-bar" title="건축법 (Building Act): 2,896"><span>건축법</span><span class="lx-track"><span class="lx-fill" style="width:57.4%"></span></span><em>2,896</em></div>
 <div class="lx-bar" title="상법 (Commercial Act): 2,720"><span>상법</span><span class="lx-track"><span class="lx-fill" style="width:53.9%"></span></span><em>2,720</em></div>
 <div class="lx-bar" title="고등교육법 (Higher Education Act): 2,474"><span>고등교육법</span><span class="lx-track"><span class="lx-fill" style="width:49.0%"></span></span><em>2,474</em></div>
-<p class="lx-cap">출처: <code>analysis/hub_laws.csv</code> · 영문 명칭은 비공식 번역입니다. → <a href="%DOCS%pipeline/graph/">2. 관계도</a></p>
+<p class="lx-cap">출처: <code>analysis/hub_laws.csv</code> · 영문 명칭은 비공식 번역입니다. → <a href="../docs/pipeline/graph/">2. 관계도</a></p>
 </div>
 </section>
 
@@ -119,7 +128,7 @@
 <div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,536 조문</b><span>조 단위 · 최대 SCC (법령 619개에 걸침)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 단위</b><span>항·호·목 단위 · 최대 SCC</span></div>
 </div>
-<p class="lx-cap">그래서 정의어(용어층)와 규범(규범층)을 나눠 Lean에 올립니다. 정의어 그래프의 순환은 61개이고, 가장 큰 것도 용어 8개입니다. → <a href="%DOCS%lean/#two-layer">Lean 설계</a> · <a href="%DOCS%pipeline/graph/#cycles">단위별 순환</a></p>
+<p class="lx-cap">그래서 정의어(용어층)와 규범(규범층)을 나눠 Lean에 올립니다. 정의어 그래프의 순환은 61개이고, 가장 큰 것도 용어 8개입니다. → <a href="../docs/lean/#two-layer">Lean 설계</a> · <a href="../docs/pipeline/graph/#cycles">단위별 순환</a></p>
 </section>
 
 <section class="lx-section" id="consistency">
@@ -133,7 +142,7 @@
 <div class="lx-card"><span class="lx-big">28,095</span><h3>제재 없는 의무</h3><p>의무·금지 문구가 있으나 가리키는 벌칙이 없는 법률 조문. 훈시규정인지 분류 대상.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
 <div class="lx-card"><span class="lx-big">331</span><h3>시행 전 개정</h3><p>기준일 이후 시행되는 개정. 버전 관리가 필요한 지점.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">→ <a href="%DOCS%pipeline/analyses/">3. 정합성 분석</a> · <a href="%DOCS%pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
+<p class="lx-cap">→ <a href="../docs/pipeline/analyses/">3. 정합성 분석</a> · <a href="../docs/pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
 </section>
 
 <section class="lx-section" id="terms">
@@ -160,7 +169,7 @@
 <div class="lx-bar" title="중대한 (serious): 2,493"><span>중대한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.4%"></span></span><em>2,493</em></div>
 <div class="lx-bar" title="상당한 (considerable): 2,315"><span>상당한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,315</em></div>
 <div class="lx-bar" title="신의 (good faith): 1,825"><span>신의</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,825</em></div>
-<p class="lx-cap">출처: <code>analysis/open_texture.csv</code> → <a href="%DOCS%lean/open-texture/">불확정 개념과 판례</a></p>
+<p class="lx-cap">출처: <code>analysis/open_texture.csv</code> → <a href="../docs/lean/open-texture/">불확정 개념과 판례</a></p>
 </div>
 </section>
 
@@ -183,7 +192,7 @@
 <tr><td>참조 재현율</td><td>—</td><td>—</td><td><span class="lx-cell"><i style="width:3.68rem"></i>0.92</span></td></tr>
 </tbody>
 </table>
-<p class="lx-cap">모델은 OpenAI 호환 API를 쓰는 다른 제공자나 직접 돌리는 로컬 모델로 바꿀 수 있고, 로컬 모델을 쓰면 비용을 크게 줄일 수 있습니다. 표의 값은 규범 단위 정확도입니다. 정답지 개정 시점이 조금씩 다른 2026-12-09~10 측정값이라 대략적 비교용입니다. 같은 조건에서 nemotron-3.5 30B는 역할 0.37, 수범자 분류 0.46, 참조 재현율 0.27로 qwen4에 크게 뒤졌습니다. → <a href="%DOCS%pipeline/bench/">LLM 속도와 정확도</a></p>
+<p class="lx-cap">모델은 OpenAI 호환 API를 쓰는 다른 제공자나 직접 돌리는 로컬 모델로 바꿀 수 있고, 로컬 모델을 쓰면 비용을 크게 줄일 수 있습니다. 표의 값은 규범 단위 정확도입니다. 정답지 개정 시점이 조금씩 다른 2026-12-09~10 측정값이라 대략적 비교용입니다. 같은 조건에서 nemotron-3.5 30B는 역할 0.37, 수범자 분류 0.46, 참조 재현율 0.27로 qwen4에 크게 뒤졌습니다. → <a href="../docs/pipeline/bench/">LLM 속도와 정확도</a></p>
 </section>
 
 <section class="lx-section" id="lean">
@@ -197,7 +206,7 @@
 <div class="lx-chart" style="margin-top:1rem">
 <h4>규칙 우선 기호화 파이프라인 (진행 중)</h4>
 <div class="lx-pipe"><span>08 term clusters</span> <b>→</b> <span>09 predicates</span> <b>→</b> <span class="on">10 decompose</span> <b>→</b> <span>11 term types</span> <b>→</b> <span>12 base vocab</span> <b>→</b> <span class="on">13 sym run</span> <b>→</b> <span>14 sym axes</span> <b>→</b> <span>15 sym merge</span></div>
-<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 결과가 나오면 이 페이지에 추가할 예정입니다. → <a href="%DOCS%lean/">Lean 설계</a> · <a href="../roadmap/">로드맵</a></p>
+<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 결과가 나오면 이 페이지에 추가할 예정입니다. → <a href="../docs/lean/">Lean 설계</a> · <a href="../docs/roadmap/">로드맵</a></p>
 </div>
 </section>
 

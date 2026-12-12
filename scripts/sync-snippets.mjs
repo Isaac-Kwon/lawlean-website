@@ -10,6 +10,7 @@ const docs = join(root, "mkdocs/docs");
 const out = join(root, "mkdocs/snippets");
 const lawlean = resolve(process.argv[2] ?? join(root, "../lawlean"));
 const ref = process.argv[3] ?? "HEAD";
+// The first copy is from 593c557~1, the last commit before lawlean dropped pages.
 const git = (...args) => execFileSync("git", ["-C", lawlean, ...args]);
 
 const files = new Set();

@@ -1,6 +1,6 @@
 # lawlean-website
 
-Website of [Lawlean](https://github.com/Isaac-Kwon/lawlean): introduction (Astro) and documentation (mkdocs). Static, English and Korean.
+Website of [Lawlean](https://github.com/Isaac-Kwon/lawlean): the landing, analysis and documentation pages (mkdocs) and extra pages on one provision, reading Lean and the roadmap (Astro). Static, English and Korean.
 
 ```
 python -m venv .venv
@@ -10,9 +10,9 @@ npm run dev
 npm run build   # output in dist/
 ```
 
-## Documentation
+## mkdocs site
 
-The mkdocs site lives in `mkdocs/` and is published at `/docs/` and `/ko/docs/`. `npm run build` runs `mkdocs build --strict` after Astro, using `$MKDOCS`, else `.venv`, else `mkdocs` on `PATH`. `npm run docs:dev` serves the documentation alone.
+The landing, analysis and documentation pages live in `mkdocs/`. `npm run build` runs `mkdocs build --strict` after Astro, using `$MKDOCS`, else `.venv`, else `mkdocs` on `PATH`. `npm run docs:dev` serves them alone.
 
 The docs include some Lean and prompt files from the lawlean repository. Copies are kept in `mkdocs/snippets/` (source commit in `SOURCE.json`), so no second checkout is needed to build. To refresh them:
 
