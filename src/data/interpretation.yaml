@@ -13,6 +13,66 @@
 #   plain words       carried by the structure only (case endings, ∧ / ∨, variables)
 
 units:
+  - id: L011357.A2.I1
+    label: "1."
+    code: ["«개인정보»"]
+    text: |-
+      "[개인정보|개인정보]"란 [살아 있는|살아있는] [개인|개인]에 [관한|관한] 정보로서 다음 각 목의 어느 하나에 해당하는 정보를 말한다.
+  - id: L011357.A2.I1.S1
+    label: "가."
+    code: ["A2.I1.S1"]
+    text: |-
+      [성명|성명], [주민등록번호|주민등록번호] 및 [영상|영상] [등|등]을 [통하여|담김] 개인을 [알아볼 수 있는|알아봄] 정보
+  - id: L011357.A2.I1.S2
+    label: "나."
+    code: ["A2.I1.S2"]
+    text: |-
+      해당 정보만으로는 {특정|specific} 개인을 [알아볼 수 없더라도|알아봄] [다른 정보|결합]와 [쉽게|쉽게] [결합|결합]하여 [알아볼 수 있는|알아봄] 정보. {이 경우 쉽게 결합할 수 있는지 여부는 다른 정보의 입수 가능성 등 개인을 알아보는 데 소요되는 시간, 비용, 기술 등을 합리적으로 고려하여야 한다|weigh}.
+  - id: L011357.A2.I1.S3
+    label: "다."
+    code: ["A2.I1.S3"]
+    text: |-
+      [가목|A2.I1.S1] 또는 [나목|A2.I1.S2]을 제1호의2에 따라 [가명처리|가명처리]함으로써 {원래의 상태로 복원하기 위한 추가 정보의 사용ㆍ결합 없이는|restore} 특정 개인을 [알아볼 수 없는|알아봄] 정보(이하 "가명정보"라 한다)
+  - id: L011357.A2.I1_2
+    label: "1의2."
+    code: ["«가명처리»"]
+    text: |-
+      "[가명처리|가명처리]"란 개인정보의 [일부|일부]를 [삭제|삭제]하거나 일부 또는 전부를 [대체|대체]하는 [등|등]의 방법으로 {추가 정보가 없이는|restore} 특정 개인을 [알아볼 수 없도록|알아봄] 처리하는 것을 말한다.
+  - id: L011357.A2.I2
+    label: "2."
+    code: ["«처리행위»", "«처리»"]
+    text: |-
+      "[처리|처리 처리행위]"란 개인정보의 [수집|수집], [생성|생성], [연계|연계], [연동|연동], [기록|기록], [저장|저장], [보유|보유], [가공|가공], [편집|편집], [검색|검색], [출력|출력], [정정|정정](訂正), [복구|복구], [이용|이용], [제공|제공], [공개|공개], [파기|파기](破棄), [그 밖에 이와 유사한|유사] 행위를 말한다.
+  - id: L011357.A2.I3
+    label: "3."
+    code: ["«정보주체»"]
+    text: |-
+      "[정보주체|정보주체]"란 [처리되는|처리] 정보에 의하여 [알아볼 수 있는|알아봄] [사람|사람]으로서 그 정보의 [주체|주체]가 되는 사람을 말한다.
+  - id: L011357.A2.I4
+    label: "4."
+    code: ["«개인정보파일»"]
+    text: |-
+      "[개인정보파일|개인정보파일]"이란 [개인정보|개인정보]를 [쉽게|쉽게] [검색|검색]할 수 있도록 일정한 [규칙|규칙]에 [따라|기준] [체계적으로|체계적] [배열|배열]하거나 [구성|구성]한 개인정보의 [집합물|집합물](集合物)을 말한다.
+  - id: L011357.A2.I5
+    label: "5."
+    code: ["«개인정보처리자»"]
+    text: |-
+      "[개인정보처리자|개인정보처리자]"란 [업무|업무]를 [목적으로|목적의] [개인정보파일|개인정보파일]을 [운용|운용]하기 위하여 스스로 또는 다른 사람을 [통하여|통하여] [개인정보|개인정보]를 [처리|처리]하는 [공공기관|공공기관], [법인|법인], [단체|단체] 및 [개인|개인] [등|등]을 말한다.
+  - id: L011357.A2.I6
+    label: "6."
+    code: ["«공공기관»"]
+    text: |-
+      "[공공기관|공공기관]"이란 다음 각 목의 기관을 말한다.
+  - id: L011357.A2.I6.S1
+    label: "가."
+    code: ["A2.I6.S1"]
+    text: |-
+      [국회|국회], [법원|법원], [헌법재판소|헌법재판소], [중앙선거관리위원회|중앙선거관리위원회]의 [행정사무|행정사무]를 [처리|처리]하는 기관, [중앙행정기관|중앙행정기관]({대통령 소속 기관과 국무총리 소속 기관을 포함한다|include}) 및 그 [소속|소속] 기관, [지방자치단체|지방자치단체]
+  - id: L011357.A2.I6.S2
+    label: "나."
+    code: ["A2.I6.S2"]
+    text: |-
+      [그 밖의|A2.I6.S1] [국가기관|국가기관] 및 [공공단체|공공단체] 중 [대통령령으로 정하는 기관|대통령령기관]
   - id: L011357.A15.P1
     label: "①"
     code: [A15.P1.ground, A15.P1.collect, A15.P1.use]
@@ -115,7 +175,8 @@ units:
       [개인정보처리자|개인정보처리자]는 개인정보의 추가적인 [이용|이용] 또는 [제공|제공]이 [지속적으로|지속적] 발생하는 경우에는 {제1항 각 호의 고려사항에 대한|criteria} [판단 기준|판단기준]을 {법 제30조제1항에 따른|xref} [개인정보 처리방침|처리방침]에 [공개|공개]하고, {법 제31조제1항에 따른|xref} [개인정보 보호책임자|보호책임자]가 {해당 기준에 따라|criteria} 개인정보의 추가적인 이용 또는 제공을 하고 있는지 여부를 [점검|점검][해야 한다|obligation].
 
 groups:
-  defined: { en: "Defined terms and acts (제2조, Examples/SymPIPA.lean)", ko: "정의된 용어와 행위 (제2조, Examples/SymPIPA.lean)" }
+  term: { en: "Terms defined in Art. 2, written as Lean definitions", ko: "제2조의 정의어 (Lean def)" }
+  defined: { en: "Primitive acts (Examples/SymPIPA.lean)", ko: "기본 행위 (Examples/SymPIPA.lean)" }
   base: { en: "Shared legal vocabulary (Lawlean.Base)", ko: "공통 법률 어휘 (Lawlean.Base)" }
   role: { en: "Roles of an event (Lawlean.Sym)", ko: "사건의 역할 (Lawlean.Sym)" }
   noun: { en: "Things", ko: "대상이 되는 것" }
@@ -127,10 +188,67 @@ groups:
 
 # key: { group, ko, en, lean? }  `lean` defaults to «key» for Korean keys and to the key itself otherwise.
 elements:
-  개인정보: { group: defined, ko: "살아 있는 개인에 관한 정보 (제2조제1호).", en: "Information about a living individual (Art. 2(1))." }
-  정보주체: { group: defined, ko: "정보 i 로 알아볼 수 있는 사람. «정보주체» w y i: y 는 i 의 정보주체.", en: "The person the information identifies. «정보주체» w y i: y is the data subject of i." }
-  개인정보처리자: { group: defined, ko: "개인정보를 처리하는 자 (제2조제5호). 모든 규범의 주체.", en: "Whoever processes personal information (Art. 2(5)); the subject of every norm here." }
-  공공기관: { group: defined, ko: "제2조제6호의 공공기관.", en: "A public institution (Art. 2(6))." }
+  처리: { group: term, ko: "제2조제2호. «처리» w x i: x 가 정보 i 에 대해 처리행위를 함.", en: "Art. 2(2). «처리» w x i: x does a processing act on information i." }
+  처리행위: { group: term, ko: "제2조제2호가 드는 행위를 ∨ 로 묶은 정의.", en: "The acts Art. 2(2) lists, joined by ∨." }
+  가명처리: { group: term, ko: "제2조제1호의2. 일부 삭제·대체 등으로, 결과만으로는 알아볼 수 없게 하는 행위.", en: "Art. 2(1-2): deleting or replacing so that the result alone identifies no one." }
+  개인정보파일: { group: term, ko: "제2조제4호.", en: "A personal information file, Art. 2(4)." }
+  A2.I1.S1: { group: norm, ko: "제1호 가목의 정의.", en: "Definition of item 1(a)." }
+  A2.I1.S2: { group: norm, ko: "제1호 나목의 정의.", en: "Definition of item 1(b)." }
+  A2.I1.S3: { group: norm, ko: "제1호 다목(가명정보)의 정의.", en: "Definition of item 1(c), pseudonymised information." }
+  A2.I6.S1: { group: norm, ko: "제6호 가목의 정의.", en: "Definition of item 6(a)." }
+  A2.I6.S2: { group: norm, ko: "제6호 나목의 정의.", en: "Definition of item 6(b)." }
+  생성: { group: defined, ko: "생성 행위.", en: "Generating." }
+  저장: { group: defined, ko: "저장 행위.", en: "Storing." }
+  파기: { group: defined, ko: "파기 행위.", en: "Destroying." }
+  개인: { group: noun, ko: "개인(자연인).", en: "An individual." }
+  살아있는: { group: noun, ko: "살아 있음.", en: "Being alive." }
+  사람: { group: noun, ko: "사람.", en: "A person." }
+  성명: { group: noun, ko: "성명.", en: "Name." }
+  주민등록번호: { group: noun, ko: "주민등록번호.", en: "Resident registration number." }
+  영상: { group: noun, ko: "영상.", en: "Images." }
+  추가정보: { group: noun, ko: "추가 정보.", en: "Additional information." }
+  집합물: { group: noun, ko: "집합물.", en: "A collection." }
+  규칙: { group: noun, ko: "일정한 규칙.", en: "A rule." }
+  법인: { group: noun, ko: "법인.", en: "A legal person." }
+  단체: { group: noun, ko: "단체.", en: "An organisation." }
+  국회: { group: noun, ko: "국회.", en: "The National Assembly." }
+  법원: { group: noun, ko: "법원.", en: "The courts." }
+  헌법재판소: { group: noun, ko: "헌법재판소.", en: "The Constitutional Court." }
+  중앙선거관리위원회: { group: noun, ko: "중앙선거관리위원회.", en: "The National Election Commission." }
+  행정사무: { group: noun, ko: "행정사무.", en: "Administrative affairs." }
+  중앙행정기관: { group: noun, ko: "중앙행정기관.", en: "A central administrative agency." }
+  지방자치단체: { group: noun, ko: "지방자치단체.", en: "A local government." }
+  국가기관: { group: noun, ko: "국가기관.", en: "A state body." }
+  공공단체: { group: noun, ko: "공공단체.", en: "A public organisation." }
+  대통령령기관: { group: noun, ko: "대통령령으로 정하는 기관. 위임이라 열어 둔다.", en: "A body named by Presidential Decree; delegated, so left open." }
+  삭제: { group: event, ko: "삭제.", en: "Deleting." }
+  대체: { group: event, ko: "대체.", en: "Replacing." }
+  연계: { group: event, ko: "연계.", en: "Linking." }
+  연동: { group: event, ko: "연동.", en: "Interlocking." }
+  기록: { group: event, ko: "기록.", en: "Recording." }
+  가공: { group: event, ko: "가공.", en: "Processing into another form." }
+  편집: { group: event, ko: "편집.", en: "Editing." }
+  검색: { group: event, ko: "검색.", en: "Searching." }
+  출력: { group: event, ko: "출력.", en: "Printing out." }
+  정정: { group: event, ko: "정정.", en: "Correcting." }
+  복구: { group: event, ko: "복구.", en: "Restoring." }
+  배열: { group: event, ko: "배열.", en: "Arranging." }
+  구성: { group: event, ko: "구성.", en: "Composing." }
+  운용: { group: event, ko: "운용.", en: "Operating (a file)." }
+  일부: { group: relation, ko: "«일부» w h o: h 는 o 의 일부.", en: "«일부» w h o: h is part of o." }
+  담김: { group: relation, ko: "«담김» w m i: m 은 정보 i 에 담김.", en: "«담김» w m i: m is contained in information i." }
+  알아봄: { group: relation, ko: "«알아봄» w m p: m 으로 개인 p 를 알아볼 수 있음.", en: "«알아봄» w m p: person p can be recognised from m." }
+  결합: { group: relation, ko: "«결합» w k i j: k 는 i 와 j 를 결합한 것.", en: "«결합» w k i j: k combines i and j." }
+  주체: { group: relation, ko: "«주체» w y i: y 는 정보 i 의 주체.", en: "«주체» w y i: y is the subject of information i." }
+  소속: { group: relation, ko: "«소속» w a b: a 는 b 의 소속 기관.", en: "«소속» w a b: a is a body under b." }
+  통하여: { group: relation, ko: "«통하여» w x z: x 가 z 를 통하여 함.", en: "«통하여» w x z: x acts through z." }
+  쉽게: { group: open, ko: "\"쉽게\". 뜻은 단위마다 따로.", en: "\"easily\", kept per unit." }
+  체계적: { group: open, ko: "\"체계적으로\".", en: "\"systematically\"." }
+  유사: { group: open, ko: "\"그 밖에 이와 유사한\".", en: "\"and similar\"." }
+  개인정보: { group: term, ko: "살아 있는 개인에 관한 정보 (제2조제1호).", en: "Information about a living individual (Art. 2(1))." }
+  정보주체: { group: term, ko: "정보 i 로 알아볼 수 있는 사람. «정보주체» w y i: y 는 i 의 정보주체.", en: "The person the information identifies. «정보주체» w y i: y is the data subject of i." }
+  개인정보처리자: { group: term, ko: "개인정보를 처리하는 자 (제2조제5호). 모든 규범의 주체.", en: "Whoever processes personal information (Art. 2(5)); the subject of every norm here." }
+  공공기관: { group: term, ko: "제2조제6호의 공공기관.", en: "A public institution (Art. 2(6))." }
   수집: { group: defined, ko: "수집 행위. 누가(«행위자») 무엇을(«대상») 모으는지는 역할로 붙인다.", en: "An act of collecting. Who («행위자») and what («대상») are attached as roles." }
   이용: { group: defined, ko: "이용 행위. ①, ②제3호, ③, 시행령이 같은 기호를 쓴다.", en: "An act of use. ①, ②(3), ③ and the Decree use the same symbol." }
   제공: { group: defined, ko: "제공 행위. 여기서는 시행령 제14조의2제2항에만 나온다.", en: "An act of providing; here only in Decree Art. 14-2(2)." }
@@ -182,7 +300,6 @@ elements:
   보유: { group: event, ko: "개인정보를 보유하는 행위.", en: "Keeping the personal information." }
   점검: { group: event, ko: "점검하는 행위.", en: "Checking." }
   암호화: { group: event, ko: "암호화 조치.", en: "Encryption as a measure." }
-  가명처리: { group: event, ko: "가명처리 조치.", en: "Pseudonymisation as a measure." }
 
   귀속: { group: relation, ko: "«귀속» w a b: a 는 b 의 것 (\"~의\", \"소관\").", en: "«귀속» w a b: a belongs to b (Korean \"~의\", \"소관\")." }
   목적의: { group: relation, ko: "«목적의» w a p: p 는 행위 a 의 목적 (\"수집 목적\").", en: "«목적의» w a p: p is the purpose of act a (\"수집 목적\")." }
@@ -239,6 +356,10 @@ elements:
   .safeguards: { group: norm, ko: "안전 조치를 했는지 (법 ③, 시행령 제4호).", en: "Whether safeguards were taken (Act ③, Decree 4)." }
 
 notes:
+  specific: { ko: "\"특정\" 은 따로 적지 않았다.", en: "\"specific\" is not written out." }
+  weigh: { ko: "둘째 문장의 고려 의무(입수 가능성, 시간, 비용, 기술)는 적지 않고 열린 말 «쉽게» 의 판단에 맡겼다.", en: "The second sentence's duty to weigh availability, time, cost and technology is not written; it is left to «쉽게»." }
+  restore: { ko: "추가 정보로 되돌리는 관계는 적지 않았다. 결과만으로 알아볼 수 없다는 것만 적었다.", en: "Restoring with additional information is not written; only that the result alone identifies no one." }
+  include: { ko: "\"포함한다\" 는 설명은 따로 적지 않았다.", en: "The inclusion clause is not written out." }
   judge: { ko: "누가 인정하는지는 적지 않았다. 판단은 열린 말 «필요», «명백히» 에 맡긴다.", en: "Who recognises it is not modelled; the judgment is left to the open words «필요» and «명백히»." }
   usePurpose: { ko: "이용 목적은 따로 두지 않았다. ①에서 이용은 수집 목적의 범위 안에 있으므로 수집 목적 하나로 읽었다.", en: "No separate purpose of use: under ① use stays within the collection purpose, so one purpose is read." }
   content: { ko: "\"불이익의 내용\" 은 불이익 자체로 읽었다.", en: "\"The content of the detriment\" is read as the detriment itself." }

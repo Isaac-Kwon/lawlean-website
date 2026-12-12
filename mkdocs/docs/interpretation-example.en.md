@@ -11,7 +11,7 @@ hide: [navigation, toc, footer]
 <div>
 <p class="lx-eyebrow">Personal Information Protection Act · Article 15(1)–(3)</p>
 <h1 class="lx-title">One article,<br>word by word</h1>
-<p class="lx-lede">Article 15 says when personal information may be collected and used. We read its three paragraphs, and the Decree article that paragraph 3 delegates to, and wrote them in Lean by hand. Each word of the text became a small element of its own. The same element is reused wherever the word comes back, so the paragraphs are tied together by the same symbols.</p>
+<p class="lx-lede">Article 15 says when personal information may be collected and used. We read its three paragraphs, and the Decree article that paragraph 3 delegates to, and wrote them in Lean by hand. Each word of the text became a small element of its own. The same element is reused wherever the word comes back, so the paragraphs are tied together by the same symbols. The definitions of Article 2 are written as Lean definitions (<code>def</code>), and Article 15 uses them.</p>
 <p class="ix-notice">This is an example of how a statute can be read in Lean; it is not actual output of lawlean. It does not guarantee any interpretation of the law. It is only an example, not a complete reading: some words of the statute are left out.</p>
 </div>
 </div>

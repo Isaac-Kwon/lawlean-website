@@ -27,8 +27,9 @@ const T = {
     lean: "Lean",
     decree: "Decree",
     declared: "Declared in this file",
-    from: { defined: "from Examples/SymPIPA.lean", base: "from Lawlean.Base", role: "from Lawlean.Sym" },
+    from: { term: "defined in this file", defined: "from Examples/SymPIPA.lean", base: "from Lawlean.Base", role: "from Lawlean.Sym" },
     title: "제15조 (개인정보의 수집ㆍ이용)",
+    defTitle: "제2조 (정의)",
     decreeTitle: "시행령 제14조의2 (개인정보의 추가적인 이용ㆍ제공의 기준 등)",
   },
   ko: {
@@ -43,8 +44,9 @@ const T = {
     lean: "Lean",
     decree: "시행령",
     declared: "이 파일에서 선언",
-    from: { defined: "Examples/SymPIPA.lean 에서", base: "Lawlean.Base 에서", role: "Lawlean.Sym 에서" },
+    from: { term: "이 파일에서 정의", defined: "Examples/SymPIPA.lean 에서", base: "Lawlean.Base 에서", role: "Lawlean.Sym 에서" },
     title: "제15조 (개인정보의 수집ㆍ이용)",
+    defTitle: "제2조 (정의)",
     decreeTitle: "시행령 제14조의2 (개인정보의 추가적인 이용ㆍ제공의 기준 등)",
   },
 };
@@ -189,7 +191,8 @@ export function load() {
 }
 
 function unitLabel(u, lang) {
-  const [law, , p, i] = u.id.split(".");
+  const [law, art, p, i] = u.id.split(".");
+  if (art === "A2") return `${lang === "ko" ? "제2조" : "Art. 2"} ${p.slice(1).replace("_", "-")}${i ? u.label.slice(0, -1) : ""}`;
   const para = "①②③④⑤"[Number(p.slice(1)) - 1];
   const head = law === "L011468" ? `${T[lang].decree} ${para}` : para;
   return i ? `${head}${i.slice(1)}` : head;
@@ -236,14 +239,15 @@ export function renderCompare(lang) {
   const code = [];
   let law = "";
   for (const u of units) {
-    const l = u.id.split(".")[0];
+    const [lawId, art] = u.id.split(".");
+    const l = `${lawId}.${art}`;
     if (l !== law) {
-      const title = esc(l === "L011468" ? t.decreeTitle : t.title);
+      const title = esc(lawId === "L011468" ? t.decreeTitle : art === "A2" ? t.defTitle : t.title);
       text.push(`<p class="ix-art" lang="ko">${title}</p>`);
       code.push(`<p class="ix-art" lang="ko">${title}</p>`);
       law = l;
     }
-    const item = u.id.includes(".I") ? " ix-item" : "";
+    const item = (art === "A2" ? u.id.includes(".S") : u.id.includes(".I")) ? " ix-item" : "";
     const uid = esc(u.id.replace(/\./g, "-"));
     text.push(
       `<p class="ix-u ix-law${item}" id="ix-${uid}" data-u="${uid}" lang="ko"><span class="ix-lab">${esc(u.label)}</span> ${renderSegs(u.segs, lang, data.notes)}</p>`,
