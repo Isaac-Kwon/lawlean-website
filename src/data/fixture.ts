@@ -19,11 +19,20 @@ export const unit = (uid: string) => {
 };
 export const leanLines = humanRaw.replace(/\n$/, "").split("\n");
 
-/** Lines of one declaration in human.lean, with the doc comment above it. */
+/**
+ * One declaration of the generated human.lean, prepared for the page. Code is unchanged: only the
+ * first comment line is kept, and the long condition line is wrapped before each "∨" and first "∃".
+ */
 export function decl(name: string): string[] {
   const d = index.decls.find((x) => x.name.endsWith("." + name));
   if (!d) throw new Error(`fixture: no declaration ${name}`);
-  let start = d.human.start - 1;
-  while (start > 0 && leanLines[start - 1].startsWith("/--")) start -= 1;
-  return leanLines.slice(start, d.human.end);
+  const lines = leanLines.slice(d.human.start - 1, d.human.end);
+  const header = lines.find((l) => l.startsWith("--|"));
+  const code = lines.filter((l) => !l.trimStart().startsWith("--|"));
+  return [...(header ? [header] : []), ...code.flatMap(wrap)];
+}
+
+function wrap(line: string): string[] {
+  if (!line.trimStart().startsWith("cond :=") || !line.includes(" ∨ ")) return [line];
+  return line.split(/(?<= ∧ \()(?=\(∃)| (?=∨ )/).map((part, i) => (i ? "      " + part : part));
 }

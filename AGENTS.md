@@ -22,7 +22,7 @@ Landing and introduction site of lawlean (becomes the main page if the project m
 ## Layout and commands
 - `npm ci`, `npm run dev`, `npm run build` (output `dist/`), `npm run preview`.
 - Pages: `src/pages/` (English at the root, Korean under `ko/`). Page bodies are HTML fragments in `src/fragments/<lang>/`; `%DOCS%` expands to the framework docs URL (`src/site.ts`).
-- Interactive provision: `src/components/Showcase.astro`; phrase-to-Lean links in `src/data/showcase.ts`; data in `src/data/fixtures/export/` (lawlean.export/v1 layout, hand-corrected; the Lean compiles against `Lawlean.Sym`).
+- Interactive provision: `src/components/Showcase.astro`; phrase-to-Lean links in `src/data/showcase.ts`; data in `src/data/fixtures/export/` (lawlean.export/v1 layout; the Lean files are unedited emitter output and need `Lawlean.Sym` with its role aliases). `src/data/consent.lean` is the hand-written proof shown on the Lean page.
 - Styles: `src/styles/tokens.css` (roles, light/dark) and `site.css`.
 - Canonical address: `https://lawlean.isaack.dev/` (Vercel, domain root). Canonical, hreflang and social-card URLs use it on every deploy.
 - Base of links and assets (see `astro.config.mjs`): path of `SITE_URL` if set; else `/` on Vercel; else `/lawlean-website/` (GitHub Pages copy).

@@ -12,13 +12,14 @@ const t = {
     sub: "Article 15(1) of the Personal Information Protection Act. Point at a phrase or a line of Lean to see its partner. Select “each of the following items” to open the seven items.",
     statute: "Statute text", lean: "Lean", rest: "Paragraphs 2 and 3 are not formalised here.",
     pick: "Point at or select a part of the text or of the Lean.", src: "Source", gloss: "In plain words",
-    fixed: "What was corrected by hand",
+    fixed: "Where this Lean comes from, and what it misses",
     fixes: [
-      "The object 개인정보를 (personal information) is stated in what is permitted. An earlier Lean version of this provision said only “collect”, with no object.",
-      "The second sentence of item 6, a further limit on the legitimate-interest ground, was missing and was added.",
-      "The second norm (use) takes “collected” as its condition. Whether the collection was lawful is not yet expressed.",
+      "The Lean is generator output from a hand-written intermediate form, and was not edited. For display, statute comments are omitted and the long condition is wrapped.",
+      "An earlier hand-written Lean version of this provision said only “collect”, with no object. This one states it.",
+      "Not yet expressed: the second sentence of item 6, a further limit on the legitimate-interest ground.",
+      "Simplified: the second norm (use) asks only that the information was collected, not that it was collected lawfully.",
     ],
-    note: "A hand-corrected example. The Lean compiles, but compiling does not show that it says what the law says.",
+    note: "A worked example. The Lean compiles, but compiling does not show that it says what the law says.",
     how: "How to read this Lean",
   },
   ko: {
@@ -26,13 +27,14 @@ const t = {
     sub: "개인정보 보호법 제15조제1항입니다. 문구나 Lean 줄을 가리키면 짝이 표시됩니다. ‘다음 각 호의 어느 하나’를 누르면 일곱 개 호가 펼쳐집니다.",
     statute: "조문", lean: "Lean", rest: "제2항과 제3항은 여기서 형식화하지 않았습니다.",
     pick: "조문이나 Lean의 한 부분을 가리키거나 누르세요.", src: "원문", gloss: "쉬운 말로",
-    fixed: "손으로 고친 부분",
+    fixed: "이 Lean의 출처와 빠진 부분",
     fixes: [
-      "허용되는 행위에 목적어 ‘개인정보를’을 적었습니다. 이 조문의 이전 Lean은 목적어 없이 ‘수집’만 적었습니다.",
-      "정당한 이익 사유를 다시 제한하는 제6호의 둘째 문장이 빠져 있어서 넣었습니다.",
-      "두 번째 규범(이용)은 ‘수집한 것’을 조건으로 둡니다. 적법하게 수집했는지는 아직 표현하지 않았습니다.",
+      "사람이 쓴 중간 표현에서 프로그램이 생성한 Lean이며 손대지 않았습니다. 화면에서는 조문 주석을 생략하고 긴 조건 줄을 나누었습니다.",
+      "이 조문의 이전 손작성 Lean은 목적어 없이 ‘수집’만 적었습니다. 여기에는 목적어가 있습니다.",
+      "아직 표현하지 못한 부분: 정당한 이익 사유를 다시 제한하는 제6호의 둘째 문장.",
+      "단순화한 부분: 두 번째 규범(이용)은 수집했는지만 묻고, 적법하게 수집했는지는 묻지 않습니다.",
     ],
-    note: "손으로 고친 예시입니다. Lean은 컴파일되지만, 컴파일된다고 법의 뜻과 같다는 것이 증명되지는 않습니다.",
+    note: "설명용 예시입니다. Lean은 컴파일되지만, 컴파일된다고 법의 뜻과 같다는 것이 증명되지는 않습니다.",
     how: "이 Lean 읽는 법",
   },
 }[lang];
@@ -63,10 +65,11 @@ function segments(uid: string): (string | Part)[] {
 }
 
 const lean = [...decl("A15.P1.N1"), "", ...decl("A15.P1.N2")];
-const keysOf = (line: string) => parts.filter((p) => p.lean.some((m) => line.includes(m))).map((p) => p.key);
+const has = (line: string, m: string) => (m.endsWith("$") ? line.endsWith(m.slice(0, -1)) : line.includes(m));
+const keysOf = (line: string) => parts.filter((p) => p.lean.some((m) => has(line, m))).map((p) => p.key);
 for (const p of parts)
   for (const m of p.lean)
-    if (!lean.some((l) => l.includes(m))) throw new Error(`showcase: Lean marker "${m}" not found`);
+    if (!lean.some((l) => has(l, m))) throw new Error(`showcase: Lean marker "${m}" not found`);
 const rest = units.filter((u) => u.kind === "paragraph" && u.uid !== P1.uid);
 const circled = (uid: string) => "①②③④⑤"[Number(uid.split(".P")[1]) - 1];
 ---
@@ -107,7 +110,7 @@ const circled = (uid: string) => "①②③④⑤"[Number(uid.split(".P")[1]) - 
         {parts.map((p) => (
           <div data-info={p.key} hidden>
             <p><b>{t.src}</b> <span lang="ko">{p.text}</span></p>
-            <pre><code>{lean.filter((l) => p.key === "cond" ? l.includes("-- 다음 각 호") : p.lean.some((m) => l.includes(m))).map((l) => l.trim()).join("\n")}</code></pre>
+            {p.lean.length > 0 && <pre><code>{(p.key === "cond" ? lean.filter((l) => has(l, p.lean[0])) : lean.filter((l) => p.lean.some((m) => has(l, m)))).map((l) => l.trim()).join("\n")}</code></pre>}
             <p><b>{t.gloss}</b> {p[lang]}</p>
           </div>
         ))}

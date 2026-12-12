@@ -119,15 +119,20 @@ tracks:
           en: "Shared types for norms, sanctions and deeming clauses."
           ko: "규범, 제재, 간주 규정을 위한 공통 타입입니다."
       - name: { en: "Annotated and plain Lean", ko: "주석 있는 Lean과 없는 Lean" }
-        status: doing
+        status: done
         gives:
           en: "One version for reading next to the statute, one for building on."
           ko: "조문 옆에서 읽는 판과 다른 코드의 바탕이 되는 판을 함께 만듭니다."
       - name: { en: "Contrary reading, switchable", ko: "켜고 끌 수 있는 반대해석" }
-        status: doing
+        status: done
         gives:
           en: "Argue from the opposite case only when you say so explicitly."
           ko: "명시한 경우에만 반대해석을 가정으로 씁니다."
+      - name: { en: "Lean back to plain Korean", ko: "Lean을 다시 우리말로" }
+        status: done
+        gives:
+          en: "Reads the code back as sentences, so a missing object or condition is easier to spot."
+          ko: "코드를 문장으로 되읽어 빠진 목적어나 조건을 찾기 쉽게 합니다."
       - name: { en: "Constitution and Civil Act core", ko: "헌법과 민법 총칙" }
         status: planned
         gives:
