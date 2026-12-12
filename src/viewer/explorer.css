@@ -1,0 +1,23 @@
+.ex-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.7rem, 1fr)); gap: 3px; margin-bottom: .6rem; }
+.ex-map button { min-height: 2rem; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: inherit; font-size: .76rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ex-map sub { font-size: .7em; color: inherit; }
+.ex-map .s1, .ex-key .s1 { background: var(--surface); border-color: var(--rule-strong); }
+.ex-map .s2, .ex-key .s2 { background: var(--rule); border-color: var(--rule-strong); }
+.ex-map .s3, .ex-key .s3 { background: var(--rule-strong); border-color: var(--ink-soft); }
+.ex-map button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 700; }
+.ex-map button:hover { border-color: var(--ink); }
+.ex-key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .76rem; color: var(--ink-soft); }
+.ex-key i { display: inline-block; width: .8rem; height: .8rem; margin-right: .35rem; border: 1px solid var(--rule); vertical-align: -.1rem; }
+.ex-panel { margin-top: 1.6rem; padding-top: .9rem; border-top: 1px solid var(--ink); }
+.ex-panel:focus { outline: none; }
+.ex-panel header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; font-size: .84rem; margin-bottom: 1rem; }
+.ex-panel h3 { font-family: var(--font-display); font-size: 1.3rem; }
+.ex-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+.ex-panel section { border-top: 1px solid var(--rule); padding-top: .5rem; }
+.ex-panel h4 { margin: 0 0 .4rem; font-size: .88rem; }
+.ex-panel h4 span, .ex-from, .ex-none { color: var(--ink-soft); font-weight: 400; }
+.ex-panel ul { margin: 0; padding: 0; list-style: none; font-size: .84rem; max-height: 17rem; overflow-y: auto; }
+.ex-none { font-size: .84rem; }
+.ex-panel li button { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.ex-terms { margin-top: 1.4rem; }
+.ex-panel .ex-terms ul { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; max-height: none; }
