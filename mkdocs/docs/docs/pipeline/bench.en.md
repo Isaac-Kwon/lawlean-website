@@ -13,7 +13,7 @@ The full corpus means hundreds of thousands of LLM calls, so the server's **tota
 python scripts/bench_llm.py --out out --law "개인정보 보호법" --task ir --workers 1,2,4,8 --think off,on --n 16
 
 # vLLM / SGLang (OpenAI-compatible)
-LAWLEAN_BACKEND=openai OLLAMA_HOST=http://spark:8000 LAWLEAN_MODEL=qwen4 \
+LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<llm-host>:8000 LAWLEAN_MODEL=qwen4 \
   python scripts/bench_llm.py --out out --law "개인정보 보호법" --task classify --workers 1,4,8,16,32
 ```
 
@@ -74,6 +74,6 @@ Single-request tok/s is bound by memory bandwidth and barely moves. Corpus time 
 
 1. **Measure first** with `bench_llm.py`.
 2. **Tune Ollama**: `sudo server/ollama_tune.sh 8` sets 8 parallel slots, flash attention, q8_0 KV cache and keep-alive → run with `WORKERS=8`.
-3. **Switch to vLLM** for bulk batches: `MODEL=<HF checkpoint> server/vllm_spark.sh`, then on the client `LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<spark>:8000 LAWLEAN_MODEL=qwen WORKERS=16`. NVFP4/FP8 checkpoints are fastest on Blackwell, and the shared system prompt is reused through the prefix cache.
+3. **Switch to vLLM** for bulk batches: `MODEL=<HF checkpoint> server/vllm_serve.sh`, then on the client `LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<llm-host>:8000 LAWLEAN_MODEL=qwen WORKERS=16`. Low-precision checkpoints such as FP8 are faster where the hardware supports them, and the shared system prompt is reused through the prefix cache.
 4. **Cut tokens**: thinking off for classify (default); `LAWLEAN_MAX_TOKENS=4096` against runaway thinking; a smaller model for easy tasks.
 5. **Several servers**: run `run_all.sh` on each with `SHARD=0/2`, `SHARD=1/2`.

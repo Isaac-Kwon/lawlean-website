@@ -13,7 +13,7 @@ description: "전체 코퍼스를 돌리기 전에 실제 법령 프롬프트로
 python scripts/bench_llm.py --out out --law "개인정보 보호법" --task ir --workers 1,2,4,8 --think off,on --n 16
 
 # vLLM / SGLang (OpenAI 호환)
-LAWLEAN_BACKEND=openai OLLAMA_HOST=http://spark:8000 LAWLEAN_MODEL=qwen4 \
+LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<llm-host>:8000 LAWLEAN_MODEL=qwen4 \
   python scripts/bench_llm.py --out out --law "개인정보 보호법" --task classify --workers 1,4,8,16,32
 ```
 
@@ -74,6 +74,6 @@ LAWLEAN_BACKEND=openai OLLAMA_HOST=http://spark:8000 LAWLEAN_MODEL=qwen4 \
 
 1. **측정 먼저**: `bench_llm.py`.
 2. **Ollama 튜닝**: `sudo server/ollama_tune.sh 8` — 병렬 8, flash attention, KV q8_0, keep-alive → `WORKERS=8` 로 실행.
-3. **vLLM 으로 교체** (대량 배치 권장): `MODEL=<HF 체크포인트> server/vllm_spark.sh`, 클라이언트는 `LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<spark>:8000 LAWLEAN_MODEL=qwen WORKERS=16`. Blackwell 에서는 NVFP4/FP8 체크포인트가 가장 빠르고, 같은 system prompt 는 prefix cache 로 재사용됩니다.
+3. **vLLM 으로 교체** (대량 배치 권장): `MODEL=<HF 체크포인트> server/vllm_serve.sh`, 클라이언트는 `LAWLEAN_BACKEND=openai OLLAMA_HOST=http://<llm-host>:8000 LAWLEAN_MODEL=qwen WORKERS=16`. 하드웨어가 지원하면 FP8 같은 저정밀 체크포인트가 더 빠르고, 같은 system prompt 는 prefix cache 로 재사용됩니다.
 4. **토큰 줄이기**: classify 는 thinking 끄기 (기본값), `LAWLEAN_MAX_TOKENS=4096` 으로 thinking 폭주 차단, 쉬운 작업은 작은 모델.
 5. **여러 서버**: 서버마다 `SHARD=0/2`, `SHARD=1/2` 로 `run_all.sh` 실행.
