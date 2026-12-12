@@ -6,7 +6,7 @@ The whole lawlean website: the original landing, analysis and documentation page
 - Professional but enjoyable. It should make readers curious about formal logic and Lean, without looking AI-generated.
 - Explain how to read Lean: the target is Lean that machines check and people can read.
 - Interactive comparison of one article (개인정보 보호법 제15조 ①②③ with 시행령 제14조의2, hand-written Lean `PIPA_A15_Reading.lean` from lawlean): pointing at, tapping or focusing a word highlights its Lean element everywhere it recurs, and the reverse; a panel explains the element and its relations; words with no Lean counterpart are marked. On the mkdocs page `/interpretation-example/` and on `/showcase/`.
-- Embed parts of the viewer (lawlean-viewer) where useful; data comes from lawlean-data.
+- Embed parts of the viewer (lawlean-viewer) where useful; data comes from lawlean-data. `/showcase/` has the reference panel for 개인정보 보호법 (`src/components/Explorer.astro`, `src/viewer/`), built from a committed excerpt `src/data/viewer-pipa.json` (`npm run sync:viewer -- <lawlean-data checkout>`; analysis only, no statute text).
 - Roadmap that shows the whole project, not only the analysis pipeline: the analysis track is the trunk, and tool tracks branch off it with value of their own (Korean legal NLP tools, Lean foundation library, platform/GUI, viewer, open datasets incl. Parquet releases, ML models, precedent verification). Source of truth: `src/data/roadmap.yaml`.
 
 ## Stack and design

@@ -20,6 +20,14 @@ The docs include some Lean and prompt files from the lawlean repository. Copies 
 npm run sync:snippets -- ../lawlean
 ```
 
+## Viewer excerpt
+
+`/showcase/` includes the reference panel of the viewer for one statute. It is built from `src/data/viewer-pipa.json`, an excerpt of lawlean-data (ids, references and term names, no statute text; CC BY-NC-SA 4.0), so the site needs neither lawlean-data nor the viewer to be online. To refresh it:
+
+```
+npm run sync:viewer -- ../lawlean-data
+```
+
 ## Deployment
 
 The canonical site is <https://lawlean.isaack.dev/>. Canonical and social-card URLs point there on every build.

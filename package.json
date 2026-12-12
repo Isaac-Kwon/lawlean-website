@@ -10,6 +10,7 @@
     "build": "astro build && node scripts/build-docs.mjs",
     "docs:dev": "cd mkdocs && mkdocs serve",
     "sync:snippets": "node scripts/sync-snippets.mjs",
+    "sync:viewer": "node scripts/sync-viewer-data.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

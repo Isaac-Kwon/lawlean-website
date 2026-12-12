@@ -1,0 +1,61 @@
+---
+// A part of the viewer (article references) for one statute, built from src/data/viewer-pipa.json
+// (npm run sync:viewer), so the page needs no other site at run time.
+import data from "../data/viewer-pipa.json";
+import { renderArticle, renderMap } from "../viewer/explorer";
+import "../viewer/explorer.css";
+import type { Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const start = "A15";
+const n = data.articles.length;
+const total = data.refs.length;
+
+const t = {
+  en: {
+    h: "Follow the references of the whole Act",
+    sub: `Article 15 does not stand alone. Below are all ${n} articles of the Personal Information Protection Act. Pick one to see what it cites, which articles cite it, what it leaves to lower rules and which defined terms it uses. The layout follows the reference panel of the Lawlean viewer.`,
+    map: "Articles", key: "Cited by other articles:", k: ["never", "1–2 times", "3–7", "8 or more"],
+    why: `Formal work starts here: before a provision can be written as logic, every word it borrows from elsewhere has to be found. The Enforcement Decree alone cites this Act ${data.decreeCites} times.`,
+    note: `${total} references and delegations, extracted by rules from the statute text (no language model). They are candidates for review and may miss or misread a citation. Text version: promulgated ${data.law.promulgated}, effective ${data.law.effective}; law.go.kr may show the version in force today. Analysis data: ${data.source.license}, corpus ${data.source.corpusTag}. No statute text is included.`,
+  },
+  ko: {
+    h: "법 전체의 인용을 따라가기",
+    sub: `제15조는 혼자 읽을 수 없습니다. 아래는 개인정보 보호법의 조문 ${n}개입니다. 하나를 고르면 그 조문이 인용하는 곳, 그 조문을 인용하는 곳, 하위 규정에 맡긴 것, 쓰인 정의 용어를 봅니다. 배치는 Lawlean 뷰어의 인용 패널을 따랐습니다.`,
+    map: "조문", key: "다른 조문의 인용:", k: ["없음", "1–2건", "3–7건", "8건 이상"],
+    why: `형식화는 여기서 시작합니다. 조문을 논리로 쓰려면 다른 곳에서 빌려 오는 말을 먼저 모두 찾아야 합니다. 시행령만 해도 이 법을 ${data.decreeCites}번 인용합니다.`,
+    note: `인용과 위임 ${total}건은 언어 모델 없이 규칙으로 조문에서 뽑았습니다. 검토할 후보이며, 놓치거나 잘못 읽은 인용이 있을 수 있습니다. 조문 판본은 ${data.law.promulgated} 공포, ${data.law.effective} 시행입니다. law.go.kr 은 오늘 시행 중인 판본을 보여줄 수 있습니다. 분석 데이터는 ${data.source.license} 이고 코퍼스는 ${data.source.corpusTag} 입니다. 조문 원문은 담지 않았습니다.`,
+  },
+}[lang];
+---
+<section class="lx-section" id="references">
+  <h2 class="lx-h2">{t.h}</h2>
+  <p class="lx-sub">{t.sub}</p>
+  <div class="ex" data-lang={lang}>
+    <div class="ex-map" role="group" aria-label={t.map} set:html={renderMap(start, lang)} />
+    <p class="ex-key"><span>{t.key}</span>{t.k.map((k, i) => <span><i class={`s${i}`} />{k}</span>)}</p>
+    <div class="ex-panel" tabindex="-1" aria-live="polite" set:html={renderArticle(start, lang)} />
+  </div>
+  <p class="lx-note">{t.why}</p>
+  <p class="lx-note">{t.note}</p>
+</section>
+<script>
+  import { renderArticle } from "../viewer/explorer";
+  import type { Lang } from "../site";
+
+  for (const root of document.querySelectorAll<HTMLElement>(".ex")) {
+    const panel = root.querySelector<HTMLElement>(".ex-panel")!;
+    root.addEventListener("click", (e) => {
+      const button = (e.target as Element).closest<HTMLButtonElement>("button[data-a]");
+      if (!button) return;
+      const article = button.dataset.a!;
+      for (const b of root.querySelectorAll<HTMLButtonElement>(".ex-map button"))
+        b.setAttribute("aria-pressed", String(b.dataset.a === article));
+      const inPanel = panel.contains(button);
+      panel.innerHTML = renderArticle(article, root.dataset.lang as Lang);
+      // A link inside the panel replaces itself; keep the keyboard focus on the new article.
+      if (inPanel) panel.focus();
+    });
+  }
+</script>

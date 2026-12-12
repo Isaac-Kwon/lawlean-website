@@ -16,6 +16,7 @@ const t = {
     note: `Hand-written Lean. The code is copied unchanged from ${LEAN_PATH} (lawlean ${source.commit.slice(0, 7)}), which compiles in the Lawlean library; the statute text is its Source text, which a test compares with the pinned corpus. Compiling does not show that it says what the law says.`,
     more: "The interpretation example: shared vocabulary, the six norms, and what follows from them",
     how: "How to read this Lean",
+    refs: "References of the whole Act",
   },
   ko: {
     h: "조문 하나를 원문과 Lean으로 나란히",
@@ -24,6 +25,7 @@ const t = {
     note: `손으로 쓴 Lean 입니다. 코드는 Lawlean 라이브러리에서 컴파일되는 ${LEAN_PATH} (lawlean ${source.commit.slice(0, 7)}) 에서 그대로 가져왔습니다. 조문은 그 파일의 Source 문자열이며, 테스트가 고정된 코퍼스와 비교합니다. 컴파일된다고 법의 뜻과 같다는 것이 증명되지는 않습니다.`,
     more: "해석예시 페이지: 공통 어휘, 규범 여섯 개, 그로부터 증명되는 것",
     how: "이 Lean 읽는 법",
+    refs: "법 전체의 인용",
   },
 }[lang];
 ---
@@ -36,7 +38,7 @@ const t = {
     <Fragment set:html={renderVocab(lang)} />
   </details>
   <p class="lx-note">{t.note}</p>
-  <p class="lx-note"><a href={exampleUrl(lang)}>{t.more} →</a> · <a href={pageUrl(lang, "lean/")}>{t.how} →</a></p>
+  <p class="lx-note"><a href={exampleUrl(lang)}>{t.more} →</a> · <a href={pageUrl(lang, "lean/")}>{t.how} →</a> · <a href="#references">{t.refs} ↓</a></p>
 </section>
 <script>
   import "../../mkdocs/docs/assets/interp.js";
