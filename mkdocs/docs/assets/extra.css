@@ -173,3 +173,8 @@
   .lx-kv:has(> div:nth-child(6):last-child) { grid-template-columns: 1fr 1fr; }
   .md-typeset .lx-card-code code { font-size: .6rem; }
 }
+
+/* logo (partials/logo.html): one mark per colour scheme */
+.md-logo img.lx-logo.lx-logo { height: 1.9rem; width: auto; }
+.md-logo img.lx-logo.lx-logo-dark, [data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-light { display: none; }
+[data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-dark { display: block; }

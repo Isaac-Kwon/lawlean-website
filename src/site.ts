@@ -3,6 +3,8 @@ export type Lang = "en" | "ko";
 export const REPO_URL = "https://github.com/Isaac-Kwon/lawlean";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// Files in public/ (favicon, logo), under this build's base.
+export const assetUrl = (path: string) => `${BASE}${path}`;
 export type Page = "" | "analysis/" | "showcase/" | "lean/" | "roadmap/";
 export const pageUrl = (lang: Lang, page: Page = "") => `${BASE}${lang === "ko" ? "ko/" : ""}${page}`;
 

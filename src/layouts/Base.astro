@@ -2,7 +2,7 @@
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
-import { REPO_URL, docsUrl, pageUrl, type Lang, type Page } from "../site";
+import { REPO_URL, assetUrl, docsUrl, pageUrl, type Lang, type Page } from "../site";
 
 interface Props {
   lang: Lang;
@@ -33,7 +33,8 @@ const image = abs(`og-${lang}.png`);
     <link rel="canonical" href={canonical(lang)} />
     <link rel="alternate" hreflang="en" href={canonical("en")} />
     <link rel="alternate" hreflang="ko" href={canonical("ko")} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href={assetUrl("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={assetUrl("apple-touch-icon.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lawlean" />
     <meta property="og:title" content={ogTitle} />
@@ -55,7 +56,12 @@ const image = abs(`og-${lang}.png`);
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="masthead">
-      <a class="wordmark" href={pageUrl(lang)}>Lawlean</a>
+      <a class="wordmark" href={pageUrl(lang)}>
+        <picture>
+          <source srcset={assetUrl("brand/lawlean-logo-horizontal-dark.svg")} media="(prefers-color-scheme: dark)" />
+          <img src={assetUrl("brand/lawlean-logo-horizontal.svg")} alt="Lawlean" width="121" height="30" />
+        </picture>
+      </a>
       <nav>
         <a href={pageUrl(lang)} aria-current={page === "" ? "page" : undefined}>{t.home}</a>
         <a href={pageUrl(lang, "analysis/")} aria-current={page === "analysis/" ? "page" : undefined}>{t.analysis}</a>

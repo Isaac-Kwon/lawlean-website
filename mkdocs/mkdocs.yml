@@ -12,6 +12,8 @@ theme:
   custom_dir: overrides
   language: en
   font: false
+  logo: assets/brand/lawlean-mark.svg
+  favicon: assets/brand/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
