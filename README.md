@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/lawlean-logo-horizontal-dark.svg">
+    <img src="public/brand/lawlean-logo-horizontal.svg" alt="Lawlean" width="300">
+  </picture>
+</p>
+
 # lawlean-website
 
 Website of [Lawlean](https://github.com/Isaac-Kwon/lawlean): the landing, analysis and documentation pages (mkdocs) and extra pages on one provision and reading Lean (Astro). Static, English and Korean.
