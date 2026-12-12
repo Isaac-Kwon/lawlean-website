@@ -61,8 +61,8 @@ const image = abs(`og-${lang}.png`);
         <a href={pageUrl(lang, "analysis/")} aria-current={page === "analysis/" ? "page" : undefined}>{t.analysis}</a>
         <a href={pageUrl(lang, "showcase/")} aria-current={page === "showcase/" ? "page" : undefined}>{t.showcase}</a>
         <a href={pageUrl(lang, "lean/")} aria-current={page === "lean/" ? "page" : undefined}>{t.lean}</a>
-        <a href={pageUrl(lang, "roadmap/")} aria-current={page === "roadmap/" ? "page" : undefined}>{t.roadmap}</a>
         <a href={docsUrl(lang)}>{t.docs}</a>
+        <a href={pageUrl(lang, "roadmap/")}>{t.roadmap}</a>
         <a href={REPO_URL}>GitHub</a>
         <a href={pageUrl(other, page)} hreflang={other} lang={other}>{t.other}</a>
       </nav>

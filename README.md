@@ -1,6 +1,6 @@
 # lawlean-website
 
-Website of [Lawlean](https://github.com/Isaac-Kwon/lawlean): the landing, analysis and documentation pages (mkdocs) and extra pages on one provision, reading Lean and the roadmap (Astro). Static, English and Korean.
+Website of [Lawlean](https://github.com/Isaac-Kwon/lawlean): the landing, analysis and documentation pages (mkdocs) and extra pages on one provision and reading Lean (Astro). Static, English and Korean.
 
 ```
 python -m venv .venv

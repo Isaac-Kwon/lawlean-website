@@ -32,7 +32,7 @@ if (run.error) {
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 // Where both wrote a path, Astro wins. That may only hide a redirect stub
-// (/lean/, /roadmap/), never a page of the original site.
+// (/lean/), never a page of the original site.
 const added = readdirSync(site, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile())
   .map((e) => relative(site, join(e.parentPath, e.name)))
