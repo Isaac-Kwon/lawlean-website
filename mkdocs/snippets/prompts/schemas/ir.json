@@ -1,0 +1,387 @@
+{
+ "type": "object",
+ "required": [
+  "norms"
+ ],
+ "properties": {
+  "norms": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "slot",
+     "subj",
+     "act",
+     "to",
+     "to_class",
+     "obj",
+     "obj_class",
+     "tgt",
+     "tgt_class",
+     "kind",
+     "role"
+    ],
+    "properties": {
+     "slot": {
+      "type": "string"
+     },
+     "subj": {
+      "type": "string"
+     },
+     "act": {
+      "type": "string"
+     },
+     "to": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "to_class": {
+      "type": "string",
+      "enum": [
+       "state",
+       "agency",
+       "official",
+       "court",
+       "constitutional",
+       "designated",
+       "private_entity",
+       "individual",
+       "anyone",
+       "rulemaker",
+       "mixed",
+       "none"
+      ]
+     },
+     "obj": {
+      "type": "string"
+     },
+     "obj_class": {
+      "type": "string",
+      "enum": [
+       "personal_data",
+       "record",
+       "body",
+       "proceeding",
+       "money",
+       "measure",
+       "right",
+       "rule",
+       "act"
+      ]
+     },
+     "tgt": {
+      "type": "string"
+     },
+     "tgt_class": {
+      "type": "string",
+      "enum": [
+       "personal_data",
+       "record",
+       "body",
+       "proceeding",
+       "money",
+       "measure",
+       "right",
+       "rule",
+       "act",
+       "person"
+      ]
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "obligation",
+       "prohibition",
+       "permission",
+       "right",
+       "power",
+       "definition",
+       "deeming",
+       "presumption",
+       "sanction",
+       "delegation",
+       "mutatis",
+       "constitutive",
+       "declaration"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "purpose",
+       "principle",
+       "definition",
+       "scope",
+       "establishment",
+       "composition",
+       "competence",
+       "conduct",
+       "entitlement",
+       "liability",
+       "procedure",
+       "supervision",
+       "sanction_criminal",
+       "sanction_admin",
+       "delegation",
+       "transitional",
+       "effective_date",
+       "other"
+      ]
+     },
+     "k2": {
+      "type": "string",
+      "enum": [
+       "obligation",
+       "prohibition",
+       "permission",
+       "right",
+       "power",
+       "definition",
+       "deeming",
+       "presumption",
+       "sanction",
+       "delegation",
+       "mutatis",
+       "constitutive",
+       "declaration"
+      ]
+     },
+     "ks": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "r2": {
+      "type": "string",
+      "enum": [
+       "purpose",
+       "principle",
+       "definition",
+       "scope",
+       "establishment",
+       "composition",
+       "competence",
+       "conduct",
+       "entitlement",
+       "liability",
+       "procedure",
+       "supervision",
+       "sanction_criminal",
+       "sanction_admin",
+       "delegation",
+       "transitional",
+       "effective_date",
+       "other"
+      ]
+     },
+     "rs": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "to2": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "obj2": {
+      "type": "string"
+     },
+     "tgt2": {
+      "type": "string"
+     },
+     "tc2": {
+      "type": "string",
+      "enum": [
+       "personal_data",
+       "record",
+       "body",
+       "proceeding",
+       "money",
+       "measure",
+       "right",
+       "rule",
+       "act",
+       "person"
+      ]
+     },
+     "tcs": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "cond": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "logic": {
+      "type": "string"
+     },
+     "exc": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "over": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "time": {
+      "type": "string"
+     },
+     "pen": {
+      "type": "string"
+     },
+     "viol": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "conf": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "defs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "slot",
+     "term"
+    ],
+    "properties": {
+     "slot": {
+      "type": "string"
+     },
+     "term": {
+      "type": "string"
+     },
+     "genus": {
+      "type": "string"
+     },
+     "diff": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logic": {
+      "type": "string"
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "borrowed_from": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "deleg": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "unit",
+     "what"
+    ],
+    "properties": {
+     "unit": {
+      "type": "string"
+     },
+     "inst": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "target_law": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ot": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "prim": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}
