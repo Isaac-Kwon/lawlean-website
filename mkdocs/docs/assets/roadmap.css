@@ -45,6 +45,9 @@
 .gt-stage { position: absolute; top: 7px; border-bottom: 2px solid var(--gt-rule-strong); padding-bottom: 3px; font-weight: 700; white-space: nowrap; }
 .gt-stage span { color: var(--gt-soft); font-weight: 400; font-variant-numeric: tabular-nums; }
 .md-typeset svg.gt-edges { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; fill: none; stroke: var(--gt-rule-strong); stroke-width: 1; }
+/* faint until an item is selected */
+.gt-edges path { opacity: .6; }
+.gt-edges path.up, .gt-edges path.down { opacity: 1; }
 
 .md-typeset a.gt-card { position: absolute; z-index: 1; box-sizing: border-box; display: flex; align-items: center; padding: 0 10px 0 9px; border: 1px solid var(--gt-soft); background: var(--gt-paper); color: var(--gt-ink); }
 .gt-card span { overflow: hidden; max-height: 100%; }

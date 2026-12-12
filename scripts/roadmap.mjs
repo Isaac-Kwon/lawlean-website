@@ -34,6 +34,7 @@ if (byId.size !== items.length) throw new Error("roadmap: duplicate item id");
 for (const i of items) {
   if (column(i.stage) < 0) throw new Error(`roadmap: unknown stage ${i.stage} (${i.id})`);
   if (!Array.isArray(i.tech)) throw new Error(`roadmap: ${i.id} has no tech list`);
+  for (const k of i.tech) if (!roadmap.technologies[k]) throw new Error(`roadmap: unknown technology ${k} (${i.id})`);
   if (!STATUSES.includes(i.status)) throw new Error(`roadmap: unknown status ${i.status} (${i.id})`);
   for (const n of i.needs ?? []) {
     const from = byId.get(n);
@@ -43,7 +44,7 @@ for (const i of items) {
 }
 
 // Geometry in px. roadmap.css relies on the same card height and font size.
-const SIDE = 116, PITCH = 173, CARD_W = 145, CARD_H = 35, SLOT = 40, PAD = 5, HEAD = 30;
+const SIDE = 116, PITCH = 173, CARD_W = 145, CARD_H = 34, SLOT = 38, PAD = 3, HEAD = 30;
 const GUTTER = PITCH - CARD_W;
 const WIDTH = SIDE + roadmap.stages.length * PITCH;
 
@@ -93,7 +94,7 @@ const edges = cards.flatMap((to) => (to.needs ?? []).map((id, n, all) => {
     const gx = sx + GUTTER / 2 + shift;
     pts = [[sx, sy], [gx, sy], [gx, ty], [tx, ty]];
   } else {
-    const lane = [ty, sy, to.y - 4, to.y + CARD_H + 4, from.y + CARD_H + 4, from.y - 4].find(free) ?? to.y - 4;
+    const lane = [ty, sy, to.y - 3, to.y + CARD_H + 3, from.y + CARD_H + 3, from.y - 3].find(free) ?? to.y - 3;
     const g1 = sx + GUTTER / 2 + shift, g2 = tx - GUTTER / 2 + shift;
     pts = [[sx, sy], [g1, sy], [g1, lane], [g2, lane], [g2, ty], [tx, ty]];
   }
@@ -107,7 +108,7 @@ function render(lang) {
   const name = (o) => esc(o.name[lang]);
   const dot = (status) => `<i class="gt-dot ${status}" aria-hidden="true"></i>`;
   const techLabel = (i) => (i.status === "planned" ? t.techPlanned : t.tech);
-  const tech = (i) => i.tech.join(", ") || t.undecided;
+  const tech = (i) => i.tech.map((k) => roadmap.technologies[k][lang]).join(" · ") || t.undecided;
   const label = (c) => `${c.name[lang]}. ${t.status[c.status]}${c.waits ? `, ${t.waits}` : ""}. ${t.stage}: ${roadmap.stages[c.col].name[lang]}.`;
   const data = Object.fromEntries(items.map((i) => [i.id, {
     name: i.name[lang], status: i.status, statusName: t.status[i.status], waits: i.waits?.[lang], what: i.what[lang], why: i.why[lang], tech: tech(i), techLabel: techLabel(i),
