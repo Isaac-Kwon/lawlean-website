@@ -1,0 +1,32 @@
+{
+ "corpus_pins": [
+  {
+   "commit": "430ea6e88c58155121b8e0ea48b900a0a425aac3",
+   "name": "legalize-kr"
+  }
+ ],
+ "counts": {
+  "laws": 1,
+  "units": 15
+ },
+ "exporter": {
+  "commit": "8fef864492bf43248c6643abc5fe526bcaa91aa1",
+  "version": "website-fixture"
+ },
+ "indexes": {
+  "edges_summary": [],
+  "laws": [],
+  "symbol_uses": [],
+  "symbols": [],
+  "term_uses": [],
+  "terms": []
+ },
+ "max_file_bytes": 5000000,
+ "schema": "lawlean.export/v1",
+ "source_runs": [
+  {
+   "run_id": "fixture-hand-corrected",
+   "stage": "13_sym_run"
+  }
+ ]
+}

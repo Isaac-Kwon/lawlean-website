@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import body from "../../fragments/ko/home.html?raw";
-import { fill } from "../../site";
+import Home from "../../components/Home.astro";
 ---
 <Base
   lang="ko"
@@ -10,5 +9,5 @@ import { fill } from "../../site";
   ogTitle="Lawlean: 대한민국 법령을 검증 가능한 논리로"
   description="법령 5,786건을 연결하고 검사하고 Lean 4로 옮기는 작업입니다."
 >
-  <Fragment set:html={fill(body, "ko")} />
+  <Home lang="ko" />
 </Base>

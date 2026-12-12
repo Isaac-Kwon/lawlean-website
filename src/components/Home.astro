@@ -1,0 +1,13 @@
+---
+import en from "../fragments/en/home.html?raw";
+import ko from "../fragments/ko/home.html?raw";
+import Showcase from "./Showcase.astro";
+import { fill, type Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const [top, bottom] = fill({ en, ko }[lang], lang).split("<!--showcase-->");
+---
+<Fragment set:html={top} />
+<Showcase lang={lang} />
+<Fragment set:html={bottom} />

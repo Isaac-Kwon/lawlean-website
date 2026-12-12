@@ -1,24 +1,15 @@
 <section class="lx-hero">
-<div class="lx-hero-in">
+<div class="lx-hero-in lx-one">
 <div class="lx-hero-text">
 <p class="lx-eyebrow">Korean law × Lean 4</p>
 <h1 class="lx-title">Korean statutes<br><span class="lx-soft">as checkable logic</span></h1>
 <p class="lx-lede">Lawlean parses the Korean statute corpus (5,786 statutes, 208,178 articles) together with administrative rules, local ordinances and court decisions. It links cross-references, runs rule-based consistency checks, and aims to translate provisions into Lean 4.</p>
 <div class="lx-cta">
-<a class="lx-btn lx-btn-primary" href="analysis/">Explore the analysis →</a>
+<a class="lx-btn lx-btn-primary" href="#provision">See one provision in Lean →</a>
+<a class="lx-btn" href="analysis/">Explore the analysis →</a>
 <a class="lx-btn" href="%DOCS%">Read the docs</a>
 <a class="lx-btn lx-btn-ghost" href="https://github.com/Isaac-Kwon/lawlean">GitHub</a>
 </div>
-</div>
-<div class="lx-hero-card" aria-label="Example: Personal Information Protection Act, Article 15(1)">
-<div class="lx-card-head"><span class="lx-card-name">L011357.A15.P1</span></div>
-<div class="lx-card-law">개인정보처리자는 다음 각 호의 어느 하나에 해당하는 경우에는 개인정보를 수집할 수 있으며…<small>Personal Information Protection Act, Art. 15(1)</small></div>
-<pre class="lx-card-code"><code><span class="k">def</span> A15.P1 : Norm :=
-  { src     := <span class="s">"L011357.A15.P1"</span>
-    kind    := .permission
-    subject := «개인정보처리자»
-    cond    := A15.P1.I1 ∨ … ∨ A15.P1.I7
-    act     := «수집» }</code></pre>
 </div>
 </div>
 </section>
@@ -30,6 +21,8 @@
 <div><b>97.7%</b><span>resolved by rules alone</span></div>
 <div><b>2,290</b><span>laws in one citation cycle</span></div>
 </section>
+
+<!--showcase-->
 
 <section class="lx-section" id="finds">
 <h2 class="lx-h2">What it finds</h2>
@@ -58,16 +51,7 @@
 </section>
 
 
-<section class="lx-section">
-<h2 class="lx-h2">Pipeline</h2>
-<p class="lx-sub">Scripts handle IDs, structure and references. The language model only sees what the rules leave over, so an error can be traced back to the stage that caused it.</p>
-<div class="lx-steps">
-<div class="lx-step"><i>1</i><h3>Enumerate</h3><p>Each 조, 항, 호 and 목 gets a stable ASCII ID such as <code>L011357.A15.P1</code>. The same ID is the Lean name, the file name and the database key.</p></div>
-<div class="lx-step"><i>2</i><h3>Link</h3><p>781k citations, 109k delegations and 93k defined terms, resolved into one graph of laws, articles and terms.</p></div>
-<div class="lx-step"><i>3</i><h3>Check</h3><p>Broken references, missing delegated legislation, duties without sanctions and conflicting definitions. No LLM involved.</p></div>
-<div class="lx-step"><i>4</i><h3>Formalize</h3><p>Sentences are split into individual norms, a local model fills in what rules cannot, and Lean 4 checks the result for conflicts.</p></div>
-</div>
-</section>
+<!--roadmap-->
 
 <section class="lx-section lx-alt">
 <h2 class="lx-h2">Counts across the corpus</h2>
