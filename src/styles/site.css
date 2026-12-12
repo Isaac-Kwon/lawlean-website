@@ -160,3 +160,10 @@ main > .lx-section { padding-top: clamp(3rem, 7vw, 5rem); }
   .sc-code { position: static; }
   .sc-lean { max-height: none; }
 }
+
+/* how to read Lean */
+.lg-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; border-top: 1px solid var(--rule-strong); padding: .9rem 0 1.6rem; }
+.lg-step h3 { font-size: 1rem; margin: 0; }
+.lg-step p { max-width: var(--measure); font-size: .92rem; }
+.lg-step .lx-code { background: var(--surface); border-left: 0; margin: 0; }
+@media (min-width: 34rem) { .lx-score td code { white-space: nowrap; } }
