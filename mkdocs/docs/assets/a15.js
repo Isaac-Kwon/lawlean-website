@@ -1,4 +1,5 @@
-// Article 15 comparison: statute on the left, Lean on the right. Pointing at, tapping or focusing a part of
+// Article 15 comparison: statute on the left, Lean on the right. The statute scrolls with the page; the Lean
+// stays on screen and follows the unit being read. Pointing at, tapping or focusing a part of
 // one side shows where it is on the other: the element lights up, that side scrolls to it and lines join
 // the two. The panel explains the element. Markup: scripts/article15.mjs.
 (function () {
@@ -25,6 +26,48 @@
     var to = [];
     var timer = 0;
     info.hidden = false;
+
+    var side = root.querySelector(".a15-side");
+    var units = Array.prototype.slice.call(textPane.querySelectorAll("[data-u]"));
+    var blocks = units.map(function (u) { return leanPane.querySelector('[data-u="' + u.dataset.u + '"]'); });
+    var at = -1;
+    var scrolled = 0;
+    var queued = false;
+
+    // Scroll the Lean to what the reader is at: the unit crossing a reading line, interpolated towards the next
+    // one. The line starts near the top of the screen and moves down with the scroll, so that the first and the
+    // last unit are both reached.
+    function follow() {
+      queued = false;
+      var wide = getComputedStyle(wires).display !== "none";
+      var top = wide ? parseFloat(getComputedStyle(side).top) || 0 : 48;
+      var room = wide ? side.offsetHeight : window.innerHeight - side.offsetHeight;
+      var text = textPane.getBoundingClientRect();
+      var done = Math.min(1, Math.max(0, (top - text.top) / Math.max(1, text.bottom - text.top - (room - top) - 80)));
+      var line = top + 60 + Math.max(0, room - top - 140) * done;
+      var tops = units.map(function (u) { return u.getBoundingClientRect().top; });
+      var n = 0;
+      while (n + 1 < units.length && tops[n + 1] <= line) n++;
+      var next = Math.min(n + 1, units.length - 1);
+      var part = next > n ? Math.min(1, Math.max(0, (line - tops[n]) / (tops[next] - tops[n]))) : 0;
+      var base = leanPane.getBoundingClientRect().top - leanPane.scrollTop;
+      var a = blocks[n].getBoundingClientRect().top - base;
+      var b = blocks[next].getBoundingClientRect().top - base;
+      var offset = wide ? Math.min(Math.max(0, line - top - 60), leanPane.clientHeight / 2) : 8;
+      leanPane.scrollTop = tops[0] > line ? 0 : a + (b - a) * part - offset;
+      if (at !== n) {
+        if (at >= 0) { units[at].classList.remove("at"); blocks[at].classList.remove("at"); }
+        at = n;
+        units[n].classList.add("at");
+        blocks[n].classList.add("at");
+      }
+      draw();
+    }
+    function onPageScroll() {
+      scrolled = Date.now();
+      if (!pinned && lit.length) reset();
+      if (!queued) { queued = true; requestAnimationFrame(follow); }
+    }
 
     function all(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
     function has(n, keys) { return n.dataset.k.split(" ").some(function (k) { return keys.indexOf(k) >= 0; }); }
@@ -160,7 +203,7 @@
     }
 
     document.addEventListener("pointerover", function (ev) {
-      if (ev.pointerType === "touch") return;
+      if (ev.pointerType === "touch" || Date.now() - scrolled < 150) return;
       var t = target(ev);
       // A kept selection is not replaced by merely passing over a unit.
       if (t && !(pinned && !t.dataset.k && !t.dataset.note)) show(t);
@@ -190,7 +233,9 @@
     });
     clearBtn.addEventListener("click", function () { pinned = null; reset(); });
     root.addEventListener("scroll", draw, true);
-    window.addEventListener("resize", draw);
+    window.addEventListener("scroll", onPageScroll, { passive: true });
+    window.addEventListener("resize", onPageScroll);
+    follow();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
