@@ -92,4 +92,4 @@
 .md-typeset .ix-top .lx-title { font-size: 1.5rem; margin: .2rem 0 .5rem; }
 .md-typeset .ix-top .lx-lede { margin: 0; font-size: .76rem; }
 .ix-fold > summary { cursor: pointer; font-size: .8rem; }
-.md-typeset .ix-notice { margin: 0 0 1rem; padding: .5rem .8rem; border: 1px solid var(--md-default-fg-color--light); font-size: .76rem; }
+.md-typeset .ix-notice { margin: .8rem 0 0; padding: .1rem 0 .1rem .7rem; border-left: 2px solid var(--md-default-fg-color--light); font-size: .72rem; color: var(--md-default-fg-color--light); }
