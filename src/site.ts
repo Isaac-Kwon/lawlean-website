@@ -8,6 +8,5 @@ export const docsUrl = (lang: Lang) => `${DOCS_ROOT}${lang === "ko" ? "ko/" : ""
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const pageUrl = (lang: Lang, page: "" | "analysis/" = "") => `${BASE}${lang === "ko" ? "ko/" : ""}${page}`;
-export const assetUrl = (path: string) => `${BASE}${path}`;
 
 export const fill = (html: string, lang: Lang) => html.replaceAll("%DOCS%", docsUrl(lang));

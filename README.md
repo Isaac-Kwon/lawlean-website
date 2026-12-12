@@ -10,10 +10,10 @@ npm run build   # output in dist/
 
 ## Deployment
 
-The same source builds for two hosts.
+The canonical site is <https://lawlean.isaack.dev/>. Canonical and social-card URLs point there on every build.
 
-| Build | Address |
+| Build | Base of links and assets |
 |---|---|
-| GitHub Pages (default) | `https://isaack.dev/lawlean-website/` |
-| Vercel (`VERCEL` set) | root of `VERCEL_PROJECT_PRODUCTION_URL` |
-| `SITE_URL` set | that URL, path included |
+| Vercel (`VERCEL` set) | `/` |
+| GitHub Pages copy (default) | `/lawlean-website/` |
+| `SITE_URL` set | the path of that URL |

@@ -1,14 +1,16 @@
 import { defineConfig } from "astro/config";
 
-// Public address of this site, path included. SITE_URL wins. A Vercel build is
-// served at the root of its production domain. Otherwise: GitHub Pages.
-const { SITE_URL, VERCEL, VERCEL_PROJECT_PRODUCTION_URL } = process.env;
-const vercelUrl = VERCEL && VERCEL_PROJECT_PRODUCTION_URL && `https://${VERCEL_PROJECT_PRODUCTION_URL}/`;
-const site = new URL(SITE_URL || vercelUrl || "https://isaack.dev/lawlean-website/");
+// The canonical address. Canonical and social-card URLs use it on every deploy.
+const CANONICAL = "https://lawlean.isaack.dev/";
+
+// Where this build is served from, which sets the base of links and assets.
+// SITE_URL wins, then Vercel (domain root), then the GitHub Pages copy.
+const { SITE_URL, VERCEL } = process.env;
+const base = SITE_URL ? new URL(SITE_URL).pathname : VERCEL ? "/" : "/lawlean-website/";
 
 export default defineConfig({
-  site: site.origin,
-  base: site.pathname,
+  site: CANONICAL,
+  base,
   trailingSlash: "always",
   devToolbar: { enabled: false },
 });

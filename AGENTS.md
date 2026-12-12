@@ -23,5 +23,6 @@ Landing and introduction site of lawlean (becomes the main page if the project m
 - `npm ci`, `npm run dev`, `npm run build` (output `dist/`), `npm run preview`.
 - Pages: `src/pages/` (English at the root, Korean under `ko/`). Page bodies are HTML fragments in `src/fragments/<lang>/`; `%DOCS%` expands to the framework docs URL (`src/site.ts`).
 - Styles: `src/styles/tokens.css` (roles, light/dark) and `site.css`.
-- Public address (see `astro.config.mjs`): `SITE_URL` (path included) overrides everything; a Vercel build (`VERCEL` set) uses `/` on `VERCEL_PROJECT_PRODUCTION_URL`; otherwise GitHub Pages, `https://isaack.dev/lawlean-website/`.
-- Keep links between pages relative or built with `pageUrl`/`assetUrl`, so both bases work. `vercel.json` keeps trailing slashes for the relative links.
+- Canonical address: `https://lawlean.isaack.dev/` (Vercel, domain root). Canonical, hreflang and social-card URLs use it on every deploy.
+- Base of links and assets (see `astro.config.mjs`): path of `SITE_URL` if set; else `/` on Vercel; else `/lawlean-website/` (GitHub Pages copy).
+- Keep links between pages relative or built with `pageUrl`, so every base works. `vercel.json` keeps trailing slashes for the relative links.

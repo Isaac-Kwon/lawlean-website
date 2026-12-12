@@ -2,7 +2,7 @@
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
-import { REPO_URL, assetUrl, docsUrl, pageUrl, type Lang } from "../site";
+import { REPO_URL, docsUrl, pageUrl, type Lang } from "../site";
 
 interface Props {
   lang: Lang;
@@ -17,8 +17,10 @@ const t = {
   en: { home: "Home", analysis: "Analysis", docs: "Docs", skip: "Skip to content", other: "한국어", source: "Source data" },
   ko: { home: "홈", analysis: "분석", docs: "문서", skip: "본문으로 건너뛰기", other: "English", source: "원문 데이터" },
 }[lang];
+// Paths here are relative to the canonical root, not to this build's base.
 const abs = (path: string) => new URL(path, Astro.site).href;
-const image = abs(assetUrl(`og-${page ? "analysis-" : ""}${lang}.png`));
+const canonical = (l: Lang) => abs(`${l === "ko" ? "ko/" : ""}${page}`);
+const image = abs(`og-${page ? "analysis-" : ""}${lang}.png`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,15 +30,15 @@ const image = abs(assetUrl(`og-${page ? "analysis-" : ""}${lang}.png`));
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={abs(pageUrl(lang, page))} />
-    <link rel="alternate" hreflang="en" href={abs(pageUrl("en", page))} />
-    <link rel="alternate" hreflang="ko" href={abs(pageUrl("ko", page))} />
+    <link rel="canonical" href={canonical(lang)} />
+    <link rel="alternate" hreflang="en" href={canonical("en")} />
+    <link rel="alternate" hreflang="ko" href={canonical("ko")} />
     <link rel="icon" href="data:," />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lawlean" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={abs(pageUrl(lang, page))} />
+    <meta property="og:url" content={canonical(lang)} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
