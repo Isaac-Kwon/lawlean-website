@@ -2,7 +2,7 @@
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
-import { REPO_URL, assetUrl, docsUrl, pageUrl, type Lang, type Page } from "../site";
+import { REPO_URL, VIEWER_URL, assetUrl, docsUrl, pageUrl, type Lang, type Page } from "../site";
 
 interface Props {
   lang: Lang;
@@ -14,8 +14,8 @@ interface Props {
 const { lang, page, title, ogTitle, description } = Astro.props;
 const other: Lang = lang === "en" ? "ko" : "en";
 const t = {
-  en: { home: "Home", analysis: "Analysis", showcase: "One provision", lean: "Read Lean", roadmap: "Roadmap", docs: "Docs", skip: "Skip to content", other: "한국어", source: "Source data" },
-  ko: { home: "홈", analysis: "분석", showcase: "조문 하나", lean: "Lean 읽기", roadmap: "로드맵", docs: "문서", skip: "본문으로 건너뛰기", other: "English", source: "원문 데이터" },
+  en: { home: "Home", analysis: "Analysis", showcase: "One provision", lean: "Read Lean", roadmap: "Roadmap", viewer: "Web viewer", docs: "Docs", skip: "Skip to content", other: "한국어", source: "Source data" },
+  ko: { home: "홈", analysis: "분석", showcase: "조문 하나", lean: "Lean 읽기", roadmap: "로드맵", viewer: "웹 뷰어", docs: "문서", skip: "본문으로 건너뛰기", other: "English", source: "원문 데이터" },
 }[lang];
 // Paths here are relative to the canonical root, not to this build's base.
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -69,6 +69,7 @@ const image = abs(`og-${lang}.png`);
         <a href={pageUrl(lang, "lean/")} aria-current={page === "lean/" ? "page" : undefined}>{t.lean}</a>
         <a href={docsUrl(lang)}>{t.docs}</a>
         <a href={pageUrl(lang, "roadmap/")}>{t.roadmap}</a>
+        <a href={VIEWER_URL}>{t.viewer}</a>
         <a href={REPO_URL}>GitHub</a>
         <a href={pageUrl(other, page)} hreflang={other} lang={other}>{t.other}</a>
       </nav>
