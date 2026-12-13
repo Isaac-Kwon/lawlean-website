@@ -127,6 +127,14 @@ tracks:
   - id: survey
     name: { en: "Corpus survey", ko: "법령 전체 조사" }
     items:
+      - id: lawmap
+        stage: analysis
+        needs: [graph]
+        name: { en: "Law map data", ko: "법령 지도 데이터" }
+        status: doing
+        tech: [py, rules, tsv, schema]
+        what: { en: "Groups every law by field and ministry, folds decrees and rules under their statute, and sums the references between each pair of laws.", ko: "모든 법령을 분야와 소관부처로 묶고, 시행령과 시행규칙을 모법 아래로 접고, 법령 쌍마다 참조 수를 합칩니다." }
+        why: { en: "The statute records name a ministry but no field, so the fields come from a published table with a reason for each row.", ko: "법령 자료에는 소관부처만 있고 분야가 비어 있어, 줄마다 이유를 적은 공개 표로 분야를 정합니다." }
       - id: network
         stage: analysis
         needs: [graph]
@@ -428,13 +436,21 @@ tracks:
         tech: [duckdb, duckweb, webui]
         what: { en: "Counts with phrase filters, and how words move from a sentence into a formula.", ko: "문구 조건 통계와, 문장의 단어가 식으로 옮겨 가는 모습을 보여 줍니다." }
         why: { en: "Questions can be asked without writing queries.", ko: "질의를 쓰지 않고도 물어볼 수 있습니다." }
-      - id: surveyviews
+      - id: mapview
         stage: formal
-        needs: [network, drafting, delegation, compare]
-        name: { en: "Survey maps and charts", ko: "조사 결과 지도와 차트" }
+        needs: [lawmap, views]
+        name: { en: "Law map", ko: "법령 지도" }
         status: planned
         tech: [webui, ts]
-        what: { en: "A law map coloured by any measure, a ministry-by-ministry citation matrix, the flow of delegation down to local rules, and the network around one law.", ko: "원하는 지표로 칠한 법령 지도, 부처 간 인용 행렬, 법률에서 조례까지 이어지는 위임 흐름, 한 법령 주변의 연결망을 그립니다." }
+        what: { en: "Every law on one screen in nested boxes by field and ministry, with reference lines drawn over them and laws with review candidates marked. The desktop app also compares two runs.", ko: "모든 법령을 분야와 부처별 상자에 담아 한 화면에 놓고, 그 위에 참조선을 그리며, 검토 후보가 있는 법령을 표시합니다. 데스크톱 앱에서는 두 실행 결과를 비교합니다." }
+        why: { en: "The whole structure at a glance, and a way into any law.", ko: "전체 구조를 한눈에 보고, 어느 법령으로든 들어갈 수 있습니다." }
+      - id: surveyviews
+        stage: connect
+        needs: [mapview, network, drafting, delegation, compare]
+        name: { en: "Survey charts", ko: "조사 결과 차트" }
+        status: planned
+        tech: [webui, ts]
+        what: { en: "Colours the law map by any measure, and adds a ministry-by-ministry citation matrix, the flow of delegation down to local rules, and the network around one law.", ko: "법령 지도를 원하는 지표로 칠하고, 부처 간 인용 행렬, 법률에서 조례까지 이어지는 위임 흐름, 한 법령 주변의 연결망을 그립니다." }
         why: { en: "Patterns across thousands of laws are easier to see than to read.", ko: "수천 개 법령에 걸친 흐름은 읽기보다 보기가 쉽습니다." }
       - id: webfull
         stage: extend
