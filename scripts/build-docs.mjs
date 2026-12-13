@@ -5,8 +5,8 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
 import { CANONICAL, base } from "./base.mjs";
+import { checkSitemap, writeSitemap } from "./sitemap.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "mkdocs");
@@ -51,7 +51,14 @@ if (served !== CANONICAL) {
     const file = join(dist, p);
     const text = readFileSync(file, "utf8").replaceAll(served, CANONICAL);
     writeFileSync(file, text);
-    if (p === "sitemap.xml") writeFileSync(`${file}.gz`, gzipSync(text));
   }
 }
+// mkdocs' own sitemap lists only its pages; replace it with one for the whole site (Astro pages included).
+const map = writeSitemap({ dist });
+const problems = checkSitemap(dist);
+if (problems.length) {
+  console.error(problems.map((p) => `sitemap: ${p}`).join("\n"));
+  process.exit(1);
+}
+console.log(`sitemap: ${map.pages.length} URLs (${map.fromGit} lastmod from git), ${map.skipped.length} excluded`);
 console.log(`docs: added ${added.length} files to dist/ (base ${base})`);
