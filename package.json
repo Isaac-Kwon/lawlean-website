@@ -11,6 +11,7 @@
     "docs:dev": "cd mkdocs && mkdocs serve",
     "sync:snippets": "node scripts/sync-snippets.mjs",
     "sync:viewer": "node scripts/sync-viewer-data.mjs",
+    "og": "node scripts/og-images.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
