@@ -147,11 +147,11 @@ tracks:
         why: { en: "Formulas can be compared across laws. Sentences cannot.", ko: "문장과 달리 식은 법령끼리 비교할 수 있습니다." }
       - id: lean-code
         stage: connect
-        needs: [sym, emitter]
+        needs: [sym, emitter, lawmap, network, official]
         name: { en: "Lean code", ko: "Lean 코드" }
         status: doing
         tech: [lean, py]
-        what: { en: "Turns the formulas into code that a computer checks and a person can read.", ko: "식을 컴퓨터가 검사하고 사람이 읽을 수 있는 코드로 옮깁니다." }
+        what: { en: "Turns the formulas into code that a computer checks and a person can read. The links between laws, from the law map, the network and the official law.go.kr data, are part of its material.", ko: "식을 컴퓨터가 검사하고 사람이 읽을 수 있는 코드로 옮깁니다. 법령 지도, 연결망, 법제처 공식 자료에서 얻은 법령 사이의 연결도 재료가 됩니다." }
         why: { en: "A gap or a contradiction shows up as code that does not check.", ko: "빈틈이나 모순이 검사에 실패하는 코드로 드러납니다." }
       - id: checks
         stage: extend
@@ -192,7 +192,7 @@ tracks:
         status: doing
         tech: [py, rules, tsv, schema]
         what: { en: "Groups every law by field and ministry, folds decrees and rules under their statute, and sums the references between each pair of laws.", ko: "모든 법령을 분야와 소관부처로 묶고, 시행령과 시행규칙을 모법 아래로 접고, 법령 쌍마다 참조 수를 합칩니다." }
-        why: { en: "The statute records name a ministry but no field, so the fields come from a published table with a reason for each row.", ko: "법령 자료에는 소관부처만 있고 분야가 비어 있어, 줄마다 이유를 적은 공개 표로 분야를 정합니다." }
+        why: { en: "The statute records name a ministry but no field, so the fields come from a published table with a reason for each row. The map is not only a chart: its links feed the corpus-wide comparisons and the Lean code.", ko: "법령 자료에는 소관부처만 있고 분야가 비어 있어, 줄마다 이유를 적은 공개 표로 분야를 정합니다. 지도는 차트로만 쓰이지 않고, 그 연결이 전체 비교 검증과 Lean 코드에도 들어갑니다." }
       - id: network
         stage: analysis
         needs: [graph]
@@ -200,7 +200,7 @@ tracks:
         status: doing
         tech: [py, duckdb]
         what: { en: "The most-cited articles, central laws, clusters of laws that cite each other, and how much else must be read to read one law.", ko: "가장 많이 인용되는 조문, 중심 법령, 서로 인용하는 법령 묶음, 한 법령을 읽으려면 함께 읽어야 하는 분량을 셉니다." }
-        why: { en: "Shows where the weight of the statute book sits, from the parsed text alone.", ko: "파싱한 문장만으로 법령 전체의 무게 중심을 보여 줍니다." }
+        why: { en: "Shows where the weight of the statute book sits, from the parsed text alone. The same figures are checked against the official data and feed the Lean code.", ko: "파싱한 문장만으로 법령 전체의 무게 중심을 보여 줍니다. 같은 수치를 공식 자료와 견주어 검증하고, Lean 코드의 재료로도 씁니다." }
       - id: drafting
         stage: analysis
         needs: [graph]
@@ -254,13 +254,13 @@ tracks:
         what: { en: "Connects notices and directives to the statute provisions they rest on.", ko: "고시와 훈령을 근거가 되는 법령 조문에 잇습니다." }
         why: { en: "Much of the practical detail lives outside the statute.", ko: "실무의 세부 내용은 법률 밖에 있는 경우가 많습니다." }
       - id: official
-        stage: connect
+        stage: analysis
         needs: [graph]
-        name: { en: "Cross-check with law.go.kr", ko: "법제처 자료와 대조" }
+        name: { en: "Official data from law.go.kr", ko: "법제처 공식 자료" }
         status: doing
         tech: [lawapi, py]
-        what: { en: "Builds the network between laws from the official API and compares the two.", ko: "공식 API로 법령 사이의 관계도를 따로 만들어 비교합니다." }
-        why: { en: "An outside reference to check our own graph against.", ko: "우리 관계도를 확인할 외부 기준이 됩니다." }
+        what: { en: "Collects the official structure data (open.law.go.kr: the system of each law, related laws, delegation) and builds the network between laws from it, apart from our own parsing.", ko: "공식 구조 자료(open.law.go.kr의 법령 체계, 관련 법령, 위임)를 모으고, 우리 파싱과 따로 법령 사이의 관계도를 만듭니다." }
+        why: { en: "An outside reference used everywhere our links are used: in the corpus-wide comparisons, in the law map and network views, and as material for the Lean code.", ko: "우리 연결을 쓰는 모든 곳에서 외부 기준이 됩니다. 전체 비교 검증, 법령 지도와 연결망, Lean 코드의 재료에 모두 쓰입니다." }
       - id: grounding
         stage: analysis
         needs: [clauses]
@@ -279,11 +279,11 @@ tracks:
         why: { en: "Two verbs that look alike can have different legal effects.", ko: "비슷해 보이는 동사가 다른 법적 효과를 가질 수 있습니다." }
       - id: quality
         stage: connect
-        needs: [grounding, sym, rules, backtrans]
+        needs: [grounding, sym, rules, backtrans, lawmap, network, official]
         name: { en: "Corpus-wide comparisons", ko: "전체 법령 비교 검증" }
         status: doing
-        tech: [duckdb, morph, py]
-        what: { en: "Checks over all laws whether the results came out right: unsupported words, missing links, lost words. Reading the Lean back into Korean and judging it is one of these ways.", ko: "모든 법령에서 결과가 제대로 나왔는지 확인합니다. 근거 없는 말, 빠진 연결, 사라진 단어를 찾습니다. Lean을 우리말로 되번역해 판단하는 것도 그 방법 하나입니다." }
+        tech: [duckdb, morph, py, lawapi]
+        what: { en: "Checks over all laws whether the results came out right: unsupported words, missing links, lost words. Our law map and network statistics are set against the same figures from the official law.go.kr data; if our parsing is right they come out close, and where they part is a place to look. Reading the Lean back into Korean and judging it is another of these ways.", ko: "모든 법령에서 결과가 제대로 나왔는지 확인합니다. 근거 없는 말, 빠진 연결, 사라진 단어를 찾습니다. 우리 법령 지도와 연결망 통계를 법제처 공식 자료에서 얻은 같은 통계와 견줍니다. 파싱이 맞다면 통계가 비슷하게 나와야 하고, 어긋나는 곳이 살펴볼 곳입니다. Lean을 우리말로 되번역해 판단하는 것도 그 방법 하나입니다." }
         why: { en: "Numbers pick the articles worth a second look.", ko: "다시 볼 조문을 숫자로 고릅니다." }
       - id: nlpcompare
         stage: extend
