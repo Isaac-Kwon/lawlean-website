@@ -178,3 +178,6 @@
 .md-logo img.lx-logo.lx-logo { height: 1.9rem; width: auto; }
 .md-logo img.lx-logo.lx-logo-dark, [data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-light { display: none; }
 [data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-dark { display: block; }
+/* the web viewer link sits at the far right of the tab bar */
+.md-tabs__list { display: flex; }
+.md-tabs__item:last-child { margin-left: auto; }
