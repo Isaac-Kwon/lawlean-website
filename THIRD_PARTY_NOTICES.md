@@ -10,7 +10,8 @@ covers, the copyright holder and the license; full license texts are in `third_p
 - License: SIL Open Font License 1.1, `third_party/licenses/Poppins-OFL.txt`.
 
 ### Pretendard
-- Files: the font files bundled into the built extra pages (`pretendard` npm package, 1.3.9).
+- Files: the font files bundled into the built extra pages (`pretendard` npm package, 1.3.9); lettering of
+  the social cards `og-*.png`.
 - Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard), with Reserved Font Name Pretendard.
 - License: SIL Open Font License 1.1, `third_party/licenses/Pretendard-OFL.txt`.
 
