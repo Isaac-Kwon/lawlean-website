@@ -2,7 +2,7 @@
 template: home.html
 title: Analysis
 description: "What rule-based analysis of the whole Korean statute corpus reveals: citation graph, cycles, consistency findings, open texture, and model accuracy."
-og_title: "5,793 Korean statutes, analysed by rule · Lawlean"
+og_title: "5,793 Korean laws and rules, analysed by rule · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
@@ -10,7 +10,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">Corpus analysis · snapshot 2026-12-09</p>
-<h1 class="lx-title">5,793 Korean statutes,<br><span class="lx-grad">analysed by rule</span></h1>
+<h1 class="lx-title">5,793 Korean laws and rules,<br><span class="lx-grad">analysed by rule</span></h1>
 <p class="lx-lede">Results of parsing, linking and checking the statute corpus with deterministic rules, before any Lean proof. Each figure names the script or CSV it comes from.</p>
 <div class="lx-toc"><a href="#vanished">Vanished laws</a><a href="#cases">Two laws up close</a><a href="#graph">Citation graph</a><a href="#cycles">Cycles</a><a href="#consistency">Consistency</a><a href="#terms">Defined terms</a><a href="#open-texture">Open texture</a><a href="#models">Model accuracy</a><a href="#lean">Toward Lean</a></div>
 <!-- DOI hidden until the dataset is uploaded -->
@@ -19,8 +19,8 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,793</b><span>statutes</span></div>
-<div><b>208,312</b><span>articles (조)</span></div>
+<div><b>5,793</b><span>laws and rules (1,766 Acts)</span></div>
+<div><b>208,312</b><span>article headings (about 195,800 not deleted)</span></div>
 <div><b>422,494</b><span>paragraphs (항)</span></div>
 <div><b>503,157</b><span>subparagraphs (호)</span></div>
 <div><b>0</b><span>parse errors</span></div>
@@ -76,7 +76,7 @@ hide: [navigation, toc, footer]
 <ul class="lx-points">
 <li>It cites 27 other laws explicitly, but never 「민법」. Article 39 (liability for damages) nonetheless appears to presuppose the Civil Act’s concepts of damage and fault; the rules proposed Civil Act Article 393 (scope of damages) as a candidate.</li>
 <li>친족 (relatives) in Articles 7-11 and 42 leads to Civil Act Article 777. For “judicial settlement” in Article 47(5) the rules proposed Civil Act Article 731 (settlement), though the Civil Procedure Act looks like the closer match. The candidate linking 가공 (processing) in Article 2 to Civil Act Article 259 (processing of movables) appears to be a false match.</li>
-<li>“공공기관” (public institution) in Article 2 includes the National Assembly and the courts. 32 laws define the same word, in 22 different ways, and the Public Institutions Act uses a different scope.</li>
+<li>“공공기관” (public institution) in Article 2 includes the National Assembly and the courts. 32 laws define the same word in 29 different texts, which read as about 20 different meanings, and the Public Institutions Act uses a different scope.</li>
 <li>Of 5 mutatis mutandis provisions, Article 28-11 applies Articles 28-8 and 28-9 while reading “personal information controller” as “the recipient of the transferred information”. Such substitutions would need separate handling in Lean.</li>
 </ul>
 </div>
@@ -121,36 +121,36 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-section" id="cycles">
-<h2 class="lx-h2">One loop of 2,295 laws</h2>
+<h2 class="lx-h2">One loop of about 2,280 laws</h2>
 <p class="lx-sub">At law level, a cycle appears as soon as some article of A cites some article of B and back, so there is no Lean import order by law. At article and clause level the cycles are much smaller.</p>
 <div class="lx-scale">
-<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,295 laws</b><span>law graph · largest of 20 cyclic SCCs</span></div>
-<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,514 articles</b><span>article graph · largest SCC (across 621 laws)</span></div>
+<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>about 2,282 laws</b><span>law graph · largest of 20 cyclic SCCs (95%: 2,226 to 2,295; 2,295 listed)</span></div>
+<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>about 6,291 articles</b><span>article graph · largest SCC (95%: 5,747 to 6,508; 6,514 listed)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 units</b><span>clause graph · largest SCC</span></div>
 </div>
-<p class="lx-cap">That is why vocabulary and norms are separate Lean layers. The defined-term graph has only 61 cycles, the largest of 8 terms. → <a href="../docs/lean/#two-layer">Lean design</a> · <a href="../docs/pipeline/graph/#cycles">Cycles by granularity</a></p>
+<p class="lx-cap">Without the 349 laws whose pinned text takes effect after 2026-12-09, the law-level loop holds 1,596 laws. At unit level there are about 915 cyclic groups (95%: 839 to 950; 952 listed), and 447 of the 952 are two paragraphs of one article. That is why vocabulary and norms are separate Lean layers. The defined-term graph has only 61 cycles, the largest of 8 terms. → <a href="../docs/audit/">How the figures are checked</a> · <a href="../docs/lean/#two-layer">Lean design</a> · <a href="../docs/pipeline/graph/#cycles">Cycles by granularity</a></p>
 </section>
 
 <section class="lx-section" id="consistency">
 <h2 class="lx-h2">Consistency problems found by rules alone</h2>
-<p class="lx-sub">Candidates found from the graph alone, with no LLM. They are first-pass estimates and include false positives, and are better read as review lists than as confirmed errors.</p>
+<p class="lx-sub">Candidates found from the graph alone, with no LLM, then checked against the statute text on a sample. Each card gives the checked figure and the number the rules first listed. They are review candidates, not errors: legal discretion and interpretation can make a row valid. Reference date 2026-12-09; “text effective later” covers the 349 laws whose pinned text takes effect after that date.</p>
 <div class="lx-grid3">
-<div class="lx-card"><span class="lx-big">7,526</span><h3>Broken references</h3><p>Citations of deleted or non-existent articles: candidates for missed amendments or drafting errors.</p><p class="lx-file">broken_refs.csv</p></div>
-<div class="lx-card"><span class="lx-big">3,642</span><h3>Delegation gaps</h3><p>Of 47,180 delegating articles, those that no subordinate law cites.</p><p class="lx-file">delegation_gaps.csv</p></div>
-<div class="lx-card"><span class="lx-big">11,182</span><h3>Unanchored subordinate law</h3><p>Parent articles cited by a subordinate law but carrying no delegation wording.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
-<div class="lx-card"><span class="lx-big">27,877</span><h3>Sanction map</h3><p>Penalty and fine articles linked to the duties they punish: ground truth for Lean <code>Sanction</code>.</p><p class="lx-file">sanction_map.csv</p></div>
-<div class="lx-card"><span class="lx-big">28,120</span><h3>Unsanctioned duties</h3><p>Duty or prohibition wording in Acts with no sanction pointing at it: hortatory or binding?</p><p class="lx-file">unsanctioned_duties.csv</p></div>
-<div class="lx-card"><span class="lx-big">346</span><h3>Pending amendments</h3><p>Amendments taking effect after the snapshot date (2026-12-09): where versioning is needed.</p><p class="lx-file">pending_changes.csv</p></div>
+<div class="lx-card"><span class="lx-big">about 1,040</span><h3>Broken references</h3><p>Broken in the text in force on 2026-12-09 (95%: 790 to 1,290), out of 7,526 rows first listed. About 780 more are broken only in the later text of 349 laws. The revised extractor lists 3,475 rows: 2,286 with both laws in force (842 confirmed, 283 likely, 851 candidate, 310 withdrawn by rule), 1,093 with a later-text law, 96 pre-1948.</p><p class="lx-file">broken_refs.csv</p></div>
+<div class="lx-card"><span class="lx-big">about 2,700</span><h3>Delegation gaps</h3><p>A real delegation whose subordinate law does not cite the article (95%: 2,260 to 3,130), out of 3,642 listed. About 1,130 of them have no implementing article at all (in force about 810). Of 47,180 delegating articles, 43,474 point to statute-level instruments and 3,706 to charters, ordinances and notices.</p><p class="lx-file">delegation_gaps.csv</p></div>
+<div class="lx-card"><span class="lx-big">about 9,740</span><h3>Unanchored subordinate law</h3><p>Parent articles that a subordinate law really cites but that carry no delegation wording (95%: 8,330 to 11,160), out of 11,182 listed. In force about 7,810.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
+<div class="lx-card"><span class="lx-big">about 21,500</span><h3>Sanction map</h3><p>Penalty and fine links to a violated article or an order under it (± 4,300), out of 27,877 listed. In force about 13,400 ± 3,700, text effective later about 8,100 ± 2,200. Direct violations only: about 17,000 ± 4,500.</p><p class="lx-file">sanction_map.csv</p></div>
+<div class="lx-card"><span class="lx-big">about 23,700</span><h3>Unsanctioned duties</h3><p>Real duty wording in Acts with no sanction found (± 4,100), out of 28,120 listed. In force about 17,900 ± 3,300. Binding duties on a private person: about 8,100 ± 4,300.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
+<div class="lx-card"><span class="lx-big">349</span><h3>Pending amendments</h3><p>Laws whose pinned text takes effect after 2026-12-09: 346 with a date and 3 with the placeholder date 9999-01-01. Rows that involve them are counted under “text effective later”.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">Counted 2026-12-13 on the graph above. → <a href="../docs/pipeline/analyses/">3. Consistency analyses</a> · <a href="../docs/pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
+<p class="lx-cap">Listed 2026-12-13 on the graph above; checked figures from sampled judgments and law.go.kr cross-checks, as described in <a href="../docs/audit/">How the figures are checked</a> (stratified sample, blind judgment from the statute text, precision per stratum, second judgment kappa 0.94 for broken references). → <a href="../docs/pipeline/analyses/">3. Consistency analyses</a> · <a href="../docs/pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
 </section>
 
 <section class="lx-section" id="terms">
 <h2 class="lx-h2">Same term, different definitions</h2>
-<p class="lx-sub">1,175 terms are defined differently in different laws, so in Lean every defined term sits inside its own law’s namespace.</p>
+<p class="lx-sub">Of 1,175 listed terms, about 595 (95%: 436 to 736) have materially different general definitions in different laws, 357 of them clearly so. The other listed terms point to another definition or are not general definitions. So in Lean every defined term sits inside its own law’s namespace.</p>
 <div class="lx-split">
-<div class="lx-card"><span class="lx-big">29</span><h3>definitions of 「유족」 (bereaved family)</h3><p>across 32 laws</p></div>
-<div class="lx-card"><span class="lx-big">22</span><h3>definitions of 「공공기관」 (public institution)</h3><p>across 32 laws · <code>Lawlean.L011357.«공공기관»</code></p></div>
+<div class="lx-card"><span class="lx-big">about 13</span><h3>meanings of 「유족」 (bereaved family)</h3><p>in 29 wordings across 32 laws</p></div>
+<div class="lx-card"><span class="lx-big">about 20</span><h3>meanings of 「공공기관」 (public institution)</h3><p>in 29 full texts across 32 laws · <code>Lawlean.L011357.«공공기관»</code></p></div>
 </div>
 </section>
 

@@ -53,7 +53,7 @@ Open-textured concepts (`OT`), case-law interpretations (`Interpretation`, `Inte
 
 ## Two-layer design {#two-layer}
 
-The law reference graph has a cycle of 2,295 laws, so we cannot have one Lean file per law importing each other. Instead the layers are split.
+The law reference graph has a cycle of about 2,280 laws ([estimate](../audit.md), 2,295 listed), so we cannot have one Lean file per law importing each other. Instead the layers are split.
 
 ```mermaid
 flowchart TB

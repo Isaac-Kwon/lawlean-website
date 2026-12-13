@@ -2,7 +2,7 @@
 template: home.html
 title: 분석
 description: "한국 법령 전체를 규칙 기반으로 분석한 결과: 참조 관계도, 순환, 정합성 문제, 불확정 개념, 모델 정확도."
-og_title: "법령 5,793건, 규칙으로 분석한 결과 · Lawlean"
+og_title: "법령·규칙 5,793건, 규칙으로 분석한 결과 · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
@@ -10,7 +10,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">코퍼스 분석 · 기준일 2026-12-09</p>
-<h1 class="lx-title">법령 5,793건,<br><span class="lx-grad">규칙으로 분석한 결과</span></h1>
+<h1 class="lx-title">법령·규칙 5,793건,<br><span class="lx-grad">규칙으로 분석한 결과</span></h1>
 <p class="lx-lede">Lean 증명에 앞서, 법령 코퍼스를 규칙만으로 파싱·연결·검사한 결과입니다. 각 수치에는 출처가 된 스크립트나 CSV를 함께 적었습니다.</p>
 <div class="lx-toc"><a href="#vanished">사라진 법령</a><a href="#cases">두 법률 자세히</a><a href="#graph">참조 관계도</a><a href="#cycles">순환</a><a href="#consistency">정합성</a><a href="#terms">정의어</a><a href="#open-texture">불확정 개념</a><a href="#models">모델 정확도</a><a href="#lean">Lean 현황</a></div>
 <!-- DOI hidden until the dataset is uploaded -->
@@ -19,8 +19,8 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,793</b><span>법령</span></div>
-<div><b>208,312</b><span>조</span></div>
+<div><b>5,793</b><span>법령·규칙 (법률 1,766)</span></div>
+<div><b>208,312</b><span>조문 표제 (삭제되지 않은 것 약 195,800)</span></div>
 <div><b>422,494</b><span>항</span></div>
 <div><b>503,157</b><span>호</span></div>
 <div><b>0</b><span>파싱 오류</span></div>
@@ -76,7 +76,7 @@ hide: [navigation, toc, footer]
 <ul class="lx-points">
 <li>다른 법령 27건을 명시적으로 인용하지만 「민법」은 없습니다. 그러나 제39조 손해배상책임은 민법의 손해·과실 개념을 전제로 하는 것으로 보이며, 규칙은 민법 제393조(손해배상의 범위)를 후보로 제시하였습니다.</li>
 <li>제7조의11, 제42조의 ‘친족’은 민법 제777조로 이어집니다. 제47조제5항의 ‘재판상 화해’는 규칙이 민법 제731조(화해)를 후보로 냈지만, 민사소송법의 재판상 화해가 더 가까운 것으로 보입니다. 또 제2조의 ‘가공’을 민법 제259조(첨부의 가공)와 잇는 후보는 오탐으로 판단됩니다.</li>
-<li>제2조의 ‘공공기관’은 국회·법원까지 포함하는데, 같은 말을 정의한 법령이 32건, 정의는 22가지입니다. 「공공기관의 운영에 관한 법률」의 공공기관과는 범위가 다릅니다.</li>
+<li>제2조의 ‘공공기관’은 국회·법원까지 포함하는데, 같은 말을 정의한 법령이 32건, 정의 본문은 29가지이고 뜻으로는 약 20가지입니다. 「공공기관의 운영에 관한 법률」의 공공기관과는 범위가 다릅니다.</li>
 <li>준용 조문 5곳 가운데 제28조의11은 제28조의8·제28조의9를 준용하면서 “개인정보처리자”를 “개인정보를 이전받은 자”로 바꿔 읽게 합니다. 이러한 치환은 Lean으로 옮길 때 별도로 처리할 필요가 있습니다.</li>
 </ul>
 </div>
@@ -121,36 +121,36 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-section" id="cycles">
-<h2 class="lx-h2">법령 2,295개가 하나의 순환에</h2>
+<h2 class="lx-h2">법령 약 2,280개가 하나의 순환에</h2>
 <p class="lx-sub">법령 단위에서는 A의 어느 조문이 B를, B의 어느 조문이 A를 인용하기만 해도 순환이 됩니다. 그래서 법령 단위로는 Lean import 순서를 정할 수 없습니다. 조문이나 호 단위로 보면 순환은 훨씬 작습니다.</p>
 <div class="lx-scale">
-<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,295 법령</b><span>법령 단위 · 순환 SCC 20개 중 최대</span></div>
-<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,514 조문</b><span>조 단위 · 최대 SCC (법령 621개에 걸침)</span></div>
+<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>약 2,282 법령</b><span>법령 단위 · 순환 SCC 20개 중 최대 (95% 구간 2,226~2,295, 목록 2,295)</span></div>
+<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>약 6,291 조문</b><span>조 단위 · 최대 SCC (95% 구간 5,747~6,508, 목록 6,514)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 단위</b><span>항·호·목 단위 · 최대 SCC</span></div>
 </div>
-<p class="lx-cap">그래서 정의어(용어층)와 규범(규범층)을 나눠 Lean에 올립니다. 정의어 그래프의 순환은 61개이고, 가장 큰 것도 용어 8개입니다. → <a href="../docs/lean/#two-layer">Lean 설계</a> · <a href="../docs/pipeline/graph/#cycles">단위별 순환</a></p>
+<p class="lx-cap">2026-12-09 이후 시행되는 본문이 고정된 법령 349개를 빼면 법령 단위 순환은 1,596개입니다. 단위 수준의 순환 묶음은 약 915개(95% 구간 839~950, 목록 952)이고, 목록 952개 중 447개는 한 조문 안의 두 항입니다. 그래서 정의어(용어층)와 규범(규범층)을 나눠 Lean에 올립니다. 정의어 그래프의 순환은 61개이고, 가장 큰 것도 용어 8개입니다. → <a href="../docs/lean/#two-layer">Lean 설계</a> · <a href="../docs/pipeline/graph/#cycles">단위별 순환</a> · <a href="../docs/audit/">수치 검증 방법</a></p>
 </section>
 
 <section class="lx-section" id="consistency">
 <h2 class="lx-h2">규칙만으로 찾은 정합성 문제</h2>
-<p class="lx-sub">LLM 없이 관계도만으로 찾은 후보입니다. 오탐이 섞인 1차 추정치이므로 확정된 오류라기보다 검토 대상 목록으로 보는 것이 적절합니다.</p>
+<p class="lx-sub">LLM 없이 관계도만으로 찾은 후보를 법령 원문과 표본으로 다시 확인했습니다. 카드마다 검증된 수치와 규칙이 처음 목록에 올린 수를 함께 적습니다. 확정된 오류가 아니라 검토 후보이고, 법적 재량과 해석에 따라 유효한 행도 있습니다. 기준일은 2026-12-09이며, "이후 시행 본문"은 이 날짜 뒤에 시행되는 본문이 고정된 법령 349개를 뜻합니다.</p>
 <div class="lx-grid3">
-<div class="lx-card"><span class="lx-big">7,526</span><h3>깨진 참조</h3><p>삭제된 조문이나 없는 번호를 가리키는 참조. 개정 누락이나 입법 오류 후보.</p><p class="lx-file">broken_refs.csv</p></div>
-<div class="lx-card"><span class="lx-big">3,642</span><h3>하위법령 없는 위임</h3><p>위임 문구가 있는 47,180개 조문 중 이를 인용하는 하위법령이 없는 것.</p><p class="lx-file">delegation_gaps.csv</p></div>
-<div class="lx-card"><span class="lx-big">11,182</span><h3>근거 없는 하위법령 인용</h3><p>하위법령이 인용하지만 상위법 조문에 위임 문구가 없는 경우.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
-<div class="lx-card"><span class="lx-big">27,877</span><h3>벌칙 지도</h3><p>벌칙·과태료 조문 → 그 위반 대상 조문. Lean <code>Sanction</code> 의 기준 자료.</p><p class="lx-file">sanction_map.csv</p></div>
-<div class="lx-card"><span class="lx-big">28,120</span><h3>제재 없는 의무</h3><p>의무·금지 문구가 있으나 가리키는 벌칙이 없는 법률 조문. 훈시규정인지 분류 대상.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
-<div class="lx-card"><span class="lx-big">346</span><h3>시행 전 개정</h3><p>기준일(2026-12-09) 이후 시행되는 개정. 버전 관리가 필요한 지점.</p><p class="lx-file">pending_changes.csv</p></div>
+<div class="lx-card"><span class="lx-big">약 1,040</span><h3>깨진 참조</h3><p>2026-12-09 시행 본문에서 실제로 깨진 것(95% 구간 790~1,290). 처음 목록은 7,526행이었습니다. 349개 법령의 이후 시행 본문에서만 깨진 것이 약 780입니다. 개정한 추출기의 목록은 3,475행으로, 두 법령이 모두 시행 중인 2,286행(확정 842, 유력 283, 후보 851, 규칙 철회 310), 이후 시행 본문이 걸린 1,093행, 1948년 이전 96행입니다.</p><p class="lx-file">broken_refs.csv</p></div>
+<div class="lx-card"><span class="lx-big">약 2,700</span><h3>하위법령 없는 위임</h3><p>실제 위임인데 하위법령이 그 조문을 인용하지 않는 것(95% 구간 2,260~3,130). 목록은 3,642건이었습니다. 그중 시행 조문이 아예 없는 것이 약 1,130(시행 중 약 810)입니다. 위임 조문 47,180개 중 43,474개는 법령 수준 규정을, 3,706개는 정관·조례·고시를 가리킵니다.</p><p class="lx-file">delegation_gaps.csv</p></div>
+<div class="lx-card"><span class="lx-big">약 9,740</span><h3>근거 없는 하위법령 인용</h3><p>하위법령이 실제로 인용하지만 위임 문구가 없는 상위법 조문(95% 구간 8,330~11,160). 목록은 11,182건이었습니다. 시행 중 약 7,810.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
+<div class="lx-card"><span class="lx-big">약 21,500</span><h3>벌칙 지도</h3><p>위반 대상 조문이나 그에 따른 명령으로 이어지는 벌칙·과태료 연결(± 4,300). 목록은 27,877건이었습니다. 시행 중 약 13,400 ± 3,700, 이후 시행 본문 약 8,100 ± 2,200. 직접 위반만 세면 약 17,000 ± 4,500.</p><p class="lx-file">sanction_map.csv</p></div>
+<div class="lx-card"><span class="lx-big">약 23,700</span><h3>제재 없는 의무</h3><p>실제 의무 문구가 있으나 제재를 찾지 못한 법률 조문(± 4,100). 목록은 28,120건이었습니다. 시행 중 약 17,900 ± 3,300. 사인에게 구속력이 있는 의무는 약 8,100 ± 4,300.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
+<div class="lx-card"><span class="lx-big">349</span><h3>시행 전 개정</h3><p>2026-12-09 이후 시행되는 본문이 고정된 법령. 시행일이 있는 것 346개, 자리표시 날짜 9999-01-01 인 것 3개입니다. 이들이 걸린 행은 "이후 시행 본문"으로 따로 셉니다.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">위 관계도로 2026-12-13에 센 값입니다. → <a href="../docs/pipeline/analyses/">3. 정합성 분석</a> · <a href="../docs/pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
+<p class="lx-cap">위 관계도로 2026-12-13에 목록에 올린 수이고, 검증된 수치는 표본 판정과 law.go.kr 대조에서 나왔습니다. 방법은 <a href="../docs/audit/">수치 검증 방법</a>(층화 표본, 원문으로 하는 블라인드 판정, 깨진 참조의 두 번째 판정 kappa 0.94)에 있습니다. → <a href="../docs/pipeline/analyses/">3. 정합성 분석</a> · <a href="../docs/pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
 </section>
 
 <section class="lx-section" id="terms">
 <h2 class="lx-h2">같은 용어, 다른 정의</h2>
-<p class="lx-sub">1,175개 용어가 법령마다 다르게 정의되어 있습니다. 그래서 Lean에서는 정의어를 항상 해당 법령의 네임스페이스 안에 둡니다.</p>
+<p class="lx-sub">목록의 1,175개 용어 중 약 595개(95% 구간 436~736)는 일반 정의가 법령마다 실질적으로 다르고, 그중 357개는 분명하게 다릅니다. 나머지는 다른 정의를 가리키기만 하거나 일반 정의가 아닙니다. 그래서 Lean에서는 정의어를 항상 해당 법령의 네임스페이스 안에 둡니다.</p>
 <div class="lx-split">
-<div class="lx-card"><span class="lx-big">29</span><h3>「유족」의 서로 다른 정의</h3><p>32개 법령에 걸쳐</p></div>
-<div class="lx-card"><span class="lx-big">22</span><h3>「공공기관」의 서로 다른 정의</h3><p>32개 법령에 걸쳐 · <code>Lawlean.L011357.«공공기관»</code></p></div>
+<div class="lx-card"><span class="lx-big">약 13</span><h3>「유족」의 서로 다른 뜻</h3><p>정의 문구 29가지, 32개 법령에 걸쳐</p></div>
+<div class="lx-card"><span class="lx-big">약 20</span><h3>「공공기관」의 서로 다른 뜻</h3><p>정의 본문 29가지, 32개 법령에 걸쳐 · <code>Lawlean.L011357.«공공기관»</code></p></div>
 </div>
 </section>
 

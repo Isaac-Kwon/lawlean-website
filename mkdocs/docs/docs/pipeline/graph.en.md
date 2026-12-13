@@ -41,21 +41,21 @@ description: "Stage 2: the graph of references, delegations, mutatis mutandis ap
 - `law_order.json`: groups laws into strongly connected components (SCC) by cross-references and parent relations, then sorts them dependencies-first.
 - `article_order/{uid}.json`: the same computation on article-to-article refs inside one law. Defined-term dependencies are excluded because the vocabulary layer handles them first.
 
-!!! warning "A cycle of 2,295 laws"
-    The law graph has 20 cycles, the largest of which contains **2,295 laws**. That means there is no Lean import DAG at the level of laws, which is why we use the two-layer design (vocabulary / norms) described in [Lean design](../lean/index.md#two-layer). At finer granularity the cycles are small: see [Cycles by granularity](#cycles).
+!!! warning "A cycle of about 2,280 laws"
+    The law graph has 20 cycles, the largest of which contains about **2,280 laws** (2,295 listed; estimate 2,282, 95% interval 2,226 to 2,295, from a sample of edges; see [How the figures are checked](../audit.md)). That means there is no Lean import DAG at the level of laws, which is why we use the two-layer design (vocabulary / norms) described in [Lean design](../lean/index.md#two-layer). At finer granularity the cycles are small: see [Cycles by granularity](#cycles).
 
 ## Cycles by granularity (`03f_unit_cycles.py`) {#cycles}
 
-The 2,295-law cycle mostly comes from collapsing provisions into laws: it appears as soon as *some* article of A cites *some* article of B and back. `scripts/03f_unit_cycles.py --out out` looks at three finer graphs (full corpus, current versions):
+The 2,280-law cycle mostly comes from collapsing provisions into laws: it appears as soon as *some* article of A cites *some* article of B and back. `scripts/03f_unit_cycles.py --out out` looks at three finer graphs (full corpus, current versions):
 
 | Graph | Cyclic SCCs | Largest | Note |
 |---|---:|---|---|
-| law | 20 | 2,295 laws | any article of A cites any article of B and back |
-| article (조) | 1,626 | 6,514 articles / 621 laws | 7.3% of articles sit in some cycle |
-| unit (항·호·목) | 952 | 15 units | real provision-to-provision cycles are small |
+| law | 20 | about 2,282 laws (2,295 listed) | any article of A cites any article of B and back |
+| article (조) | 1,626 | about 6,291 articles (6,514 listed; 95%: 5,747 to 6,508) / 621 laws | 7.3% of articles sit in some cycle |
+| unit (항·호·목) | about 915 (952 listed; 95%: 839 to 950) | 15 units | real provision-to-provision cycles are small |
 | term definitions | 61 | 8 articles, never across laws | what Lean actually has to order |
 
-Self-loops (an article citing itself) are not counted. Output: `analysis/unit_cycles.json`, `unit_cycles.md`, `article_cycles.csv`. What this means for Lean is in [Lean design](../lean/index.md#two-layer).
+Self-loops (an article citing itself) are not counted. Of the 952 listed unit groups, 447 are two paragraphs of one article. Without the 349 laws whose pinned text takes effect after 2026-12-09 the law-level cycle holds 1,596 laws. Output: `analysis/unit_cycles.json`, `unit_cycles.md`, `article_cycles.csv`. What this means for Lean is in [Lean design](../lean/index.md#two-layer).
 
 ## Current quality (full corpus)
 

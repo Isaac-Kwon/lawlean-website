@@ -28,12 +28,16 @@ const DOMAIN = 'lawlean.isaack.dev';
 // Page labels under each number; a changed label is reported instead of guessed.
 const LABELS = {
   en: {
-    statutes: 'statutes', articles: 'articles', refs: 'cross-references', cycle: 'laws in one citation cycle',
-    broken: 'references to deleted or non-existent articles', terms: 'terms defined differently across laws',
+    statutes: 'laws and rules (1,766 Acts)', articles: 'article headings (about 195,800 not deleted)', refs: 'references between laws',
+    cycle: 'laws in one citation cycle (estimate, 95%: 2,226 to 2,295)',
+    broken: 'references to deleted or non-existent articles in the text in force (95%: 790 to 1,290)',
+    terms: 'terms defined differently across laws (95%: 436 to 736)',
   },
   ko: {
-    statutes: '법령', articles: '조문', refs: '법령 간 참조', cycle: '하나의 순환에 묶인 법령',
-    broken: '삭제되었거나 존재하지 않는 조문을 가리키는 참조', terms: '법령마다 다르게 정의된 용어',
+    statutes: '법령·규칙 (법률 1,766)', articles: '조문 표제 (삭제되지 않은 것 약 195,800)', refs: '법령 사이의 참조',
+    cycle: '하나의 순환에 묶인 법령 (추정, 95% 구간 2,226~2,295)',
+    broken: '삭제되었거나 존재하지 않는 조문을 가리키는 참조 (시행 본문, 95% 구간 790~1,290)',
+    terms: '법령마다 다르게 정의된 용어 (95% 구간 436~736)',
   },
 };
 
@@ -53,27 +57,27 @@ const CARDS = {
   en: {
     main: (s) => ({
       title: ['Korean statutes', 'as checkable logic'],
-      sub: `Parsing, cross-referencing and formalizing ${s.statutes} Korean statutes in Lean 4.`,
-      stats: [[s.statutes, 'statutes'], [s.articles, 'articles'], [s.refs, 'cross-references']],
+      sub: `Parsing, cross-referencing and formalizing ${s.statutes} Korean laws and rules in Lean 4.`,
+      stats: [[s.statutes, 'laws and rules'], [s.articles, 'article headings'], [s.refs, 'references between laws']],
     }),
     analysis: (s) => ({
       section: 'Analysis',
-      title: [`${s.statutes} Korean statutes,`, 'analysed by rule'],
+      title: [`${s.statutes} Korean laws and rules,`, 'analysed by rule'],
       sub: 'Repealed laws still cited, hidden Civil Act dependence, conflicting definitions.',
-      stats: [[s.broken, 'broken references'], [s.terms, 'conflicting terms'], [s.cycle, 'laws in one cycle']],
+      stats: [[s.broken, 'broken references (checked)'], [s.terms, 'conflicting terms (checked)'], [s.cycle, 'laws in one cycle (est.)']],
     }),
   },
   ko: {
     main: (s) => ({
       title: ['대한민국 법령을', '검증 가능한 논리로'],
-      sub: `법령 ${s.statutes}건을 연결하고 검사하고 Lean 4로 옮기는 작업`,
-      stats: [[s.statutes, '법령'], [s.articles, '조문'], [s.refs, '법령 간 참조']],
+      sub: `법령·규칙 ${s.statutes}건을 연결하고 검사하고 Lean 4로 옮기는 작업`,
+      stats: [[s.statutes, '법령·규칙'], [s.articles, '조문 표제'], [s.refs, '법령 사이의 참조']],
     }),
     analysis: (s) => ({
       section: '분석',
-      title: [`법령 ${s.statutes}건,`, '규칙으로 분석한 결과'],
+      title: [`법령·규칙 ${s.statutes}건,`, '규칙으로 분석한 결과'],
       sub: '사라진 법령 인용, 인용하지 않은 민법 의존, 법령마다 다른 정의',
-      stats: [[s.broken, '깨진 참조'], [s.terms, '정의가 다른 용어'], [s.cycle, '하나의 순환에 묶인 법령']],
+      stats: [[s.broken, '깨진 참조(검증)'], [s.terms, '정의가 다른 용어(검증)'], [s.cycle, '순환에 묶인 법령(추정)']],
     }),
   },
 };
