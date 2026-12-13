@@ -5,7 +5,7 @@
 # Name a technology by what it does, with the product in parentheses.
 # Do not name machines, hosts or computing services.
 # `needs` lists items this one builds on; they must sit in an earlier stage.
-updated: "2026-12-12"
+updated: "2026-12-13"
 
 stages:
   - { id: base, name: { en: "Groundwork", ko: "기반" } }
@@ -123,6 +123,42 @@ tracks:
         tech: [py]
         what: { en: "Compares versions over time and shows references an amendment broke.", ko: "시점별 판본을 비교해 개정으로 끊긴 참조를 보여 줍니다." }
         why: { en: "Law changes, and an analysis of one day goes stale.", ko: "법은 바뀌므로 한 시점의 분석은 낡습니다." }
+
+  - id: survey
+    name: { en: "Corpus survey", ko: "법령 전체 조사" }
+    items:
+      - id: network
+        stage: analysis
+        needs: [graph]
+        name: { en: "Network structure", ko: "연결망 구조" }
+        status: doing
+        tech: [py, duckdb]
+        what: { en: "The most-cited articles, central laws, clusters of laws that cite each other, and how much else must be read to read one law.", ko: "가장 많이 인용되는 조문, 중심 법령, 서로 인용하는 법령 묶음, 한 법령을 읽으려면 함께 읽어야 하는 분량을 셉니다." }
+        why: { en: "Shows where the weight of the statute book sits, from the parsed text alone.", ko: "파싱한 문장만으로 법령 전체의 무게 중심을 보여 줍니다." }
+      - id: drafting
+        stage: analysis
+        needs: [graph]
+        name: { en: "Drafting and wording", ko: "문장 복잡도와 표기" }
+        status: doing
+        tech: [py, rules, tsv]
+        what: { en: "Sentence length, nesting and provisos per law; old-style wording against a published rule table; abbreviations used before they are defined or never used.", ko: "법령별 문장 길이, 조·항·호·목 깊이, 단서 수를 재고, 출처를 밝힌 표기 규칙표와 대조하며, 정의 전에 쓰이거나 쓰이지 않는 약칭을 찾습니다." }
+        why: { en: "Hard-to-read text is measurable, and each candidate comes with its rule.", ko: "읽기 어려운 문장을 잴 수 있고, 각 후보에 근거 규칙이 함께 나옵니다." }
+      - id: delegation
+        stage: analysis
+        needs: [graph]
+        name: { en: "Delegation scope and bodies", ko: "위임 범위와 설치 기구" }
+        status: doing
+        tech: [py, rules]
+        what: { en: "Sorts delegation clauses by how clearly they state their scope, and lists every committee or body a law creates and who refers to it.", ko: "위임 조항을 범위를 얼마나 밝혔는지에 따라 나누고, 법령이 두는 위원회와 기구를 모아 어느 법령이 가리키는지 정리합니다." }
+        why: { en: "Blanket delegation of penalties or duties is worth a second look.", ko: "벌칙이나 의무를 포괄적으로 위임한 조항은 다시 살펴볼 만합니다." }
+      - id: compare
+        stage: analysis
+        needs: [graph]
+        name: { en: "Comparing like provisions", ko: "비슷한 규정 비교" }
+        status: planned
+        tech: [py, rules]
+        what: { en: "Groups near-identical articles across laws and finds the ones that differ, such as penalty sizes or deadlines for the same procedure.", ko: "여러 법령의 거의 같은 조문을 묶어 다른 것을 찾습니다. 같은 위반의 형량이나 같은 절차의 기간이 예입니다." }
+        why: { en: "A difference may be deliberate. It is still worth checking.", ko: "차이는 의도일 수 있지만 확인할 가치가 있습니다." }
 
   - id: nlp
     name: { en: "Text analysis", ko: "문장 분석" }
@@ -392,6 +428,14 @@ tracks:
         tech: [duckdb, duckweb, webui]
         what: { en: "Counts with phrase filters, and how words move from a sentence into a formula.", ko: "문구 조건 통계와, 문장의 단어가 식으로 옮겨 가는 모습을 보여 줍니다." }
         why: { en: "Questions can be asked without writing queries.", ko: "질의를 쓰지 않고도 물어볼 수 있습니다." }
+      - id: surveyviews
+        stage: formal
+        needs: [network, drafting, delegation, compare]
+        name: { en: "Survey maps and charts", ko: "조사 결과 지도와 차트" }
+        status: planned
+        tech: [webui, ts]
+        what: { en: "A law map coloured by any measure, a ministry-by-ministry citation matrix, the flow of delegation down to local rules, and the network around one law.", ko: "원하는 지표로 칠한 법령 지도, 부처 간 인용 행렬, 법률에서 조례까지 이어지는 위임 흐름, 한 법령 주변의 연결망을 그립니다." }
+        why: { en: "Patterns across thousands of laws are easier to see than to read.", ko: "수천 개 법령에 걸친 흐름은 읽기보다 보기가 쉽습니다." }
       - id: webfull
         stage: extend
         needs: [stats, fulldata]
