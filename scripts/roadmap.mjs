@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The roadmap page: a Gantt-like chart without dates (columns are stages, rows are tracks) and the list
 // behind it. Data: src/data/roadmap.yaml. Used by the mkdocs hook (mkdocs/hooks/roadmap.py runs this file
 // and reads {en, ko} HTML); behaviour and styles are mkdocs/docs/assets/roadmap.{js,css}.

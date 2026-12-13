@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Highlighting, the detail panel and the filters of the roadmap chart (scripts/roadmap.mjs), and the
 // technology buttons under it, which light up the cards they name.
 // Without this file the chart and the list under it are still complete.

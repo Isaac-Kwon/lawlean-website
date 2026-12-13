@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The walker holds no legal logic: it must reproduce the shape of the exported table, and nothing else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

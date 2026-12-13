@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 .ex-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.7rem, 1fr)); gap: 3px; margin-bottom: .6rem; }
 .ex-map button { min-height: 2rem; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: inherit; font-size: .76rem; font-variant-numeric: tabular-nums; cursor: pointer; }
 .ex-map sub { font-size: .7em; color: inherit; }

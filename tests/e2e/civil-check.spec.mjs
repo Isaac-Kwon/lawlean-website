@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // End to end: the 30 situations of lawlean tests/lean/test_civil_minor.py are run through the page, in both
 // languages, and must give the outcome, the reason and the articles of the decision table.
 import { readFileSync } from "node:fs";

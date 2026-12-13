@@ -1,6 +1,7 @@
 {
   "name": "lawlean-website",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
@@ -15,6 +16,7 @@
     "preview": "astro preview",
     "sync:civil": "node scripts/sync-civil-minor.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "spdx": "node scripts/spdx.mjs --check",
     "test:e2e": "playwright test",
     "test:screenshots": "playwright test -c playwright.screenshots.config.mjs",
     "test": "npm run test:unit && npm run test:e2e"

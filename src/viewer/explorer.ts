@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The reference explorer on /showcase/: one statute's article map and, per article, what the
 // viewer's reference panel lists. Pure string rendering, used at build time and in the browser.
 import data from "../data/viewer-pipa.json";

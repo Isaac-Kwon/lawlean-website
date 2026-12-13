@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build the Astro pages for the e2e run (site at the server root) and serve them on the given port.
 import { spawnSync } from "node:child_process";
 import { createReadStream, existsSync, statSync } from "node:fs";

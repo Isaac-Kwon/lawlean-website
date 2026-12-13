@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Dates -> the yes/no answers that facts.json asks for. This is the only computation the self-check page does.
 // It is calendar arithmetic and nothing else: no rule of 민법 is applied here.
 //

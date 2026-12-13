@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Copy the decision table of the minors' acts model (민법) from a named lawlean run into src/data/civil-minor/,
 // and record where it came from (PROVENANCE.json). The copied JSON is never edited: bytes are copied as they are
 // and checked against the sha256 that the run itself recorded.

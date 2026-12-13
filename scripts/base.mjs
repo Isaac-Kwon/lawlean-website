@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The canonical address. Canonical and social-card URLs use it on every deploy.
 export const CANONICAL = "https://lawlean.isaack.dev/";
 

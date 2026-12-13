@@ -44,3 +44,7 @@ The canonical site is <https://lawlean.isaack.dev/>. Canonical and social-card U
 | Vercel (`VERCEL` set) | `/` |
 | GitHub Pages copy (default) | `/lawlean-website/` |
 | `SITE_URL` set | the path of that URL |
+
+## License
+
+Code is under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)); every hand-written source file carries an `SPDX-License-Identifier` line, checked by `node scripts/spdx.mjs --check` (part of `npm run test:unit`). Page content and data are licensed as stated in the site itself. Third-party components keep their own licenses ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
