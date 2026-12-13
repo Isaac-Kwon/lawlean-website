@@ -1,27 +1,27 @@
 ---
-description: "Stage 3: review candidates found from the graph alone, such as broken references, delegation gaps and term clashes, across 5,793 laws."
+description: "Stage 3: review candidates found from the graph alone, such as broken references, delegation gaps and term clashes, across 5,793 laws and rules."
 ---
 
 # Stage 3: Consistency analyses
 
 `scripts/03_analyses.py --out out [--today 2026-12-09]` → `out/analysis/`
 
-Consistency problems in the statutes, and priority signals for formalization, that can be found from the graph alone without an LLM. The numbers below are **first-pass, rule-based estimates** for the full corpus (5,793 laws) as of 2026-12-09, counted 2026-12-13 on the reference graph of 2026-12-12.
+Consistency problems in the statutes, and priority signals for formalization, that can be found from the graph alone without an LLM. The rules listed the rows below on the full corpus (5,793 laws and rules) as of 2026-12-09, on the reference graph of 2026-12-12. Each list was then checked against the statute text on a sample. The table gives the listed count and the checked figure; the method, splits and intervals are in [How the figures are checked](../audit.md). Every row is a review candidate, not an error.
 
 ## Outputs
 
-| File | What it finds | Count | Use |
-|---|---|---:|---|
-| `broken_refs.csv` | references to deleted articles or numbers that do not exist | 7,526 | candidates for missed amendments or drafting errors → refcheck |
-| `delegation_gaps.csv` | delegation wording with no subordinate law citing that article | 3,642 (of 47,180 delegating articles) | candidates for missing delegated legislation |
-| `unanchored_subordinate.csv` | parent-law articles cited by a subordinate law but with no delegation wording | 11,182 | check the legal basis (separate out executive orders) |
-| `sanction_map.csv` | penalty / administrative fine articles → articles whose violation they punish | 27,877 edges | ground truth for Lean `Sanction` |
-| `unsanctioned_duties.csv` | articles in Acts with duty/prohibition wording but no sanction pointing at them | 28,120 | to classify as hortatory vs. binding |
-| `term_conflicts.csv` | the same term defined differently across laws | 1,175 terms | name clashes when merging vocabularies |
+| File | What it finds | Listed → checked (95%) | Use |
+|---|---|---|---|
+| `broken_refs.csv` | references to deleted articles or numbers that do not exist | 7,526 → about 1,040 broken in the text in force (790 to 1,290); about 780 more only in the later text of 349 laws. Revised extractor: 3,475 rows | candidates for missed amendments or drafting errors → refcheck |
+| `delegation_gaps.csv` | delegation wording with no subordinate law citing that article | 3,642 → about 2,700 (2,260 to 3,130), about 1,130 with no implementing article. Of 47,180 delegating articles, 43,474 target statute-level instruments | candidates for missing delegated legislation |
+| `unanchored_subordinate.csv` | parent-law articles cited by a subordinate law but with no delegation wording | 11,182 → about 9,740 (8,330 to 11,160) | check the legal basis (separate out executive orders) |
+| `sanction_map.csv` | penalty / administrative fine articles → articles whose violation they punish | 27,877 edges → about 21,500 ± 4,300 (in force about 13,400 ± 3,700) | ground truth for Lean `Sanction` |
+| `unsanctioned_duties.csv` | articles in Acts with duty/prohibition wording but no sanction pointing at them | 28,120 → about 23,700 ± 4,100 (private-person duties about 8,100 ± 4,300) | to classify as hortatory vs. binding |
+| `term_conflicts.csv` | the same term defined differently across laws | 1,175 terms → about 595 (436 to 736) | name clashes when merging vocabularies |
 | `hub_laws.csv` | laws most cited by other laws | 300 | vocabulary-layer priority |
 | `open_texture.csv` | frequency of open-textured concepts | 19 kinds | primitive design |
 | `pilot_candidates.csv` | Acts with 10–40 articles, a definitions article, few external refs | 200 | pilot formalization targets |
-| `pending_changes.csv` | effective date after the reference date | 346 | amendments not yet in force → versioning needed |
+| `pending_changes.csv` | effective date after the reference date | 349 laws (346 with a date, 3 with the placeholder 9999-01-01) | amendments not yet in force → versioning needed |
 
 !!! warning "False positives"
     We expect many false positives in `delegation_gaps` and `unsanctioned_duties`: subordinate laws that restate content instead of citing "법 제N조", and sanctions that live in another law, are not filtered out.
@@ -67,7 +67,7 @@ Number of units in which each phrase appears. These become `opaque` predicates i
 
 ## Example term conflicts
 
-Some defined terms mean different things in different laws. **"유족"** (bereaved family) is defined in 29 different ways across 32 laws, and **"공공기관"** (public institution) in 22 ways across 32 laws. That is why defined terms in Lean always live inside the law's namespace (`Lawlean.L011357.«공공기관»`).
+Some defined terms mean different things in different laws. **"유족"** (bereaved family) is defined in 29 wordings across 32 laws, which read as about 13 meanings, and **"공공기관"** (public institution) in 29 full texts across 32 laws, about 20 meanings. That is why defined terms in Lean always live inside the law's namespace (`Lawlean.L011357.«공공기관»`).
 
 ## Pilot candidates (fewest external dependencies first)
 

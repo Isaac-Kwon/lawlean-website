@@ -72,6 +72,7 @@ plugins:
             Docs: 문서
             Getting started: 시작하기
             Methodology: 방법론
+            How the figures are checked: 수치 검증 방법
             Pipeline: 파이프라인
             1. Enumeration: 1. 열거
             2. Reference graph: 2. 관계도
@@ -123,6 +124,7 @@ nav:
       - docs/index.md
       - Getting started: docs/getting-started.md
       - Methodology: docs/methodology.md
+      - How the figures are checked: docs/audit.md
       - Pipeline:
           - docs/pipeline/index.md
           - 1. Enumeration: docs/pipeline/enumerate.md
