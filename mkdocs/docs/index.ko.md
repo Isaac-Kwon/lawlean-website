@@ -1,7 +1,7 @@
 ---
 template: home.html
 title: Lawlean
-description: "법령 5,786건을 연결하고 검사하고 Lean 4로 옮기는 작업입니다."
+description: "법령 5,793건을 연결하고 검사하고 Lean 4로 옮기는 작업입니다."
 og_title: "Lawlean: 대한민국 법령을 검증 가능한 논리로"
 hide: [navigation, toc, footer]
 ---
@@ -11,7 +11,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-text">
 <p class="lx-eyebrow">한국 법령 × Lean 4</p>
 <h1 class="lx-title">대한민국 법령을<br><span class="lx-grad">검증 가능한 논리로</span></h1>
-<p class="lx-lede">Lawlean은 법령 5,786건(조문 208,178개)과 행정규칙·자치법규·판례를 읽어 조문 사이의 참조를 모두 연결하고, 규칙으로 정합성을 검사한 뒤, 조문을 Lean 4 코드로 옮기는 것을 목표로 합니다.</p>
+<p class="lx-lede">Lawlean은 법령 5,793건(조문 208,312개)과 행정규칙·자치법규·판례를 읽어 조문 사이의 참조를 모두 연결하고, 규칙으로 정합성을 검사한 뒤, 조문을 Lean 4 코드로 옮기는 것을 목표로 합니다.</p>
 <div class="lx-cta">
 <a class="lx-btn lx-btn-primary" href="analysis/">분석 결과 보기 →</a>
 <a class="lx-btn" href="docs/">문서 읽기</a>
@@ -29,11 +29,11 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,786</b><span>법령</span></div>
-<div><b>208,178</b><span>조문</span></div>
-<div><b>78만</b><span>법령 간 참조</span></div>
-<div><b>97.7%</b><span>규칙만으로 해소</span></div>
-<div><b>2,290</b><span>하나의 순환에 묶인 법령</span></div>
+<div><b>5,793</b><span>법령</span></div>
+<div><b>208,312</b><span>조문</span></div>
+<div><b>79만</b><span>법령 간 참조</span></div>
+<div><b>99.4%</b><span>규칙만으로 법령까지 해소</span></div>
+<div><b>2,295</b><span>하나의 순환에 묶인 법령</span></div>
 </section>
 
 <section class="lx-section" id="finds">
@@ -56,7 +56,7 @@ hide: [navigation, toc, footer]
 </div>
 <div class="lx-grid2 lx-problems">
 <div class="lx-feat"><h3>인용하지 않은 민법 의존</h3><p>개인정보 보호법은 「민법」을 한 번도 인용하지 않습니다. 그러나 제39조(손해배상책임)의 손해와 과실은 민법의 개념을 전제로 하는 것으로 보이며, 제7조의11과 제42조의 ‘친족’ 역시 민법 제777조의 범위로 읽는 것이 자연스럽습니다.</p></div>
-<div class="lx-feat"><h3>같은 용어, 다른 범위</h3><p>공익법인법의 ‘공익법인’은 학자금·장학금·연구비 지원, 학술, 자선 사업을 하는 법인입니다. 「상속세 및 증여세법」 제16조의 ‘공익법인등’은 종교 사업까지 포함하여 그 범위가 더 넓습니다. 법령마다 정의가 다른 용어는 1,174개입니다.</p></div>
+<div class="lx-feat"><h3>같은 용어, 다른 범위</h3><p>공익법인법의 ‘공익법인’은 학자금·장학금·연구비 지원, 학술, 자선 사업을 하는 법인입니다. 「상속세 및 증여세법」 제16조의 ‘공익법인등’은 종교 사업까지 포함하여 그 범위가 더 넓습니다. 법령마다 정의가 다른 용어는 1,175개입니다.</p></div>
 <div class="lx-feat"><h3>제한적·암묵적 인용</h3><p>공익법인법 제1조는 법인에 관한 「민법」의 규정을 보완한다고만 규정합니다. 조문 번호를 들지 않은 채 민법의 법인 규정 전반이 전제되는 것으로 해석됩니다. 개인정보 보호법 제28조의11은 두 조문을 준용하면서 그 안의 용어를 바꿔 읽게 합니다.</p></div>
 <div class="lx-feat"><h3>법령 하나만 떼어 읽을 수 있을까</h3><p>규칙으로 찾은 외부 의존이 없는 조문은 공익법인법 20개 중 2개, 개인정보 보호법 129개 중 40개였습니다. 나머지 조문은 다른 법률이나 하위법령, 다른 곳에서 정의된 용어를 함께 참조해야 하는 것으로 나타났습니다.</p><p class="lx-more"><a href="analysis/#cases">두 법률을 조문별로 보기 →</a></p></div>
 </div>
@@ -68,7 +68,7 @@ hide: [navigation, toc, footer]
 <p class="lx-sub">ID와 구조, 참조는 스크립트가 처리합니다. 언어모델은 규칙으로 풀리지 않는 부분만 맡기 때문에, 오류가 어느 단계에서 생겼는지 추적할 수 있습니다.</p>
 <div class="lx-steps">
 <div class="lx-step"><i>1</i><h3>열거</h3><p>조·항·호·목마다 <code>L011357.A15.P1</code> 같은 고정 ID를 붙입니다. 이 ID가 그대로 Lean 이름, 파일 이름, DB 키가 됩니다.</p></div>
-<div class="lx-step"><i>2</i><h3>연결</h3><p>인용 78만 건, 위임 10.9만 건, 정의어 9.3만 개를 하나의 관계도로 묶습니다.</p></div>
+<div class="lx-step"><i>2</i><h3>연결</h3><p>인용 79만 건, 위임 8.8만 건, 정의어 9.3만 개를 하나의 관계도로 묶습니다.</p></div>
 <div class="lx-step"><i>3</i><h3>검사</h3><p>깨진 참조, 하위법령이 없는 위임, 제재 없는 의무, 서로 다른 정의를 LLM 없이 찾습니다.</p></div>
 <div class="lx-step"><i>4</i><h3>형식화</h3><p>문장을 규범 단위로 나누고, 남은 부분은 로컬 모델이 채우며, Lean 4로 컴파일해 충돌을 찾습니다.</p></div>
 </div>
@@ -76,12 +76,12 @@ hide: [navigation, toc, footer]
 
 <section class="lx-section lx-alt">
 <h2 class="lx-h2">코퍼스 전체 수치</h2>
-<p class="lx-sub">2026-12-09 기준 규칙 기반 분석 결과입니다. 확정된 오류가 아니라 검토가 필요한 후보입니다.</p>
+<p class="lx-sub">2026-12-09 기준 법령을 2026-12-13에 규칙으로 분석한 결과입니다. 확정된 오류가 아니라 검토가 필요한 후보입니다.</p>
 <div class="lx-findings">
-<a href="analysis/#consistency"><b>12,924</b><span>삭제되었거나 존재하지 않는 조문을 가리키는 참조</span></a>
-<a href="analysis/#consistency"><b>3,137</b><span>인용하는 하위법령이 없는 위임 조문</span></a>
-<a href="analysis/#consistency"><b>27,780</b><span>벌칙 → 위반 대상 의무 연결</span></a>
-<a href="analysis/#terms"><b>1,174</b><span>법령마다 다르게 정의된 용어</span></a>
+<a href="analysis/#consistency"><b>7,526</b><span>삭제되었거나 존재하지 않는 조문을 가리키는 참조</span></a>
+<a href="analysis/#consistency"><b>3,642</b><span>인용하는 하위법령이 없는 위임 조문</span></a>
+<a href="analysis/#consistency"><b>27,877</b><span>벌칙 → 위반 대상 의무 연결</span></a>
+<a href="analysis/#terms"><b>1,175</b><span>법령마다 다르게 정의된 용어</span></a>
 </div>
 <p class="lx-more"><a href="analysis/">전체 분석 보기 →</a></p>
 </section>
@@ -90,9 +90,9 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">설계 원칙</h2>
 <div class="lx-grid2">
 <div class="lx-feat"><h3>규칙 우선</h3><p>ID, 구조, 참조, 정의어의 적용 범위는 재현 가능한 스크립트로 만듭니다. 언어모델은 나머지만 처리하며, 다른 모델 제공자나 직접 돌리는 로컬 모델을 써서 비용을 줄일 수 있습니다.</p></div>
-<div class="lx-feat"><h3>두 층 구조</h3><p>법령 2,290개가 서로 인용하며 하나의 순환을 이루기 때문에 법령 단위로는 import 순서를 정할 수 없습니다. 그래서 정의어와 규범을 Lean의 서로 다른 층에 둡니다. 조문·호 단위로 보면 순환은 작습니다.</p></div>
+<div class="lx-feat"><h3>두 층 구조</h3><p>법령 2,295개가 서로 인용하며 하나의 순환을 이루기 때문에 법령 단위로는 import 순서를 정할 수 없습니다. 그래서 정의어와 규범을 Lean의 서로 다른 층에 둡니다. 조문·호 단위로 보면 순환은 작습니다.</p></div>
 <div class="lx-feat"><h3>불확정 개념은 그대로</h3><p>“정당한 사유”, “지체 없이”처럼 법이 뜻을 정하지 않은 말에 임의로 의미를 붙이지 않습니다. <code>opaque</code>로 두고, 판례에서 나온 해석은 출처와 함께 따로 기록합니다.</p></div>
-<div class="lx-feat"><h3>정답지로 측정</h3><p>사람이 확인한 정답지(조문 81개, 규범 455개)로 모델과 프롬프트를 바꿀 때마다 항목별로 채점합니다.</p></div>
+<div class="lx-feat"><h3>정답지로 측정</h3><p>정답지(조문 81개, 규범 429개)로 모델과 프롬프트를 바꿀 때마다 항목별로 채점합니다. 정답은 모델이 초안을 썼고 아직 사람이 검토하지 않았습니다. 그래서 점수는 잘 쓴 초안과 얼마나 일치하는지를 뜻합니다.</p></div>
 </div>
 </section>
 

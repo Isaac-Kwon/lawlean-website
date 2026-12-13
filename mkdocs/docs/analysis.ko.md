@@ -2,7 +2,7 @@
 template: home.html
 title: 분석
 description: "한국 법령 전체를 규칙 기반으로 분석한 결과: 참조 관계도, 순환, 정합성 문제, 불확정 개념, 모델 정확도."
-og_title: "법령 5,786건, 규칙으로 분석한 결과 · Lawlean"
+og_title: "법령 5,793건, 규칙으로 분석한 결과 · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
@@ -10,7 +10,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">코퍼스 분석 · 기준일 2026-12-09</p>
-<h1 class="lx-title">법령 5,786건,<br><span class="lx-grad">규칙으로 분석한 결과</span></h1>
+<h1 class="lx-title">법령 5,793건,<br><span class="lx-grad">규칙으로 분석한 결과</span></h1>
 <p class="lx-lede">Lean 증명에 앞서, 법령 코퍼스를 규칙만으로 파싱·연결·검사한 결과입니다. 각 수치에는 출처가 된 스크립트나 CSV를 함께 적었습니다.</p>
 <div class="lx-toc"><a href="#vanished">사라진 법령</a><a href="#cases">두 법률 자세히</a><a href="#graph">참조 관계도</a><a href="#cycles">순환</a><a href="#consistency">정합성</a><a href="#terms">정의어</a><a href="#open-texture">불확정 개념</a><a href="#models">모델 정확도</a><a href="#lean">Lean 현황</a></div>
 <!-- DOI hidden until the dataset is uploaded -->
@@ -19,10 +19,10 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,786</b><span>법령</span></div>
-<div><b>208,178</b><span>조</span></div>
-<div><b>422,063</b><span>항</span></div>
-<div><b>502,817</b><span>호</span></div>
+<div><b>5,793</b><span>법령</span></div>
+<div><b>208,312</b><span>조</span></div>
+<div><b>422,494</b><span>항</span></div>
+<div><b>503,157</b><span>호</span></div>
 <div><b>0</b><span>파싱 오류</span></div>
 </section>
 
@@ -67,7 +67,7 @@ hide: [navigation, toc, footer]
 <li>제1조가 “법인의 설립ㆍ운영 등에 관한 「민법」의 규정을 보완”한다고 밝히고 있어, 조문 번호 없이도 민법의 법인 규정 전반이 전제되는 것으로 보입니다. 민법을 조문 번호로 인용한 곳은 제4조제1항(민법 제32조) 한 곳뿐입니다.</li>
 <li>이사·감사(민법 제57조, 제66조), 해산사유(제77조), 사단법인·재단법인, 피성년후견인·피한정후견인은 정의 없이 쓰입니다. 규칙은 8개 용어에서 민법 후보를 찾았습니다.</li>
 <li>‘공익법인’은 제2조에서 좁게 정의되지만, 「상속세 및 증여세법」 제16조의 ‘공익법인등’은 종교 사업까지 포함합니다. 종교단체는 세법상 공익법인등에 들 수 있으나 이 법의 공익법인에는 포함되지 않는 것으로 보입니다.</li>
-<li>시행령 위임 13곳, ‘정관으로 정하는’ 위임 5곳이 있습니다. 이들 조문은 각 법인의 정관을 함께 보아야 내용이 확정됩니다. 이 법을 인용하는 법령은 110건입니다.</li>
+<li>시행령 위임 13곳, ‘정관으로 정하는’ 위임 6곳이 있습니다. 이들 조문은 각 법인의 정관을 함께 보아야 내용이 확정됩니다. 이 법을 인용하는 법령은 110건입니다.</li>
 </ul>
 </div>
 <div class="lx-chart">
@@ -97,35 +97,35 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">참조 관계도</h2>
 <p class="lx-sub">「법」 제N조, 같은 법, 이 법, 대통령령으로 정하는… 처럼 다른 조문을 가리키는 표현을 규칙으로 해석해 법령·조문·정의어의 관계도를 만듭니다.</p>
 <div class="lx-kv">
-<div><b>763,016</b><span>법령까지 해소된 참조 (97.7%)</span></div>
-<div><b>109,669</b><span>위임 연결</span></div>
-<div><b>48,622</b><span>별표·서식 연결</span></div>
-<div><b>13,138</b><span>준용 연결</span></div>
-<div><b>93,275</b><span>정의어 (본 정의·약칭·위임 보충)</span></div>
-<div><b>588,108</b><span>정의어 사용</span></div>
+<div><b>782,108</b><span>법령까지 해소된 참조 (99.4%)</span></div>
+<div><b>87,606</b><span>위임 연결</span></div>
+<div><b>48,652</b><span>별표·서식 연결</span></div>
+<div><b>13,145</b><span>준용 연결</span></div>
+<div><b>93,397</b><span>정의어 (본 정의·약칭·위임 보충)</span></div>
+<div><b>588,947</b><span>정의어 사용</span></div>
 </div>
 <div class="lx-chart">
 <h4>다른 법령에서 가장 많이 인용되는 법령 (상위 10)</h4>
-<div class="lx-bar" title="자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act): 5,045"><span>자본시장과 금융투자업에 관한 법률</span><span class="lx-track"><span class="lx-fill" style="width:100.0%"></span></span><em>5,045</em></div>
-<div class="lx-bar" title="조세특례제한법 (Restriction of Special Taxation Act): 4,090"><span>조세특례제한법</span><span class="lx-track"><span class="lx-fill" style="width:81.1%"></span></span><em>4,090</em></div>
-<div class="lx-bar" title="형법 (Criminal Act): 3,698"><span>형법</span><span class="lx-track"><span class="lx-fill" style="width:73.3%"></span></span><em>3,698</em></div>
-<div class="lx-bar" title="국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act): 3,607"><span>국토의 계획 및 이용에 관한 법률</span><span class="lx-track"><span class="lx-fill" style="width:71.5%"></span></span><em>3,607</em></div>
-<div class="lx-bar" title="민법 (Civil Act): 3,494"><span>민법</span><span class="lx-track"><span class="lx-fill" style="width:69.3%"></span></span><em>3,494</em></div>
-<div class="lx-bar" title="전자정부법 (Electronic Government Act): 3,377"><span>전자정부법</span><span class="lx-track"><span class="lx-fill" style="width:66.9%"></span></span><em>3,377</em></div>
-<div class="lx-bar" title="소득세법 (Income Tax Act): 3,351"><span>소득세법</span><span class="lx-track"><span class="lx-fill" style="width:66.4%"></span></span><em>3,351</em></div>
-<div class="lx-bar" title="건축법 (Building Act): 2,896"><span>건축법</span><span class="lx-track"><span class="lx-fill" style="width:57.4%"></span></span><em>2,896</em></div>
-<div class="lx-bar" title="상법 (Commercial Act): 2,720"><span>상법</span><span class="lx-track"><span class="lx-fill" style="width:53.9%"></span></span><em>2,720</em></div>
-<div class="lx-bar" title="고등교육법 (Higher Education Act): 2,474"><span>고등교육법</span><span class="lx-track"><span class="lx-fill" style="width:49.0%"></span></span><em>2,474</em></div>
-<p class="lx-cap">출처: <code>analysis/hub_laws.csv</code> · 영문 명칭은 비공식 번역입니다. → <a href="../docs/pipeline/graph/">2. 관계도</a></p>
+<div class="lx-bar" title="자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act): 5,113"><span>자본시장과 금융투자업에 관한 법률</span><span class="lx-track"><span class="lx-fill" style="width:100.0%"></span></span><em>5,113</em></div>
+<div class="lx-bar" title="조세특례제한법 (Restriction of Special Taxation Act): 4,192"><span>조세특례제한법</span><span class="lx-track"><span class="lx-fill" style="width:82.0%"></span></span><em>4,192</em></div>
+<div class="lx-bar" title="형법 (Criminal Act): 3,909"><span>형법</span><span class="lx-track"><span class="lx-fill" style="width:76.5%"></span></span><em>3,909</em></div>
+<div class="lx-bar" title="국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act): 3,749"><span>국토의 계획 및 이용에 관한 법률</span><span class="lx-track"><span class="lx-fill" style="width:73.3%"></span></span><em>3,749</em></div>
+<div class="lx-bar" title="민법 (Civil Act): 3,509"><span>민법</span><span class="lx-track"><span class="lx-fill" style="width:68.6%"></span></span><em>3,509</em></div>
+<div class="lx-bar" title="전자정부법 (Electronic Government Act): 3,440"><span>전자정부법</span><span class="lx-track"><span class="lx-fill" style="width:67.3%"></span></span><em>3,440</em></div>
+<div class="lx-bar" title="소득세법 (Income Tax Act): 3,412"><span>소득세법</span><span class="lx-track"><span class="lx-fill" style="width:66.7%"></span></span><em>3,412</em></div>
+<div class="lx-bar" title="건축법 (Building Act): 3,115"><span>건축법</span><span class="lx-track"><span class="lx-fill" style="width:60.9%"></span></span><em>3,115</em></div>
+<div class="lx-bar" title="국가공무원법 (State Public Officials Act): 3,054"><span>국가공무원법</span><span class="lx-track"><span class="lx-fill" style="width:59.7%"></span></span><em>3,054</em></div>
+<div class="lx-bar" title="상법 (Commercial Act): 2,889"><span>상법</span><span class="lx-track"><span class="lx-fill" style="width:56.5%"></span></span><em>2,889</em></div>
+<p class="lx-cap">2026-12-09 기준 법령으로 2026-12-12에 만든 관계도입니다. 시행령이 상위법의 위임 문구를 옮겨 적은 것은 이제 위임 연결로 세지 않습니다. 출처: <code>analysis/hub_laws.csv</code> · 영문 명칭은 비공식 번역입니다. → <a href="../docs/pipeline/graph/">2. 관계도</a></p>
 </div>
 </section>
 
 <section class="lx-section" id="cycles">
-<h2 class="lx-h2">법령 2,290개가 하나의 순환에</h2>
+<h2 class="lx-h2">법령 2,295개가 하나의 순환에</h2>
 <p class="lx-sub">법령 단위에서는 A의 어느 조문이 B를, B의 어느 조문이 A를 인용하기만 해도 순환이 됩니다. 그래서 법령 단위로는 Lean import 순서를 정할 수 없습니다. 조문이나 호 단위로 보면 순환은 훨씬 작습니다.</p>
 <div class="lx-scale">
-<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,290 법령</b><span>법령 단위 · 순환 SCC 20개 중 최대</span></div>
-<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,536 조문</b><span>조 단위 · 최대 SCC (법령 619개에 걸침)</span></div>
+<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,295 법령</b><span>법령 단위 · 순환 SCC 20개 중 최대</span></div>
+<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,514 조문</b><span>조 단위 · 최대 SCC (법령 621개에 걸침)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 단위</b><span>항·호·목 단위 · 최대 SCC</span></div>
 </div>
 <p class="lx-cap">그래서 정의어(용어층)와 규범(규범층)을 나눠 Lean에 올립니다. 정의어 그래프의 순환은 61개이고, 가장 큰 것도 용어 8개입니다. → <a href="../docs/lean/#two-layer">Lean 설계</a> · <a href="../docs/pipeline/graph/#cycles">단위별 순환</a></p>
@@ -135,19 +135,19 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">규칙만으로 찾은 정합성 문제</h2>
 <p class="lx-sub">LLM 없이 관계도만으로 찾은 후보입니다. 오탐이 섞인 1차 추정치이므로 확정된 오류라기보다 검토 대상 목록으로 보는 것이 적절합니다.</p>
 <div class="lx-grid3">
-<div class="lx-card"><span class="lx-big">12,924</span><h3>깨진 참조</h3><p>삭제된 조문이나 없는 번호를 가리키는 참조. 개정 누락이나 입법 오류 후보.</p><p class="lx-file">broken_refs.csv</p></div>
-<div class="lx-card"><span class="lx-big">3,137</span><h3>하위법령 없는 위임</h3><p>위임 문구가 있는 61,792개 조문 중 이를 인용하는 하위법령이 없는 것.</p><p class="lx-file">delegation_gaps.csv</p></div>
-<div class="lx-card"><span class="lx-big">10,942</span><h3>근거 없는 하위법령 인용</h3><p>하위법령이 인용하지만 상위법 조문에 위임 문구가 없는 경우.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
-<div class="lx-card"><span class="lx-big">27,780</span><h3>벌칙 지도</h3><p>벌칙·과태료 조문 → 그 위반 대상 조문. Lean <code>Sanction</code> 의 기준 자료.</p><p class="lx-file">sanction_map.csv</p></div>
-<div class="lx-card"><span class="lx-big">28,095</span><h3>제재 없는 의무</h3><p>의무·금지 문구가 있으나 가리키는 벌칙이 없는 법률 조문. 훈시규정인지 분류 대상.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
-<div class="lx-card"><span class="lx-big">331</span><h3>시행 전 개정</h3><p>기준일 이후 시행되는 개정. 버전 관리가 필요한 지점.</p><p class="lx-file">pending_changes.csv</p></div>
+<div class="lx-card"><span class="lx-big">7,526</span><h3>깨진 참조</h3><p>삭제된 조문이나 없는 번호를 가리키는 참조. 개정 누락이나 입법 오류 후보.</p><p class="lx-file">broken_refs.csv</p></div>
+<div class="lx-card"><span class="lx-big">3,642</span><h3>하위법령 없는 위임</h3><p>위임 문구가 있는 47,180개 조문 중 이를 인용하는 하위법령이 없는 것.</p><p class="lx-file">delegation_gaps.csv</p></div>
+<div class="lx-card"><span class="lx-big">11,182</span><h3>근거 없는 하위법령 인용</h3><p>하위법령이 인용하지만 상위법 조문에 위임 문구가 없는 경우.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
+<div class="lx-card"><span class="lx-big">27,877</span><h3>벌칙 지도</h3><p>벌칙·과태료 조문 → 그 위반 대상 조문. Lean <code>Sanction</code> 의 기준 자료.</p><p class="lx-file">sanction_map.csv</p></div>
+<div class="lx-card"><span class="lx-big">28,120</span><h3>제재 없는 의무</h3><p>의무·금지 문구가 있으나 가리키는 벌칙이 없는 법률 조문. 훈시규정인지 분류 대상.</p><p class="lx-file">unsanctioned_duties.csv</p></div>
+<div class="lx-card"><span class="lx-big">346</span><h3>시행 전 개정</h3><p>기준일(2026-12-09) 이후 시행되는 개정. 버전 관리가 필요한 지점.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">→ <a href="../docs/pipeline/analyses/">3. 정합성 분석</a> · <a href="../docs/pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
+<p class="lx-cap">위 관계도로 2026-12-13에 센 값입니다. → <a href="../docs/pipeline/analyses/">3. 정합성 분석</a> · <a href="../docs/pipeline/corpora/">행정규칙·자치법규·판례 교차 분석</a></p>
 </section>
 
 <section class="lx-section" id="terms">
 <h2 class="lx-h2">같은 용어, 다른 정의</h2>
-<p class="lx-sub">1,174개 용어가 법령마다 다르게 정의되어 있습니다. 그래서 Lean에서는 정의어를 항상 해당 법령의 네임스페이스 안에 둡니다.</p>
+<p class="lx-sub">1,175개 용어가 법령마다 다르게 정의되어 있습니다. 그래서 Lean에서는 정의어를 항상 해당 법령의 네임스페이스 안에 둡니다.</p>
 <div class="lx-split">
 <div class="lx-card"><span class="lx-big">29</span><h3>「유족」의 서로 다른 정의</h3><p>32개 법령에 걸쳐</p></div>
 <div class="lx-card"><span class="lx-big">22</span><h3>「공공기관」의 서로 다른 정의</h3><p>32개 법령에 걸쳐 · <code>Lawlean.L011357.«공공기관»</code></p></div>
@@ -159,16 +159,16 @@ hide: [navigation, toc, footer]
 <p class="lx-sub">“필요하다고 인정”, “지체 없이”, “정당한 사유”처럼 법이 뜻을 정하지 않은 말은 임의로 구체화하지 않고 Lean에서 <code>opaque</code>로 둡니다. 판례에서 나온 해석은 출처와 함께 따로 기록합니다.</p>
 <div class="lx-chart">
 <h4>불확정 개념이 나오는 조문 단위 수 (상위 10 / 19종)</h4>
-<div class="lx-bar" title="필요하다고 인정 (deems necessary): 15,235"><span>필요하다고 인정</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:100.0%"></span></span><em>15,235</em></div>
-<div class="lx-bar" title="필요한 경우 (where necessary): 10,799"><span>필요한 경우</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:70.9%"></span></span><em>10,799</em></div>
-<div class="lx-bar" title="지체 없이 (without delay): 9,297"><span>지체 없이</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:61.0%"></span></span><em>9,297</em></div>
-<div class="lx-bar" title="정당한 사유 (justifiable grounds): 5,376"><span>정당한 사유</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:35.3%"></span></span><em>5,376</em></div>
-<div class="lx-bar" title="공익 (public interest): 4,293"><span>공익</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.2%"></span></span><em>4,293</em></div>
-<div class="lx-bar" title="부득이한 (unavoidable): 4,280"><span>부득이한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,280</em></div>
-<div class="lx-bar" title="즉시 (immediately): 3,215"><span>즉시</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:21.1%"></span></span><em>3,215</em></div>
-<div class="lx-bar" title="중대한 (serious): 2,493"><span>중대한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.4%"></span></span><em>2,493</em></div>
-<div class="lx-bar" title="상당한 (considerable): 2,315"><span>상당한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,315</em></div>
-<div class="lx-bar" title="신의 (good faith): 1,825"><span>신의</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,825</em></div>
+<div class="lx-bar" title="필요하다고 인정 (deems necessary): 15,261"><span>필요하다고 인정</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:100.0%"></span></span><em>15,261</em></div>
+<div class="lx-bar" title="필요한 경우 (where necessary): 10,828"><span>필요한 경우</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:71.0%"></span></span><em>10,828</em></div>
+<div class="lx-bar" title="지체 없이 (without delay): 9,306"><span>지체 없이</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:61.0%"></span></span><em>9,306</em></div>
+<div class="lx-bar" title="정당한 사유 (justifiable grounds): 5,384"><span>정당한 사유</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:35.3%"></span></span><em>5,384</em></div>
+<div class="lx-bar" title="공익 (public interest): 4,293"><span>공익</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,293</em></div>
+<div class="lx-bar" title="부득이한 (unavoidable): 4,281"><span>부득이한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,281</em></div>
+<div class="lx-bar" title="즉시 (immediately): 3,216"><span>즉시</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:21.1%"></span></span><em>3,216</em></div>
+<div class="lx-bar" title="중대한 (serious): 2,494"><span>중대한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.3%"></span></span><em>2,494</em></div>
+<div class="lx-bar" title="상당한 (considerable): 2,316"><span>상당한</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,316</em></div>
+<div class="lx-bar" title="신의 (good faith): 1,826"><span>신의</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,826</em></div>
 <p class="lx-cap">출처: <code>analysis/open_texture.csv</code> → <a href="../docs/lean/open-texture/">불확정 개념과 판례</a></p>
 </div>
 </section>
@@ -206,7 +206,7 @@ hide: [navigation, toc, footer]
 <div class="lx-chart" style="margin-top:1rem">
 <h4>규칙 우선 기호화 파이프라인 (진행 중)</h4>
 <div class="lx-pipe"><span>08 term clusters</span> <b>→</b> <span>09 predicates</span> <b>→</b> <span class="on">10 decompose</span> <b>→</b> <span>11 term types</span> <b>→</b> <span>12 base vocab</span> <b>→</b> <span class="on">13 sym run</span> <b>→</b> <span>14 sym axes</span> <b>→</b> <span>15 sym merge</span></div>
-<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 결과가 나오면 이 페이지에 추가할 예정입니다. → <a href="../docs/lean/">Lean 설계</a> · <a href="../roadmap/">로드맵</a></p>
+<p class="lx-cap">지금은 복합문 분해(10)와 전체 코퍼스 기호 IR 실행(13)을 진행하고 있습니다. 첫 전체 실행에서는 Claude Haiku 5.5가 2026-12-10에 낸 답 155,828건을 법률과 헌법의 조문 82,741개에 맞추었습니다. 일부 법령은 이 실행의 입력이 고정한 코퍼스와 다릅니다. 규칙으로 만든 기록을 더한 뒤 규칙 기반 누락 검사를 다시 돌리면 이 가운데 61,713개가 통과, 5,227개가 보류, 15,801개가 실패입니다(2026-12-12). 실패는 검토 후보이고, 통과했다고 식이 맞다는 뜻은 아닙니다. 이 결과는 아직 공개 데이터에 들어 있지 않습니다. → <a href="../docs/lean/">Lean 설계</a> · <a href="../roadmap/">로드맵</a></p>
 </div>
 </section>
 

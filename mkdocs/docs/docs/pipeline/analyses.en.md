@@ -1,27 +1,27 @@
 ---
-description: "Stage 3: review candidates found from the graph alone, such as broken references, delegation gaps and term clashes, across 5,786 laws."
+description: "Stage 3: review candidates found from the graph alone, such as broken references, delegation gaps and term clashes, across 5,793 laws."
 ---
 
 # Stage 3: Consistency analyses
 
 `scripts/03_analyses.py --out out [--today 2026-12-09]` → `out/analysis/`
 
-Consistency problems in the statutes, and priority signals for formalization, that can be found from the graph alone without an LLM. The numbers below are **first-pass, rule-based estimates** for the full corpus (5,786 laws) as of 2026-12-09.
+Consistency problems in the statutes, and priority signals for formalization, that can be found from the graph alone without an LLM. The numbers below are **first-pass, rule-based estimates** for the full corpus (5,793 laws) as of 2026-12-09, counted 2026-12-13 on the reference graph of 2026-12-12.
 
 ## Outputs
 
 | File | What it finds | Count | Use |
 |---|---|---:|---|
-| `broken_refs.csv` | references to deleted articles or numbers that do not exist | 12,924 | candidates for missed amendments or drafting errors → refcheck |
-| `delegation_gaps.csv` | delegation wording with no subordinate law citing that article | 3,137 (of 61,792 delegating articles) | candidates for missing delegated legislation |
-| `unanchored_subordinate.csv` | parent-law articles cited by a subordinate law but with no delegation wording | 10,942 | check the legal basis (separate out executive orders) |
-| `sanction_map.csv` | penalty / administrative fine articles → articles whose violation they punish | 27,780 edges | ground truth for Lean `Sanction` |
-| `unsanctioned_duties.csv` | articles in Acts with duty/prohibition wording but no sanction pointing at them | 28,095 | to classify as hortatory vs. binding |
-| `term_conflicts.csv` | the same term defined differently across laws | 1,174 terms | name clashes when merging vocabularies |
+| `broken_refs.csv` | references to deleted articles or numbers that do not exist | 7,526 | candidates for missed amendments or drafting errors → refcheck |
+| `delegation_gaps.csv` | delegation wording with no subordinate law citing that article | 3,642 (of 47,180 delegating articles) | candidates for missing delegated legislation |
+| `unanchored_subordinate.csv` | parent-law articles cited by a subordinate law but with no delegation wording | 11,182 | check the legal basis (separate out executive orders) |
+| `sanction_map.csv` | penalty / administrative fine articles → articles whose violation they punish | 27,877 edges | ground truth for Lean `Sanction` |
+| `unsanctioned_duties.csv` | articles in Acts with duty/prohibition wording but no sanction pointing at them | 28,120 | to classify as hortatory vs. binding |
+| `term_conflicts.csv` | the same term defined differently across laws | 1,175 terms | name clashes when merging vocabularies |
 | `hub_laws.csv` | laws most cited by other laws | 300 | vocabulary-layer priority |
 | `open_texture.csv` | frequency of open-textured concepts | 19 kinds | primitive design |
 | `pilot_candidates.csv` | Acts with 10–40 articles, a definitions article, few external refs | 200 | pilot formalization targets |
-| `pending_changes.csv` | effective date after the reference date | 331 | amendments not yet in force → versioning needed |
+| `pending_changes.csv` | effective date after the reference date | 346 | amendments not yet in force → versioning needed |
 
 !!! warning "False positives"
     We expect many false positives in `delegation_gaps` and `unsanctioned_duties`: subordinate laws that restate content instead of citing "법 제N조", and sanctions that live in another law, are not filtered out.
@@ -32,21 +32,21 @@ English titles on this site are informal glosses; the Korean title is authoritat
 
 | Law | Cited |
 |---|---:|
-| 자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act) | 5,045 |
-| 조세특례제한법 (Restriction of Special Taxation Act) | 4,090 |
-| 형법 (Criminal Act) | 3,698 |
-| 국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act) | 3,607 |
-| 민법 (Civil Act) | 3,494 |
-| 전자정부법 (Electronic Government Act) | 3,377 |
-| 소득세법 (Income Tax Act) | 3,351 |
-| 건축법 (Building Act) | 2,896 |
-| 상법 (Commercial Act) | 2,720 |
-| 고등교육법 (Higher Education Act) | 2,474 |
-| 법인세법 (Corporate Tax Act) | 2,366 |
-| 관세법 (Customs Act) | 2,352 |
-| 공공기관의 운영에 관한 법률 (Act on the Management of Public Institutions) | 2,304 |
-| 개인정보 보호법 시행령 (Enforcement Decree of the Personal Information Protection Act) | 1,946 |
-| 산지관리법 (Mountainous Districts Management Act) | 1,778 |
+| 자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act) | 5,113 |
+| 조세특례제한법 (Restriction of Special Taxation Act) | 4,192 |
+| 형법 (Criminal Act) | 3,909 |
+| 국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act) | 3,749 |
+| 민법 (Civil Act) | 3,509 |
+| 전자정부법 (Electronic Government Act) | 3,440 |
+| 소득세법 (Income Tax Act) | 3,412 |
+| 건축법 (Building Act) | 3,115 |
+| 국가공무원법 (State Public Officials Act) | 3,054 |
+| 상법 (Commercial Act) | 2,889 |
+| 고등교육법 (Higher Education Act) | 2,510 |
+| 법인세법 (Corporate Tax Act) | 2,397 |
+| 관세법 (Customs Act) | 2,375 |
+| 공공기관의 운영에 관한 법률 (Act on the Management of Public Institutions) | 2,341 |
+| 개인정보 보호법 시행령 (Enforcement Decree of the Personal Information Protection Act) | 2,340 |
 
 ## Open-textured concepts
 
@@ -54,16 +54,16 @@ Number of units in which each phrase appears. These become `opaque` predicates i
 
 | Phrase | Units | Phrase | Units |
 |---|---:|---|---:|
-| 필요하다고 인정 (deems necessary) | 15,235 | 적절한 (appropriate) | 1,454 |
-| 필요한 경우 (where necessary) | 10,799 | 현저히 (significantly) | 1,180 |
-| 지체 없이 (without delay) | 9,297 | 합리적 (reasonable) | 870 |
-| 정당한 사유 (justifiable grounds) | 5,376 | 정당한 이유 (justifiable reason) | 651 |
+| 필요하다고 인정 (deems necessary) | 15,261 | 적절한 (appropriate) | 1,459 |
+| 필요한 경우 (where necessary) | 10,828 | 현저히 (significantly) | 1,182 |
+| 지체 없이 (without delay) | 9,306 | 합리적 (reasonable) | 870 |
+| 정당한 사유 (justifiable grounds) | 5,384 | 정당한 이유 (justifiable reason) | 651 |
 | 공익 (public interest) | 4,293 | 현저한 (considerable) | 632 |
-| 부득이한 (unavoidable) | 4,280 | 충분한 (sufficient) | 578 |
-| 즉시 (immediately) | 3,215 | 명백히 (clearly) | 525 |
-| 중대한 (serious) | 2,493 | 선량한 풍속 (good morals) | 94 |
-| 상당한 (reasonable / considerable) | 2,315 | 사회질서 (social order) | 73 |
-| 신의 (good faith) | 1,825 | | |
+| 부득이한 (unavoidable) | 4,281 | 충분한 (sufficient) | 578 |
+| 즉시 (immediately) | 3,216 | 명백히 (clearly) | 525 |
+| 중대한 (serious) | 2,494 | 선량한 풍속 (good morals) | 94 |
+| 상당한 (reasonable / considerable) | 2,316 | 사회질서 (social order) | 73 |
+| 신의 (good faith) | 1,826 | | |
 
 ## Example term conflicts
 

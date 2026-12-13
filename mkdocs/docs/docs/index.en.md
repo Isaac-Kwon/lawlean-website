@@ -25,18 +25,18 @@ flowchart LR
 
 - **The LLM only gets what rules leave over.** IDs, structure, reference resolution and the scope of defined terms are all produced first by deterministic (reproducible) scripts. The LLM receives that result as an input *packet*, so when a model gets something wrong, the stage where it went wrong can be traced.
 - **Every unit gets a stable ASCII ID.** `L011357.A15.P1` = Personal Information Protection Act, Article 15(1). The same ID is used as the Lean name, file name and DB key. → [ID scheme](ids.md)
-- **Two layers for the large cycle between laws.** The cross-reference graph has a strongly connected component of 2,290 laws, so there is no import order at the level of whole laws. Splitting defined terms (vocabulary layer) from norms (norm layer) works around this. → [Lean design](lean/index.md)
+- **Two layers for the large cycle between laws.** The cross-reference graph has a strongly connected component of 2,295 laws, so there is no import order at the level of whole laws. Splitting defined terms (vocabulary layer) from norms (norm layer) works around this. → [Lean design](lean/index.md)
 - **Open-textured concepts stay open.** Concepts such as "justifiable grounds" (정당한 사유) or "without delay" (지체 없이) are not given an arbitrary concrete meaning; they stay `opaque`. Readings taken from court decisions are recorded separately as *interpretations* with their source, not as new rules. → [Open texture & case law](lean/open-texture.md)
 
-## Statute corpus size (snapshot of 2026-12-09)
+## Statute corpus size (corpus as of 2026-12-09, counted 2026-12-12)
 
 <div class="stat-grid" markdown>
-<div><b>5,786</b><span>statute files</span></div>
-<div><b>208,178</b><span>articles (조)</span></div>
-<div><b>422,063</b><span>paragraphs (항)</span></div>
-<div><b>502,817</b><span>subparagraphs (호)</span></div>
-<div><b>53,484</b><span>items (목)</span></div>
-<div><b>97.7%</b><span>references resolved to a law (763k of 781k)</span></div>
+<div><b>5,793</b><span>statute files</span></div>
+<div><b>208,312</b><span>articles (조)</span></div>
+<div><b>422,494</b><span>paragraphs (항)</span></div>
+<div><b>503,157</b><span>subparagraphs (호)</span></div>
+<div><b>53,505</b><span>items (목)</span></div>
+<div><b>99.4%</b><span>references resolved to a law (782k of 787k)</span></div>
 </div>
 
 0 parse errors, 0 out-of-order or duplicate numbers. The 258 empty articles are mostly deleted articles.

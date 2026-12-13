@@ -1,7 +1,7 @@
 ---
 template: home.html
 title: Lawlean
-description: "Parsing, cross-referencing and checking 5,786 Korean statutes, and translating them into Lean 4."
+description: "Parsing, cross-referencing and checking 5,793 Korean statutes, and translating them into Lean 4."
 og_title: "Lawlean: Korean statutes as checkable logic"
 hide: [navigation, toc, footer]
 ---
@@ -11,7 +11,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-text">
 <p class="lx-eyebrow">Korean law × Lean 4</p>
 <h1 class="lx-title">Korean statutes<br><span class="lx-grad">as checkable logic</span></h1>
-<p class="lx-lede">Lawlean parses the Korean statute corpus (5,786 statutes, 208,178 articles) together with administrative rules, local ordinances and court decisions. It links cross-references, runs rule-based consistency checks, and aims to translate provisions into Lean 4.</p>
+<p class="lx-lede">Lawlean parses the Korean statute corpus (5,793 statutes, 208,312 articles) together with administrative rules, local ordinances and court decisions. It links cross-references, runs rule-based consistency checks, and aims to translate provisions into Lean 4.</p>
 <div class="lx-cta">
 <a class="lx-btn lx-btn-primary" href="analysis/">Explore the analysis →</a>
 <a class="lx-btn" href="docs/">Read the docs</a>
@@ -29,11 +29,11 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,786</b><span>statutes</span></div>
-<div><b>208,178</b><span>articles</span></div>
-<div><b>781k</b><span>cross-references</span></div>
-<div><b>97.7%</b><span>resolved by rules alone</span></div>
-<div><b>2,290</b><span>laws in one citation cycle</span></div>
+<div><b>5,793</b><span>statutes</span></div>
+<div><b>208,312</b><span>articles</span></div>
+<div><b>787k</b><span>cross-references</span></div>
+<div><b>99.4%</b><span>resolved to a law by rules alone</span></div>
+<div><b>2,295</b><span>laws in one citation cycle</span></div>
 </section>
 
 <section class="lx-section" id="finds">
@@ -56,7 +56,7 @@ hide: [navigation, toc, footer]
 </div>
 <div class="lx-grid2 lx-problems">
 <div class="lx-feat"><h3>Hidden dependence on the Civil Act</h3><p>개인정보 보호법 never cites 「민법」. Article 39 (damages) nonetheless appears to presuppose the Civil Act’s notions of damage and fault, and 친족 (relatives) in Articles 7-11 and 42 is most naturally read within the scope of Civil Act Article 777.</p></div>
-<div class="lx-feat"><h3>Same term, different scope</h3><p>In 공익법인법, “공익법인” covers scholarships, research grants, learning and charity. 「상속세 및 증여세법」 Article 16 defines “공익법인등” more broadly, including religious work. 1,174 terms are defined differently across laws.</p></div>
+<div class="lx-feat"><h3>Same term, different scope</h3><p>In 공익법인법, “공익법인” covers scholarships, research grants, learning and charity. 「상속세 및 증여세법」 Article 16 defines “공익법인등” more broadly, including religious work. 1,175 terms are defined differently across laws.</p></div>
 <div class="lx-feat"><h3>Limited and implicit references</h3><p>공익법인법 Article 1 says it supplements the Civil Act’s rules on corporations, which suggests that the Civil Act’s rules on corporations apply as a whole without any article being named. 개인정보 보호법 Article 28-11 applies two articles <i>mutatis mutandis</i> and swaps the terms they use.</p></div>
 <div class="lx-feat"><h3>Can a law be read on its own?</h3><p>The rules find no outside dependency in 2 of the 20 articles of 공익법인법, and in 40 of the 129 articles of 개인정보 보호법. The remaining articles appear to require another Act, a decree, or a term defined elsewhere.</p><p class="lx-more"><a href="analysis/#cases">Both laws, article by article →</a></p></div>
 </div>
@@ -68,7 +68,7 @@ hide: [navigation, toc, footer]
 <p class="lx-sub">Scripts handle IDs, structure and references. The language model only sees what the rules leave over, so an error can be traced back to the stage that caused it.</p>
 <div class="lx-steps">
 <div class="lx-step"><i>1</i><h3>Enumerate</h3><p>Each 조, 항, 호 and 목 gets a stable ASCII ID such as <code>L011357.A15.P1</code>. The same ID is the Lean name, the file name and the database key.</p></div>
-<div class="lx-step"><i>2</i><h3>Link</h3><p>781k citations, 109k delegations and 93k defined terms, resolved into one graph of laws, articles and terms.</p></div>
+<div class="lx-step"><i>2</i><h3>Link</h3><p>787k citations, 88k delegations and 93k defined terms, resolved into one graph of laws, articles and terms.</p></div>
 <div class="lx-step"><i>3</i><h3>Check</h3><p>Broken references, missing delegated legislation, duties without sanctions and conflicting definitions. No LLM involved.</p></div>
 <div class="lx-step"><i>4</i><h3>Formalize</h3><p>Sentences are split into individual norms, a local model fills in what rules cannot, and Lean 4 checks the result for conflicts.</p></div>
 </div>
@@ -76,12 +76,12 @@ hide: [navigation, toc, footer]
 
 <section class="lx-section lx-alt">
 <h2 class="lx-h2">Counts across the corpus</h2>
-<p class="lx-sub">Rule-based results on the 2026-12-09 snapshot. These are candidates for review, not confirmed errors.</p>
+<p class="lx-sub">Rule-based results on the corpus as of 2026-12-09, counted 2026-12-13. These are candidates for review, not confirmed errors.</p>
 <div class="lx-findings">
-<a href="analysis/#consistency"><b>12,924</b><span>references to deleted or non-existent articles</span></a>
-<a href="analysis/#consistency"><b>3,137</b><span>delegations with no subordinate law citing them</span></a>
-<a href="analysis/#consistency"><b>27,780</b><span>penalty → violated-duty links mapped</span></a>
-<a href="analysis/#terms"><b>1,174</b><span>terms defined differently across laws</span></a>
+<a href="analysis/#consistency"><b>7,526</b><span>references to deleted or non-existent articles</span></a>
+<a href="analysis/#consistency"><b>3,642</b><span>delegations with no subordinate law citing them</span></a>
+<a href="analysis/#consistency"><b>27,877</b><span>penalty → violated-duty links mapped</span></a>
+<a href="analysis/#terms"><b>1,175</b><span>terms defined differently across laws</span></a>
 </div>
 <p class="lx-more"><a href="analysis/">See the full analysis →</a></p>
 </section>
@@ -90,9 +90,9 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">Design principles</h2>
 <div class="lx-grid2">
 <div class="lx-feat"><h3>Rules first</h3><p>IDs, structure, references and the scope of defined terms come from reproducible scripts. A language model handles only the remainder. Any provider works, and running an open model locally keeps the cost down.</p></div>
-<div class="lx-feat"><h3>Two layers</h3><p>2,290 laws cite each other in one large cycle, so there is no import order by law. Defined terms and norms go into separate Lean layers. At article and clause level the cycles are small.</p></div>
+<div class="lx-feat"><h3>Two layers</h3><p>2,295 laws cite each other in one large cycle, so there is no import order by law. Defined terms and norms go into separate Lean layers. At article and clause level the cycles are small.</p></div>
 <div class="lx-feat"><h3>Open texture stays open</h3><p>Terms like “justifiable grounds” or “without delay” are not given a meaning the law does not give them. They stay <code>opaque</code>, and court decisions narrow them as interpretations with a cited source.</p></div>
-<div class="lx-feat"><h3>Measured against a gold set</h3><p>81 articles and 455 hand-checked norms. Every model and prompt change is scored against them, axis by axis.</p></div>
+<div class="lx-feat"><h3>Measured against a gold set</h3><p>81 articles and 429 norms. Every model and prompt change is scored against them, axis by axis. The labels were drafted by a model and have not yet been reviewed by a person, so scores measure agreement with a strong draft.</p></div>
 </div>
 </section>
 

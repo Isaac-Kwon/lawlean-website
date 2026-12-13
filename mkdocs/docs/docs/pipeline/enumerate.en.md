@@ -29,8 +29,8 @@ description: "Stage 1: parse the legalize-kr Markdown into laws, articles, parag
 | `parsed/{uid}.json` | full parse tree per law (with addenda) |
 | `enumerate_report.json` | parse anomaly stats (empty articles, out-of-order numbers, duplicate law IDs, subordinate laws without a parent) |
 
-## Current numbers (2026-12-09)
+## Current numbers (corpus as of 2026-12-09, counted 2026-12-12)
 
-5,786 laws / 208,178 articles / 422,063 paragraphs / 502,817 subparagraphs / 53,484 items. 0 parse errors, 0 out-of-order or duplicate numbers, 258 empty articles (mostly deleted).
+5,793 laws / 208,312 articles / 422,494 paragraphs / 503,157 subparagraphs / 53,505 items. 0 parse errors, 0 out-of-order or duplicate numbers, 258 empty articles (mostly deleted).
 
-23 subordinate laws have no parent found. Most are enforcement rules split per ministry, such as `○○부 소관 비상대비에 관한 법률 시행규칙`, or decrees whose parent act was renamed, such as `재생에너지 개발ㆍ이용ㆍ보급 촉진법 시행령`.
+22 subordinate laws have no parent found. Most are enforcement rules split per ministry, such as `○○부 소관 비상대비에 관한 법률 시행규칙`, or decrees whose parent act was renamed, such as `재생에너지 개발ㆍ이용ㆍ보급 촉진법 시행령`.
