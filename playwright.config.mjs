@@ -4,7 +4,7 @@ import { defineConfig } from "@playwright/test";
 const PORT = Number(process.env.E2E_PORT ?? 4331);
 export default defineConfig({
   testDir: "tests/e2e",
-  testMatch: ["civil-check.spec.mjs", "overflow.spec.mjs", "logo.spec.mjs"],
+  testMatch: ["civil-check.spec.mjs", "overflow.spec.mjs", "logo.spec.mjs", "logo-drawer.spec.mjs"],
   outputDir: "test-results",
   reporter: [["list"]],
   fullyParallel: true,
