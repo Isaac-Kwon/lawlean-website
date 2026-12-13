@@ -135,8 +135,8 @@ test("the page makes no external request and logs no error", async ({ page, base
 test("the notice, the basis and the language link are on the page", async ({ page }) => {
   await page.goto(PATH.en);
   await expect(page.locator(".ck-notice").first()).toContainText("not legal advice");
-  await expect(page.locator(".ck-basis")).toContainText("2026-03-17");
-  await expect(page.locator(".ck-basis")).toContainText("legalize-kr");
+  await expect(page.locator("section.ck-basis")).toContainText("2026-03-17");
+  await expect(page.locator("section.ck-basis")).toContainText("legalize-kr");
   await expect(page.locator("nav a", { hasText: "Self-check" })).toHaveAttribute("aria-current", "page");
   await page.locator('nav a[hreflang="ko"]').click();
   await expect(page).toHaveURL(/\/ko\/self-check\/$/);

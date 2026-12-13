@@ -40,6 +40,7 @@ hooks:
   - hooks/redirects.py
   - hooks/interpretation.py
   - hooks/roadmap.py
+  - hooks/scroll_tables.py
 
 extra_css:
   - assets/extra.css
@@ -50,6 +51,7 @@ extra_javascript:
   - assets/dep.js
   - assets/interp.js
   - assets/roadmap.js
+  - assets/scroll-a11y.js
 
 plugins:
   - search:
