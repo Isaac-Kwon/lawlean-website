@@ -94,18 +94,20 @@ test("questions that no longer matter are skipped, and an earlier answer can be 
   await expect(page.locator('input:checked')).toHaveCount(0);
 });
 
-test("the date helper turns dates into an answer, and leaves a boundary day to the reader", async ({ page }) => {
+test("the date helper turns dates into an answer, decides the birthday exactly", async ({ page }) => {
   await page.goto(PATH.en);
   const q = page.locator('[data-fact="adultAtAct"]');
   await q.locator("summary").click();
+  await expect(q.locator(".ck-basis")).toContainText("제158조");
   await q.locator('input[name="adultAtAct-birth"]').fill("2000-05-17");
   await q.locator('input[name="adultAtAct-act"]').fill("2024-01-01");
   await expect(q.locator(".ck-dates-out")).toContainText("Yes");
   await q.getByRole("button", { name: "Use this answer" }).click();
   await expect(q.locator('input[value="1"]')).toBeChecked();
+  await q.locator('input[name="adultAtAct-act"]').fill("2019-05-16");
+  await expect(q.locator(".ck-dates-out")).toContainText("No");
   await q.locator('input[name="adultAtAct-act"]').fill("2019-05-17");
-  await expect(q.locator(".ck-dates-out")).toContainText("do not settle");
-  await expect(q.getByRole("button", { name: "Use this answer" })).toBeHidden();
+  await expect(q.locator(".ck-dates-out")).toContainText("Yes");
 });
 
 test("keyboard: the questions can be answered without a mouse", async ({ page }) => {
