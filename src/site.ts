@@ -7,7 +7,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const assetUrl = (path: string) => `${BASE}${path}`;
 export const VIEWER_URL = "https://isaack.dev/lawlean-viewer/";
 
-export type Page = "" | "analysis/" | "showcase/" | "lean/" | "roadmap/";
+export type Page = "" | "analysis/" | "showcase/" | "lean/" | "self-check/" | "roadmap/";
 export const pageUrl = (lang: Lang, page: Page = "") => `${BASE}${lang === "ko" ? "ko/" : ""}${page}`;
 
 // Documentation is built by mkdocs into the same output (mkdocs/, scripts/build-docs.mjs).

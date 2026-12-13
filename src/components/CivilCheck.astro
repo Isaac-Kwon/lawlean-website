@@ -1,0 +1,59 @@
+---
+import prov from "../data/civil-minor/PROVENANCE.json";
+import articles from "../data/civil-minor/articles.json";
+import "../styles/civil.css";
+import { COPY } from "../lib/civil-copy.mjs";
+import type { Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = COPY[lang];
+const keys = Object.keys(articles.articles);
+---
+<section class="lx-hero ck-hero">
+  <div class="lx-hero-in lx-one">
+    <div>
+      <p class="lx-eyebrow">{t.eyebrow}</p>
+      <h1 class="lx-title">{t.title}</h1>
+      <p class="lx-lede">{t.lede}</p>
+      <p class="ck-notice" role="note">{t.notice}</p>
+    </div>
+  </div>
+</section>
+
+<section class="ck" data-ck-root data-lang={lang}>
+  <div class="ck-head">
+    <h2 class="ck-h2">{t.startTitle}</h2>
+    <p class="ck-small">{t.startHint}</p>
+    <p class="ck-bar"><span data-ck-count class="ck-small" aria-live="polite"></span><button type="button" class="ck-btn" data-ck-reset hidden>{t.reset}</button></p>
+  </div>
+  <noscript><p class="ck-notice">{lang === "en" ? "This page needs JavaScript to walk the questions." : "질문을 따라가려면 자바스크립트가 필요합니다."}</p></noscript>
+  <div class="ck-questions" data-ck-questions></div>
+  <div class="ck-result" data-ck-result hidden tabindex="-1" aria-labelledby="ck-result-title" role="region"></div>
+</section>
+
+<section class="ck ck-basis" aria-labelledby="ck-basis-title">
+  <h2 class="ck-h2" id="ck-basis-title">{t.basisTitle}</h2>
+  <p>{t.basis(keys.length, prov.promulgated)}</p>
+  <p class="ck-small">{t.basisModel}</p>
+  <dl class="ck-dl">
+    <dt>{t.basisArticles}</dt>
+    <dd lang="ko">{keys.join(" · ")}</dd>
+    <dt>{t.basisRun}</dt>
+    <dd><code>{prov.run_id}</code></dd>
+    <dt>{t.basisCommit}</dt>
+    <dd><code>{prov.lawlean_commit.slice(0, 8)}</code></dd>
+    <dt>{t.basisCorpus}</dt>
+    <dd><code>{prov.corpus.name} {prov.corpus.commit.slice(0, 8)}</code></dd>
+    <dt>{t.basisHash}</dt>
+    <dd><code>{prov.files["table.json"].sha256.slice(0, 16)}…</code></dd>
+  </dl>
+  <h3 class="ck-h3">{t.scopeTitle}</h3>
+  <ul class="ck-scope">{t.scope.map((s) => <li>{s}</li>)}</ul>
+</section>
+
+<script>
+  import { mount } from "../lib/civil-page.mjs";
+  const root = document.querySelector<HTMLElement>("[data-ck-root]");
+  if (root) mount(root, root.dataset.lang === "ko" ? "ko" : "en");
+</script>

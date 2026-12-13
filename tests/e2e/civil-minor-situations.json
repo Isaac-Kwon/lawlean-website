@@ -1,0 +1,429 @@
+{
+ "schema": "lawlean.website.civil-minor-situations/v1",
+ "source": {
+  "repo": "lawlean",
+  "file": "tests/lean/test_civil_minor.py",
+  "symbol": "SITUATIONS",
+  "commit": "1589651d7d2fadfaac9da4b94b500bffce871aa6",
+  "note": "Ported as data by a script that imports SITUATIONS; the 30 situations are not retyped. 'given' lists answers that differ from the default 'no' (0); every other question shown is answered 0."
+ },
+ "situations": [
+  {
+   "id": "s01",
+   "case": "A 25-year-old buys a laptop.",
+   "given": {
+    "adultAtAct": 1
+   },
+   "kind": "valid",
+   "detail": "adult",
+   "articles": [
+    "제4조"
+   ]
+  },
+  {
+   "id": "s02",
+   "case": "A 17-year-old, unmarried, buys a laptop; nobody consented.",
+   "given": {},
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s03",
+   "case": "A 17-year-old who is married buys a laptop.",
+   "given": {
+    "marriedAtAct": 1
+   },
+   "kind": "valid",
+   "detail": "marriage",
+   "articles": [
+    "제826조의2"
+   ]
+  },
+  {
+   "id": "s04",
+   "case": "A minor receives a gift with no duty attached.",
+   "given": {
+    "benefitOnly": 1
+   },
+   "kind": "valid",
+   "detail": "benefitOnly",
+   "articles": [
+    "제5조제1항 단서"
+   ]
+  },
+  {
+   "id": "s05",
+   "case": "A minor buys a bicycle with the parent's consent.",
+   "given": {
+    "consentGiven": 1
+   },
+   "kind": "valid",
+   "detail": "consent",
+   "articles": [
+    "제5조제1항"
+   ]
+  },
+  {
+   "id": "s06",
+   "case": "The parent consented, then revoked the consent before the minor bought it.",
+   "given": {
+    "consentGiven": 1,
+    "consentRevoked": 1
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제7조",
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s07",
+   "case": "The parent consented and revoked it only after the minor had bought it.",
+   "given": {
+    "consentGiven": 1,
+    "consentRevoked": 2
+   },
+   "kind": "valid",
+   "detail": "consent",
+   "articles": [
+    "제7조",
+    "제5조제1항"
+   ]
+  },
+  {
+   "id": "s08",
+   "case": "A minor spends the allowance the parent set aside for such purchases, within the amount allowed.",
+   "given": {
+    "disposalPermitted": 1,
+    "disposalWithinScope": 1
+   },
+   "kind": "valid",
+   "detail": "disposalPermit",
+   "articles": [
+    "제6조"
+   ]
+  },
+  {
+   "id": "s09",
+   "case": "The parent revoked the allowance permission before the minor spent it.",
+   "given": {
+    "disposalPermitted": 1,
+    "disposalWithinScope": 1,
+    "disposalRevoked": 1
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제7조",
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s10",
+   "case": "The minor spends more than the permitted scope allows.",
+   "given": {
+    "disposalPermitted": 1,
+    "disposalWithinScope": 0
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제6조",
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s11",
+   "case": "A minor with the parent's permission to run a stall buys stock for the stall.",
+   "given": {
+    "businessPermitted": 1,
+    "actInBusiness": 1
+   },
+   "kind": "valid",
+   "detail": "businessPermit",
+   "articles": [
+    "제8조제1항"
+   ]
+  },
+  {
+   "id": "s12",
+   "case": "A minor permitted to run a stall buys a laptop for private use.",
+   "given": {
+    "businessPermitted": 1,
+    "actInBusiness": 0
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제8조제1항",
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s13",
+   "case": "The stall permission was revoked before the purchase, but the seller did not know.",
+   "given": {
+    "businessPermitted": 1,
+    "actInBusiness": 1,
+    "businessRevokedBeforeAct": 1,
+    "counterpartyGoodFaith": 1
+   },
+   "kind": "valid",
+   "detail": "businessPermit",
+   "articles": [
+    "제8조제2항"
+   ]
+  },
+  {
+   "id": "s14",
+   "case": "The stall permission was revoked before the purchase and the seller knew.",
+   "given": {
+    "businessPermitted": 1,
+    "actInBusiness": 1,
+    "businessRevokedBeforeAct": 1,
+    "counterpartyGoodFaith": 0
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제8조제2항",
+    "제5조제2항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s15",
+   "case": "A minor deceives the seller into believing they are an adult.",
+   "given": {
+    "deception": 1
+   },
+   "kind": "valid",
+   "detail": "deception",
+   "articles": [
+    "제17조"
+   ]
+  },
+  {
+   "id": "s16",
+   "case": "A minor deceives the seller into believing the parent consented.",
+   "given": {
+    "deception": 2
+   },
+   "kind": "valid",
+   "detail": "deception",
+   "articles": [
+    "제17조"
+   ]
+  },
+  {
+   "id": "s17",
+   "case": "The parent ratifies the minor's purchase.",
+   "given": {
+    "ratifier": 2
+   },
+   "kind": "extinguished",
+   "detail": "ratifiedByLegalRep",
+   "articles": [
+    "제5조제2항",
+    "제143조제1항, 제144조제2항"
+   ]
+  },
+  {
+   "id": "s18",
+   "case": "The person turned 19 and then ratifies the purchase.",
+   "given": {
+    "ratifier": 1,
+    "ratifiedAfterCapacity": 1
+   },
+   "kind": "extinguished",
+   "detail": "ratifiedByActor",
+   "articles": [
+    "제5조제2항",
+    "제143조제1항, 제144조제1항"
+   ]
+  },
+  {
+   "id": "s19",
+   "case": "The minor says it is fine while still a minor.",
+   "given": {
+    "ratifier": 1,
+    "ratifiedAfterCapacity": 0
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제5조제2항",
+    "제144조제1항",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s20",
+   "case": "After turning 19 the person performs the contract.",
+   "given": {
+    "statutoryAct": 1,
+    "statutoryActAfterRatifiable": 1
+   },
+   "kind": "extinguished",
+   "detail": "statutory",
+   "articles": [
+    "제5조제2항",
+    "제145조"
+   ]
+  },
+  {
+   "id": "s21",
+   "case": "The minor performs the contract while still a minor.",
+   "given": {
+    "statutoryAct": 1,
+    "statutoryActAfterRatifiable": 0
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제5조제2항",
+    "제145조",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s22",
+   "case": "After turning 19 the person demands performance but reserves an objection.",
+   "given": {
+    "statutoryAct": 2,
+    "statutoryActAfterRatifiable": 1,
+    "objectionReserved": 1
+   },
+   "kind": "voidable",
+   "detail": null,
+   "articles": [
+    "제5조제2항",
+    "제145조 단서",
+    "제140조"
+   ]
+  },
+  {
+   "id": "s23",
+   "case": "Three years have passed since the person turned 19.",
+   "given": {
+    "threeYearsPassed": 1
+   },
+   "kind": "extinguished",
+   "detail": "threeYears",
+   "articles": [
+    "제5조제2항",
+    "제146조"
+   ]
+  },
+  {
+   "id": "s24",
+   "case": "Ten years have passed since the act, less than three since ratification became possible.",
+   "given": {
+    "tenYearsPassed": 1
+   },
+   "kind": "extinguished",
+   "detail": "tenYears",
+   "articles": [
+    "제5조제2항",
+    "제146조"
+   ]
+  },
+  {
+   "id": "s25",
+   "case": "A minor's act without consent is rescinded in time.",
+   "given": {
+    "rescissionExercised": 1
+   },
+   "kind": "rescinded",
+   "detail": null,
+   "articles": [
+    "제5조제2항",
+    "제140조",
+    "제141조"
+   ]
+  },
+  {
+   "id": "s26",
+   "case": "After turning 19 the person provides security for the debt.",
+   "given": {
+    "statutoryAct": 4,
+    "statutoryActAfterRatifiable": 1
+   },
+   "kind": "extinguished",
+   "detail": "statutory",
+   "articles": [
+    "제5조제2항",
+    "제145조"
+   ]
+  },
+  {
+   "id": "s27",
+   "case": "The parent revoked consent before the act, but the property is within a permitted allowance.",
+   "given": {
+    "consentGiven": 1,
+    "consentRevoked": 1,
+    "disposalPermitted": 1,
+    "disposalWithinScope": 1
+   },
+   "kind": "valid",
+   "detail": "disposalPermit",
+   "articles": [
+    "제7조",
+    "제6조"
+   ]
+  },
+  {
+   "id": "s28",
+   "case": "The parent revoked consent before the act, and the minor deceived the seller about being an adult.",
+   "given": {
+    "consentGiven": 1,
+    "consentRevoked": 1,
+    "deception": 1
+   },
+   "kind": "valid",
+   "detail": "deception",
+   "articles": [
+    "제7조",
+    "제17조"
+   ]
+  },
+  {
+   "id": "s29",
+   "case": "After turning 19 the person starts compulsory execution on the claim.",
+   "given": {
+    "statutoryAct": 6,
+    "statutoryActAfterRatifiable": 1
+   },
+   "kind": "extinguished",
+   "detail": "statutory",
+   "articles": [
+    "제5조제2항",
+    "제145조"
+   ]
+  },
+  {
+   "id": "s30",
+   "case": "The allowance permission was revoked only after the minor spent it.",
+   "given": {
+    "disposalPermitted": 1,
+    "disposalWithinScope": 1,
+    "disposalRevoked": 2
+   },
+   "kind": "valid",
+   "detail": "disposalPermit",
+   "articles": [
+    "제7조",
+    "제6조"
+   ]
+  }
+ ]
+}
