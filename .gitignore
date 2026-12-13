@@ -4,3 +4,5 @@ dist/
 .venv/
 __pycache__/
 mkdocs/site/
+.e2e-dist/
+test-results/
