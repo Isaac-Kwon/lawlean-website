@@ -2,7 +2,7 @@
 # Columns of the chart are stages of work, not dates.
 # status: done | doing | planned.
 # `tech` lists keys of `technologies`: what the step uses (for planned items: intends to use); [] means not decided.
-# Name a technology by what it does, with the product in parentheses.
+# Name a technology by its plain name (the stack as is); language models share one entry.
 # Do not name machines, hosts or computing services.
 # `needs` lists items this one builds on; they must sit in an earlier stage.
 updated: "2026-12-13"
@@ -16,41 +16,38 @@ stages:
   - { id: extend, name: { en: "Extension", ko: "확장" } }
 
 technologies:
-  py: { en: "programming language (Python)", ko: "프로그래밍 언어 (Python)" }
-  headers: { en: "reading file headers (PyYAML)", ko: "파일 머리말 읽기 (PyYAML)" }
-  jsonl: { en: "line-by-line data files (JSON Lines)", ko: "줄 단위 데이터 파일 (JSON Lines)" }
-  tsv: { en: "plain table files (TSV)", ko: "텍스트 표 파일 (TSV)" }
-  schema: { en: "data format checking (JSON Schema)", ko: "데이터 형식 검사 (JSON Schema)" }
-  batch: { en: "batch requests to a large language model (Claude)", ko: "대형 언어 모델 일괄 요청 (Claude)" }
-  llm: { en: "large language model (Claude)", ko: "대형 언어 모델 (Claude)" }
-  compat: { en: "common interface to model services (OpenAI-compatible)", ko: "언어 모델 공통 접속 방식 (OpenAI 호환)" }
-  localrun: { en: "running open models locally (Ollama)", ko: "공개 모델 로컬 실행 (Ollama)" }
-  lean: { en: "proof assistant (Lean 4)", ko: "정리 증명기 (Lean 4)" }
-  morph: { en: "Korean morphological analysis (kiwipiepy)", ko: "형태소 분석 (kiwipiepy)" }
-  rules: { en: "hand-written rules", ko: "직접 만든 규칙" }
-  people: { en: "review by people", ko: "사람의 검토" }
-  lawapi: { en: "official statute web interface", ko: "법령 공식 API" }
-  duckdb: { en: "analytics database (DuckDB)", ko: "분석용 데이터베이스 (DuckDB)" }
-  duckweb: { en: "analytics database inside the browser (DuckDB-WASM)", ko: "브라우저 안의 분석용 데이터베이스 (DuckDB-WASM)" }
-  parquet: { en: "compact table files (Parquet)", ko: "분석용 압축 표 파일 (Parquet)" }
-  server: { en: "local web server (FastAPI)", ko: "로컬 웹 서버 (FastAPI)" }
-  queue: { en: "job queue in a file database (SQLite)", ko: "파일 데이터베이스 작업 대기열 (SQLite)" }
-  live: { en: "live progress updates (WebSocket)", ko: "실시간 진행 알림 (WebSocket)" }
-  tui: { en: "terminal screen toolkit (Textual)", ko: "터미널 화면 도구 (Textual)" }
-  desktop: { en: "desktop app framework (Electron)", ko: "데스크톱 앱 틀 (Electron)" }
-  webui: { en: "web interface framework (Svelte)", ko: "웹 화면 틀 (Svelte)" }
-  ts: { en: "typed web programming language (TypeScript)", ko: "타입이 있는 웹 언어 (TypeScript)" }
-  build: { en: "web build tool (Vite)", ko: "웹 빌드 도구 (Vite)" }
-  js: { en: "page scripting (JavaScript)", ko: "웹 페이지 스크립트 (JavaScript)" }
-  pages: { en: "static web page builder (Astro)", ko: "정적 웹 페이지 생성기 (Astro)" }
-  docsite: { en: "documentation site generator (MkDocs)", ko: "문서 사이트 생성기 (MkDocs)" }
-  markdown: { en: "plain-text documents (Markdown)", ko: "텍스트 문서 형식 (Markdown)" }
-  hosting: { en: "static web hosting", ko: "정적 웹 호스팅" }
-  classifier: { en: "small text classification model", ko: "작은 문장 분류 모델" }
-  torch: { en: "machine learning library (PyTorch)", ko: "기계 학습 라이브러리 (PyTorch)" }
-  finetune: { en: "light-weight model fine-tuning (LoRA)", ko: "모델 경량 미세 조정 (LoRA)" }
-  modelfile: { en: "compressed model files (GGUF)", ko: "압축 모델 파일 (GGUF)" }
-  runtime: { en: "small-model runner (llama.cpp)", ko: "소형 모델 실행기 (llama.cpp)" }
+  py: { en: "Python", ko: "Python" }
+  headers: { en: "PyYAML", ko: "PyYAML" }
+  jsonl: { en: "JSON Lines", ko: "JSON Lines" }
+  tsv: { en: "TSV", ko: "TSV" }
+  schema: { en: "JSON Schema", ko: "JSON Schema" }
+  llm: { en: "LLM (Claude, Ollama, …)", ko: "LLM (Claude, Ollama 등)" }
+  lean: { en: "Lean 4", ko: "Lean 4" }
+  morph: { en: "kiwipiepy", ko: "kiwipiepy" }
+  rules: { en: "rule-based", ko: "규칙 기반" }
+  people: { en: "human review", ko: "사람 검토" }
+  lawapi: { en: "law.go.kr Open API", ko: "법제처 Open API" }
+  duckdb: { en: "DuckDB", ko: "DuckDB" }
+  duckweb: { en: "DuckDB-WASM", ko: "DuckDB-WASM" }
+  parquet: { en: "Parquet", ko: "Parquet" }
+  server: { en: "FastAPI", ko: "FastAPI" }
+  queue: { en: "SQLite", ko: "SQLite" }
+  live: { en: "WebSocket", ko: "WebSocket" }
+  tui: { en: "Textual", ko: "Textual" }
+  desktop: { en: "Electron", ko: "Electron" }
+  webui: { en: "Svelte", ko: "Svelte" }
+  ts: { en: "TypeScript", ko: "TypeScript" }
+  build: { en: "Vite", ko: "Vite" }
+  js: { en: "JavaScript", ko: "JavaScript" }
+  pages: { en: "Astro", ko: "Astro" }
+  docsite: { en: "MkDocs", ko: "MkDocs" }
+  markdown: { en: "Markdown", ko: "Markdown" }
+  hosting: { en: "static hosting", ko: "정적 호스팅" }
+  classifier: { en: "text classifier", ko: "문장 분류 모델" }
+  torch: { en: "PyTorch", ko: "PyTorch" }
+  finetune: { en: "LoRA", ko: "LoRA" }
+  modelfile: { en: "GGUF", ko: "GGUF" }
+  runtime: { en: "llama.cpp", ko: "llama.cpp" }
 
 tracks:
   - id: trunk
@@ -84,7 +81,7 @@ tracks:
         needs: [graph, prompts]
         name: { en: "Logical form", ko: "논리식" }
         status: doing
-        tech: [batch, py]
+        tech: [llm, py]
         what: { en: "States who must or may do what, and when, as formulas.", ko: "누가 언제 무엇을 해야 하고 할 수 있는지를 식으로 적습니다." }
         why: { en: "Formulas can be compared across laws. Sentences cannot.", ko: "문장과 달리 식은 법령끼리 비교할 수 있습니다." }
       - id: lean-code
@@ -244,7 +241,7 @@ tracks:
         needs: [enumerate]
         name: { en: "Batch recovery and statistics", ko: "배치 결과 회수" }
         status: done
-        tech: [batch, py]
+        tech: [llm, py]
         what: { en: "Fetches paid batch results, maps them to articles and counts them.", ko: "비용을 낸 배치 결과를 내려받아 조문에 맞추고 셉니다." }
         why: { en: "Results are kept instead of being run again.", ko: "다시 돌리지 않고 결과를 보존합니다." }
       - id: prompts
@@ -252,7 +249,7 @@ tracks:
         needs: [clauses, batches]
         name: { en: "Per-law prompts with candidates", ko: "법령별 프롬프트" }
         status: done
-        tech: [batch, py]
+        tech: [llm, py]
         what: { en: "One prompt block per law; the model chooses among the clause candidates.", ko: "법령마다 프롬프트를 묶고 모델이 절 분석 후보 안에서 고르게 합니다." }
         why: { en: "Cheaper runs and fewer words from nowhere.", ko: "비용이 줄고 근거 없는 말이 줄어듭니다." }
       - id: gold
@@ -268,7 +265,7 @@ tracks:
         needs: [prompts, grounding, gold]
         name: { en: "Staged model trials", ko: "단계별 모델 시험" }
         status: doing
-        tech: [llm, compat, localrun, py]
+        tech: [llm, py]
         what: { en: "A small sample first, then larger ones, each passing a quality gate.", ko: "작은 표본부터 시작해 품질 기준을 넘어야 다음으로 갑니다." }
         why: { en: "Stops a weak setup before it costs a full run.", ko: "부족한 설정을 전체 실행 전에 걸러냅니다." }
       - id: reruns
@@ -276,7 +273,7 @@ tracks:
         needs: [quality, ladder, judge]
         name: { en: "Targeted reruns", ko: "필요한 부분 재실행" }
         status: planned
-        tech: [batch, py]
+        tech: [llm, py]
         what: { en: "Sends only the articles that look wrong back to a model.", ko: "이상해 보이는 조문만 다시 모델에 보냅니다." }
         why: { en: "Improves results without paying for the whole corpus again.", ko: "전체를 다시 돌리지 않고 결과를 고칩니다." }
 
