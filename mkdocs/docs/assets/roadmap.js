@@ -1,9 +1,10 @@
-// Highlighting, the detail panel and the filters of the roadmap chart (scripts/roadmap.mjs).
+// Highlighting, the detail panel and the filters of the roadmap chart (scripts/roadmap.mjs), and the
+// technology buttons under it, which light up the cards they name.
 // Without this file the chart and the list under it are still complete.
 
 const root = document.querySelector("[data-gantt]");
 if (root) {
-  const { items, none } = JSON.parse(root.querySelector(".gt-data").textContent);
+  const { items, none, lit: litText } = JSON.parse(root.querySelector(".gt-data").textContent);
   const panel = root.querySelector(".gt-panel");
   const hint = panel.querySelector(".gt-hint");
   const detail = panel.querySelector(".gt-detail");
@@ -98,8 +99,30 @@ if (root) {
   // Keyboard focus leaving the chart falls back to the pinned item; the panel's own links keep it.
   root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget)) show(pinned); });
   detail.querySelector(".gt-close").onclick = () => pin("");
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") pin(""); });
-  scroller.addEventListener("click", (e) => { if (!e.target.closest(".gt-card")) pin(""); });
+
+  // Technology buttons: one lit at a time; pressing it again, Escape or a click on the empty chart clears it.
+  const chips = [...document.querySelectorAll(".gt-chip[data-items]")];
+  const hintText = hint.textContent;
+  let lit = null;
+  const light = (chip) => {
+    lit = chip;
+    const ids = new Set(chip ? chip.dataset.items.split(" ") : []);
+    root.classList.toggle("has-tech", !!chip);
+    for (const c of cards) c.classList.toggle("hit", ids.has(c.dataset.id));
+    for (const p of paths) p.classList.toggle("hit", ids.has(p.dataset.from) && ids.has(p.dataset.to));
+    for (const o of chips) o.setAttribute("aria-pressed", String(o === chip));
+    hint.textContent = chip ? litText.replace("{name}", chip.dataset.name).replace("{n}", ids.size) : hintText;
+    if (!chip) return;
+    // Bring the chart into view only when none of the lit cards can be seen.
+    const head = document.querySelector(".md-header")?.getBoundingClientRect().bottom ?? 0;
+    const hits = cards.filter((c) => ids.has(c.dataset.id));
+    const seen = (c) => { const b = c.getBoundingClientRect(); return b.bottom > head && b.top < window.innerHeight; };
+    if (!hits.some(seen)) hits[0].scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  for (const c of chips) c.onclick = () => { pin(""); light(lit === c ? null : c); };
+
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { pin(""); light(null); } });
+  scroller.addEventListener("click", (e) => { if (!e.target.closest(".gt-card")) { pin(""); light(null); } });
 
   // Filters dim what does not match; the layout never moves.
   const filters = document.querySelector(".gt-filters");

@@ -48,6 +48,67 @@ technologies:
   finetune: { en: "LoRA", ko: "LoRA" }
   modelfile: { en: "GGUF", ko: "GGUF" }
   runtime: { en: "llama.cpp", ko: "llama.cpp" }
+  node: { en: "Node.js", ko: "Node.js" }
+  canvas: { en: "Canvas / SVG", ko: "Canvas / SVG" }
+  pytest: { en: "pytest", ko: "pytest" }
+  vitest: { en: "Vitest", ko: "Vitest" }
+  playwright: { en: "Playwright", ko: "Playwright" }
+
+# Groups of the technology list under the chart; every technology sits in exactly one group.
+# A technology no item lists is shown as common to all work.
+techGroups:
+  - { id: lang, name: { en: "Languages", ko: "언어" }, tech: [py, ts, js, node] }
+  - { id: data, name: { en: "Data formats", ko: "데이터 형식" }, tech: [headers, jsonl, tsv, schema, parquet, markdown] }
+  - { id: analysis, name: { en: "Analysis", ko: "분석" }, tech: [rules, morph, duckdb, duckweb, lawapi] }
+  - { id: models, name: { en: "Language models and ML", ko: "언어모델과 기계 학습" }, tech: [llm, classifier, torch, finetune, modelfile, runtime] }
+  - { id: formal, name: { en: "Formal verification", ko: "형식 검증" }, tech: [lean] }
+  - { id: apps, name: { en: "Apps", ko: "앱" }, tech: [server, queue, live, tui, desktop, webui, build, canvas] }
+  - { id: web, name: { en: "Website and docs", ko: "웹과 문서" }, tech: [pages, docsite, hosting] }
+  - { id: test, name: { en: "Testing", ko: "테스트" }, tech: [pytest, vitest, playwright] }
+  - { id: people, name: { en: "People", ko: "사람" }, tech: [people] }
+
+# Technology that does not exist off the shelf and has to be built here. `items` must exist.
+develop:
+  - id: legalnlp
+    name: { en: "Language analysis for statute text", ko: "법령 문장용 언어 분석" }
+    items: [clauses, grounding, verbs, nlpcompare]
+    what: { en: "General morphological analysers do not handle legal style: long sentences, provisos, cross-applied provisions and citations. Clause splitting, particle roles and citation rules are built on top.", ko: "일반 형태소 분석기는 긴 문장, 단서, 준용, 인용 같은 법령 문체를 따로 다루지 않습니다. 그 위에 절 분리, 조사 역할, 인용 인식 규칙을 만들어 얹습니다." }
+  - id: ir
+    name: { en: "A formula format for provisions", ko: "조문을 식으로 옮기는 형식" }
+    items: [sym, prompts, gold, ladder]
+    what: { en: "There is no standard way to write Korean statutes as formulas. The format, the way a model is held to it, and the measure of a right answer are all made here.", ko: "한국 법령을 논리식으로 적는 표준 형식이 없습니다. 형식을 정하고, 모델이 그 형식대로 쓰게 하고, 맞았는지 재는 기준을 만듭니다." }
+  - id: leanlib
+    name: { en: "Lean foundations for Korean law", ko: "한국 법령용 Lean 기초" }
+    items: [vocab, foundation, contrary, emitter]
+    what: { en: "No Lean library covers norms, sanctions, deeming clauses, provisos and exceptions. How an exception defeats the rule it qualifies also has to be settled.", ko: "규범, 제재, 간주, 단서와 예외를 담는 Lean 라이브러리가 없습니다. 예외가 원칙을 이기는 추론을 어떻게 적을지도 정해야 합니다." }
+  - id: readback
+    name: { en: "Reading Lean back into Korean", ko: "Lean을 우리말로 되읽기" }
+    items: [backtrans, judge, quality]
+    what: { en: "No tool turns Lean into plain Korean and tells whether it says what the article says.", ko: "Lean 코드를 우리말로 되돌리고 원문과 같은 말인지 판정하는 도구가 없습니다." }
+  - id: resolve
+    name: { en: "Judging conflicts and gaps", ko: "충돌과 공백 판정" }
+    items: [conflicts, checks]
+    what: { en: "Finding where formulas clash and applying the ordering rules (higher, special and later law first) automatically.", ko: "식끼리 부딪히는 곳을 찾고 상위법 우선, 특별법 우선, 신법 우선을 자동으로 적용하는 방법입니다." }
+  - id: versions
+    name: { en: "Following provisions across versions", ko: "판본을 넘어 조문 따라가기" }
+    items: [dates, amendments]
+    what: { en: "Tracking the same provision when articles are renumbered or moved, to find references an amendment broke.", ko: "조문 번호가 바뀌거나 조가 옮겨 가도 같은 조문을 따라가 개정으로 끊긴 참조를 찾습니다." }
+  - id: likeness
+    name: { en: "Grouping like provisions", ko: "비슷한 규정 묶기" }
+    items: [compare]
+    what: { en: "Grouping articles that say the same thing in slightly different words, and putting penalties and periods on one scale.", ko: "표현이 조금씩 다른 같은 취지의 조문을 묶고, 형량과 기간을 같은 단위로 맞춥니다." }
+  - id: scale
+    name: { en: "Every law on one screen", ko: "전체 법령을 한 화면에" }
+    items: [mapview, surveyviews, webfull]
+    what: { en: "Drawing thousands of laws and hundreds of thousands of references in the browser, reading only the data a view needs.", ko: "수천 개 법령과 수십만 개 참조를 브라우저에서 그리고, 화면에 필요한 데이터만 나눠 읽습니다." }
+  - id: casework
+    name: { en: "Formalising court decisions", ko: "판례의 형식화" }
+    items: [cases, cases-wide, official-interp]
+    what: { en: "How a decision's application of a provision goes into Lean, and how it ranks against other sources, is not settled yet.", ko: "판결이 조문을 적용한 방식을 Lean에 옮기는 방법과, 다른 근거와의 순위가 아직 정해지지 않았습니다." }
+  - id: smallmodels
+    name: { en: "Small models for statutes", ko: "법령 전용 작은 모델" }
+    items: [mlharness, encoder, models]
+    what: { en: "Training small models for repeated steps, and an evaluation that also counts what they leave out.", ko: "반복 단계를 맡길 작은 모델을 학습하고, 빠뜨린 것까지 재는 평가 방법을 만듭니다." }
 
 tracks:
   - id: trunk
@@ -438,7 +499,7 @@ tracks:
         needs: [lawmap, views]
         name: { en: "Law map", ko: "법령 지도" }
         status: planned
-        tech: [webui, ts]
+        tech: [webui, ts, canvas]
         what: { en: "Every law on one screen in nested boxes by field and ministry, with reference lines drawn over them and laws with review candidates marked. The desktop app also compares two runs.", ko: "모든 법령을 분야와 부처별 상자에 담아 한 화면에 놓고, 그 위에 참조선을 그리며, 검토 후보가 있는 법령을 표시합니다. 데스크톱 앱에서는 두 실행 결과를 비교합니다." }
         why: { en: "The whole structure at a glance, and a way into any law.", ko: "전체 구조를 한눈에 보고, 어느 법령으로든 들어갈 수 있습니다." }
       - id: surveyviews
@@ -446,7 +507,7 @@ tracks:
         needs: [mapview, network, drafting, delegation, compare]
         name: { en: "Survey charts", ko: "조사 결과 차트" }
         status: planned
-        tech: [webui, ts]
+        tech: [webui, ts, canvas]
         what: { en: "Colours the law map by any measure, and adds a ministry-by-ministry citation matrix, the flow of delegation down to local rules, and the network around one law.", ko: "법령 지도를 원하는 지표로 칠하고, 부처 간 인용 행렬, 법률에서 조례까지 이어지는 위임 흐름, 한 법령 주변의 연결망을 그립니다." }
         why: { en: "Patterns across thousands of laws are easier to see than to read.", ko: "수천 개 법령에 걸친 흐름은 읽기보다 보기가 쉽습니다." }
       - id: webfull

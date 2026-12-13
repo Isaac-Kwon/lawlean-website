@@ -64,6 +64,12 @@
 .gt-edges path.up { stroke: var(--gt-up); stroke-width: 2; }
 .gt-edges path.down { stroke: var(--gt-down); stroke-width: 2; }
 
+/* lit by a technology button; an item's own focus is drawn over it */
+.md-typeset .has-tech a.gt-card:not(.hit) { opacity: .25; }
+.has-tech .gt-edges path:not(.hit) { opacity: .12; }
+.md-typeset .has-tech a.gt-card.hit { outline: 3px solid var(--gt-link); outline-offset: 1px; opacity: 1; }
+.has-tech .gt-edges path.hit { stroke: var(--gt-link); stroke-width: 1.5; opacity: 1; }
+
 /* detail panel: stays at the bottom of the window while the chart is in view */
 .gt-panel { position: sticky; bottom: 0; z-index: 3; background: var(--gt-paper); border-top: 1px solid var(--gt-ink); padding: 6px 0 8px; font-size: 12.5px; line-height: 1.5; }
 .gt-hint { color: var(--gt-soft); }
@@ -75,6 +81,25 @@
 .md-typeset .gt-detail dt.gt-up { border-left-color: var(--gt-up); }
 .md-typeset .gt-detail dt.gt-down { border-left-color: var(--gt-down); }
 .gt-link { font: inherit; color: var(--gt-link); background: none; border: 0; padding: 0; margin-right: 10px; text-align: left; text-decoration: underline; cursor: pointer; }
+
+/* technology list and technology still to build, right under the chart */
+.gt-techs, .gt-dev { padding-top: 32px; }
+.md-typeset .gt-techs h2, .md-typeset .gt-dev h2 { margin: 0 0 4px; font-size: 20px; }
+.gt-note { font-size: 13px; color: var(--gt-soft); margin-bottom: 10px !important; }
+.gt-techs dl { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0 18px; border-top: 1px solid var(--gt-rule-strong); }
+.md-typeset .gt-techs dt { margin: 0; padding: 7px 0; font-weight: 700; font-size: 14px; border-bottom: 1px solid var(--gt-rule); }
+.md-typeset .gt-techs dd { margin: 0; padding: 5px 0; display: flex; flex-wrap: wrap; gap: 4px 6px; border-bottom: 1px solid var(--gt-rule); }
+.gt-chip { font: inherit; font-size: 13px; line-height: 1.5; color: var(--gt-ink); background: var(--gt-paper); border: 1px solid var(--gt-rule-strong); padding: 1px 8px; cursor: pointer; text-align: left; }
+.gt-chip > span { color: var(--gt-soft); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+button.gt-chip:hover { border-color: var(--gt-ink); }
+.gt-chip.planned { border-style: dashed; color: var(--gt-soft); }
+.gt-chip.common { cursor: default; border-color: var(--gt-rule); }
+.gt-chip[aria-pressed="true"] { background: var(--gt-ink); border-color: var(--gt-ink); border-style: solid; color: var(--gt-paper); }
+.gt-chip[aria-pressed="true"] > span { color: inherit; }
+.md-typeset .gt-dev ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gt-rule-strong); }
+.md-typeset .gt-dev li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 2px 18px; align-items: baseline; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--gt-rule); font-size: 14px; }
+.gt-dev .gt-chip { font-weight: 700; font-size: 14px; justify-self: start; }
+.gt-dev small { display: block; color: var(--gt-soft); }
 
 .gt-list { padding: 40px 0 32px; }
 .md-typeset .gt-list h2 { margin: 0 0 16px; font-size: 20px; }
@@ -92,5 +117,7 @@
   .gt-close { justify-self: start; }
   .md-typeset .gt-list ul li { grid-template-columns: minmax(0, 1fr) auto; }
   .gt-list li > div { grid-column: 1 / -1; }
+  .gt-techs dl, .md-typeset .gt-dev li { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .gt-techs dt { border-bottom: 0; padding-bottom: 0; }
 }
 @media print { .gt-panel, .gt-filters { display: none; } }
