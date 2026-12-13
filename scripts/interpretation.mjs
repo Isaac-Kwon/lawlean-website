@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Element-by-element comparison of 개인정보 보호법 제15조 ①②③ with its hand-written Lean.
 //
 // Data: src/data/interpretation.yaml. Lean: the copy in mkdocs/snippets (npm run sync:snippets).

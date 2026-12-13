@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
 // Renders the social preview (Open Graph) images, 1200x630.
 //
 //   node scripts/og-images.mjs            TUI: choose images, render

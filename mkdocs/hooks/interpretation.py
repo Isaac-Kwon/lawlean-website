@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Fill the Article 15 markers with the comparison, glossary and Lean excerpts.
 
 Markers in a page (each on its own line, blank lines around):

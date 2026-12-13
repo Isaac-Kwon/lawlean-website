@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 /* Roadmap (scripts/roadmap.mjs, roadmap.js): compact page head, Gantt-like chart, detail panel and the list
    behind it. Colours are mkdocs-material roles, so both schemes follow the theme. */
 .gt-page {

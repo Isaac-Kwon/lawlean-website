@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Article dependency strips on the analysis page: hover or tap a square to see what the article relies on.
 (function () {
   var T = {

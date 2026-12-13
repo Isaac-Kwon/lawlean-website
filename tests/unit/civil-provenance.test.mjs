@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The copied decision table is exactly what the named run produced: sha256 and size of each file match PROVENANCE.json.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

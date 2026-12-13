@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Copy the reference data of one statute from a lawlean-data checkout into src/data/viewer-pipa.json.
 // Usage: npm run sync:viewer -- ../lawlean-data
 // lawlean-data holds analysis only (unit ids, references, term names), never statute text.

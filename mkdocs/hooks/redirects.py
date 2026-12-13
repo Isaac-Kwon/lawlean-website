@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Write redirect stubs for docs pages that moved from / to /docs/ (2026-12-10).
 
 Old links such as /lawlean/pipeline/graph/ and /lawlean/ko/lean/ keep working.

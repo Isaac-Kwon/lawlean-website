@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Fill the `<!-- roadmap -->` marker with the chart and list built from src/data/roadmap.yaml.
 
 The HTML comes from scripts/roadmap.mjs, which also checks the data and stops the build when it is broken.

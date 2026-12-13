@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Copy the files the docs include (`--8<-- "path"`) from a lawlean checkout.
 // Usage: npm run sync:snippets -- [path to lawlean] [git ref]
 import { execFileSync } from "node:child_process";

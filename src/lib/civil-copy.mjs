@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Page text of the self-check, English and Korean. Explanations of the interpretive choices follow
 // lean/Lawlean/Civil/README.md of lawlean, written in plain words. Question and answer texts are not here:
 // they come from facts.json.

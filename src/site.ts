@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 export type Lang = "en" | "ko";
 
 export const REPO_URL = "https://github.com/Isaac-Kwon/lawlean";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build the mkdocs site (landing, analysis, docs) and add it to the Astro
 // output in dist/. Run after `astro build`, which writes only the extra pages.
 import { spawnSync } from "node:child_process";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Writes the screenshots in tests/e2e/screenshots/ (desktop and mobile, light and dark) from a finished walk.
 import { mkdirSync } from "node:fs";
 import { test } from "@playwright/test";

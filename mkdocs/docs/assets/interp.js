@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Article 15 comparison: statute on the left, Lean on the right. The statute scrolls with the page; the Lean
 // stays on screen and follows the unit being read. Pointing at, tapping or focusing a part of
 // one side shows where it is on the other: the element lights up, that side scrolls to it and lines join

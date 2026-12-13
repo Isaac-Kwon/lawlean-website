@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // The self-check page: questions from facts.json, the answer from table.json, the reasons from articles.json.
 // All legal content is data. This file builds the interface and calls the walker and the date module.
 import table from "../data/civil-minor/table.json";

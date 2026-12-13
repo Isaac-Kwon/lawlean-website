@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Walks the exported decision table of the minors' acts model (src/data/civil-minor/).
 // It holds no legal logic: a question is asked when the relevance condition that facts.json gives is true, and
 // the answers select one row of table.json. Nothing here decides an outcome.
