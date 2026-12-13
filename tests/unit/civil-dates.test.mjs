@@ -1,14 +1,16 @@
 // The date module is the only computation of the self-check page: dates -> answers of facts.json.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  HELPERS, actAfterRatifiable, addYears, adultAtAct, dayNumber, ratifiedAfterCauseEnded, revocationTiming,
-  tenYearsPassed, threeYearsPassed, todayIso,
+  addYears, dayNumber, derive, helperFor, todayIso,
 } from "../../src/lib/civil-dates.mjs";
 
 const facts = JSON.parse(readFileSync(fileURLToPath(new URL("../../src/data/civil-minor/facts.json", import.meta.url)), "utf8"));
+const fact = (id) => facts.facts.find((x) => x.id === id);
+const run = (id, from, to) => helperFor(fact(id)).compute({ ...Object.fromEntries(helperFor(fact(id)).inputs.map((i) => [i.key, ""])), ...pick(id, from, to) });
+function pick(id, from, to) { const [a, b] = helperFor(fact(id)).inputs; return { [a.key]: from, [b.key]: to }; }
 
 test("dayNumber accepts real days only", () => {
   assert.equal(dayNumber("1970-01-02"), 1);
@@ -25,42 +27,64 @@ test("addYears keeps the calendar day; 29 February falls back to 28 February", (
   assert.equal(addYears("nope", 3), null);
 });
 
-test("adultAtAct: 19 years by calendar anniversary, undecided within one day", () => {
-  assert.equal(adultAtAct("2000-05-17", "2019-05-19"), 1);
-  assert.equal(adultAtAct("2000-05-17", "2025-01-01"), 1);
-  assert.equal(adultAtAct("2000-05-17", "2019-05-15"), 0);
-  assert.equal(adultAtAct("2000-05-17", "2010-01-01"), 0);
-  for (const d of ["2019-05-16", "2019-05-17", "2019-05-18"]) assert.equal(adultAtAct("2000-05-17", d), null, d);
-  assert.equal(adultAtAct("", "2019-05-17"), null);
-  assert.equal(adultAtAct("2000-02-30", "2025-01-01"), null);
+test("ageAtDate: the threshold age is reached on the anniversary of the birth date, exactly", () => {
+  const n = fact("adultAtAct").derivation.years;
+  const birth = "2000-05-17", year = 2000 + n;
+  assert.equal(run("adultAtAct", birth, `${year}-05-16`), 0);
+  assert.equal(run("adultAtAct", birth, `${year}-05-17`), 1);
+  assert.equal(run("adultAtAct", birth, `${year}-05-18`), 1);
+  assert.equal(run("adultAtAct", birth, "2025-01-01") , year <= 2025 ? 1 : 0);
+  assert.equal(run("adultAtAct", birth, "2010-01-01"), 0);
+  assert.equal(run("adultAtAct", "", "2025-01-01"), null);
+  assert.equal(run("adultAtAct", "2000-02-30", "2025-01-01"), null);
+  // 29 February birth: the anniversary falls on 28 February in a year without one
+  assert.equal(run("adultAtAct", "2004-02-29", `${2004 + n}-02-28`), 1);
 });
 
-test("threeYearsPassed and tenYearsPassed", () => {
-  assert.equal(threeYearsPassed("2020-03-10", "2023-03-13"), 1);
-  assert.equal(threeYearsPassed("2020-03-10", "2023-03-07"), 0);
-  assert.equal(threeYearsPassed("2020-03-10", "2023-03-10"), null);
-  assert.equal(threeYearsPassed("2020-03-10", "2021-01-01"), 0);
-  assert.equal(tenYearsPassed("2010-06-01", "2020-06-03"), 1);
-  assert.equal(tenYearsPassed("2010-06-01", "2020-05-29"), 0);
-  assert.equal(tenYearsPassed("2010-06-01", "2020-06-02"), null);
-  assert.equal(tenYearsPassed("2010-06-01", ""), null);
+test("yearsSinceEvent: clear days decide, a day within one day of the anniversary is left to the reader", () => {
+  for (const [id, from] of [["threeYearsPassed", "2000-03-10"], ["tenYearsPassed", "2000-03-10"]]) {
+    const y = 2000 + fact(id).derivation.years;
+    assert.equal(run(id, from, `${y}-03-13`), 1, id);
+    assert.equal(run(id, from, `${y}-03-07`), 0, id);
+    for (const d of ["09", "10", "11"]) assert.equal(run(id, from, `${y}-03-${d}`), null, `${id} ${d}`);
+    assert.equal(run(id, from, "2001-01-01"), 0, id);
+    assert.equal(run(id, from, ""), null, id);
+  }
 });
 
-test("revocationTiming: 1 before the act, 2 after, undecided on the same day", () => {
-  assert.equal(revocationTiming("2024-05-10", "2024-05-09"), 1);
-  assert.equal(revocationTiming("2024-05-10", "2023-01-01"), 1);
-  assert.equal(revocationTiming("2024-05-10", "2024-05-11"), 2);
-  assert.equal(revocationTiming("2024-05-10", "2024-05-10"), null);
-  assert.equal(revocationTiming("2024-05-10", "x"), null);
+test("dateOrder with before/after answers: the day of the act counts as before (spec boundary)", () => {
+  for (const id of ["consentRevoked", "disposalRevoked"]) {
+    assert.equal(run(id, "2024-05-09", "2024-05-10"), 1, id);
+    assert.equal(run(id, "2024-05-10", "2024-05-10"), 1, `${id} same day`);
+    assert.equal(run(id, "2024-05-11", "2024-05-10"), 2, id);
+    assert.equal(run(id, "x", "2024-05-10"), null, id);
+  }
 });
 
-test("ratifiedAfterCauseEnded and actAfterRatifiable", () => {
-  assert.equal(ratifiedAfterCauseEnded("2024-05-11", "2024-05-10"), 1);
-  assert.equal(ratifiedAfterCauseEnded("2024-05-09", "2024-05-10"), 0);
-  assert.equal(ratifiedAfterCauseEnded("2024-05-10", "2024-05-10"), null);
-  assert.equal(actAfterRatifiable("2024-05-11", "2024-05-10"), 1);
-  assert.equal(actAfterRatifiable("2024-05-09", "2024-05-10"), 0);
-  assert.equal(actAfterRatifiable("2024-05-10", "2024-05-10"), null);
+test("dateOrder with yes/no answers: the first day counts (spec boundary)", () => {
+  for (const id of ["businessRevokedBeforeAct", "marriedAtAct", "ratifiedAfterCapacity", "statutoryActAfterRatifiable"]) {
+    assert.equal(run(id, "2024-05-09", "2024-05-10"), 1, id);
+    assert.equal(run(id, "2024-05-10", "2024-05-10"), 1, `${id} same day`);
+    assert.equal(run(id, "2024-05-11", "2024-05-10"), 0, id);
+    assert.equal(run(id, "", "2024-05-10"), null, id);
+  }
+});
+
+test("derive rejects an unknown kind", () => {
+  assert.throws(() => derive({ kind: "nope" }, {}), /unknown derivation kind/);
+});
+
+test("every fact with a derivation spec has a helper that shows its articles and boundary rule", () => {
+  const withSpec = facts.facts.filter((f) => f.derivation);
+  assert.equal(withSpec.length, 9);
+  for (const f of withSpec) {
+    const h = helperFor(f);
+    assert.ok(h, f.id);
+    assert.deepEqual(h.articles, f.derivation.articles);
+    assert.equal(h.boundary, f.derivation.boundary);
+    for (const i of h.inputs) assert.ok(i.en && i.ko && i.key, `${f.id} input`);
+  }
+  assert.equal(helperFor(facts.facts.find((f) => !f.derivation)), null);
 });
 
 test("todayIso pads month and day", () => {
@@ -69,13 +93,29 @@ test("todayIso pads month and day", () => {
 });
 
 test("every helper answers a question of facts.json with one of its answer values", () => {
-  const sample = { birth: "2000-01-01", act: "2019-06-01", revoked: "2019-05-01", ratified: "2020-01-01", ended: "2019-01-01",
-    event: "2020-01-01", ratifiable: "2019-01-01", checked: "2030-01-01" };
-  for (const [id, h] of Object.entries(HELPERS)) {
-    const f = facts.facts.find((x) => x.id === id);
-    assert.ok(f, id);
-    for (const i of h.inputs) assert.ok(i.en && i.ko && i.key, `${id} input`);
-    const v = h.compute(sample);
-    assert.ok(f.answers.some((a) => a.value === v), `${id} -> ${v}`);
+  for (const f of facts.facts.filter((x) => x.derivation)) {
+    const h = helperFor(f);
+    for (const [from, to] of [["2000-01-01", "2030-01-01"], ["2030-01-01", "2000-01-01"]]) {
+      const v = h.compute(Object.fromEntries(h.inputs.map((i, k) => [i.key, k ? to : from])));
+      assert.ok(f.answers.some((a) => a.value === v), `${f.id} -> ${v}`);
+    }
   }
+});
+
+test("no legal number is written in the civil code of src/lib (they come from the derivation specs)", () => {
+  const dir = fileURLToPath(new URL("../../src/lib/", import.meta.url));
+  const files = readdirSync(dir).filter((n) => n.startsWith("civil-") && n.endsWith(".mjs"));
+  assert.ok(files.includes("civil-dates.mjs"));
+  const numbers = /(?<![\w.\[-])(19|3|10)(?![\w.\]])/;
+  const words = /\b(three|ten|nineteen)\b/i;
+  const ko = /(19|3|10)\s*(세|년)/;
+  for (const n of files) {
+    const code = readFileSync(dir + n, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    for (const [i, line] of code.split("\n").entries()) {
+      assert.ok(!numbers.test(line) && !words.test(line) && !ko.test(line), `${n}:${i + 1} has a threshold literal: ${line.trim()}`);
+    }
+  }
+  // the guard itself catches a literal
+  assert.ok(numbers.test("const age = 19;") && numbers.test("addYears(x, 3)") && numbers.test("years: 10,"));
+  assert.ok(!numbers.test("const x = 1970; 86400000; 2019;"));
 });

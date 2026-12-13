@@ -1,10 +1,10 @@
 // Dates -> the yes/no answers that facts.json asks for. This is the only computation the self-check page does.
 // It is calendar arithmetic and nothing else: no rule of 민법 is applied here.
 //
-// Every function takes ISO dates ("YYYY-MM-DD") and returns an answer value of the question (0, 1 or 2) or
+// Dates are ISO strings ("YYYY-MM-DD"); an answer is a value of the question (0, 1 or 2) or
 // null when the dates do not settle it: a date that is not a real calendar day, a missing date, or a date
-// within one day of the boundary (how the first and last day are counted is then left to the reader, who
-// answers by hand). Counting is by calendar anniversaries.
+// within one day of an anniversary where the spec leaves the end day open (the reader then answers by hand).
+// No legal number is written in this file: they all come from the `derivation` specs of facts.json.
 
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -31,105 +31,80 @@ export function addYears(iso, years) {
   return Math.round(t / 86400000);
 }
 
-/** 1 if `to` is clearly at or after the anniversary of `from`, 0 if clearly before, null within one day of it. */
-function yearsReached(from, to, years) {
-  const a = addYears(from, years);
-  const b = dayNumber(to);
-  if (a === null || b === null) return null;
-  if (b - a >= 2) return 1;
-  if (b - a <= -2) return 0;
-  return null;
-}
-
-/** 제4조 question: was the person 19 or older on the day of the act? (1 yes, 0 no) */
-export const adultAtAct = (birth, act) => yearsReached(birth, act, 19);
-
-/** 제146조 question: have 3 years passed since the day ratification became possible, on the checked day? */
-export const threeYearsPassed = (ratifiable, checked) => yearsReached(ratifiable, checked, 3);
-
-/** 제146조 question: have 10 years passed since the day of the act, on the checked day? */
-export const tenYearsPassed = (act, checked) => yearsReached(act, checked, 10);
-
-/** Which date came first? -1, 1, or null when equal or not both valid. */
-function order(a, b) {
+/** Which date came first? -1, 1, or 0 when equal; null when not both valid. */
+function compare(a, b) {
   const x = dayNumber(a), y = dayNumber(b);
-  if (x === null || y === null || x === y) return null;
-  return x < y ? -1 : 1;
+  if (x === null || y === null) return null;
+  return x < y ? -1 : x > y ? 1 : 0;
 }
 
-/** 제7조 question about a revocation: 1 = before the act, 2 = after the act, null on the same day. */
-export function revocationTiming(act, revoked) {
-  const o = order(revoked, act);
-  return o === null ? null : o < 0 ? 1 : 2;
-}
-
-/** 제144조제1항 question: was the ratification made after the cause ended? (1 yes, 0 no) */
-export function ratifiedAfterCauseEnded(ratified, causeEnded) {
-  const o = order(causeEnded, ratified);
-  return o === null ? null : o < 0 ? 1 : 0;
-}
-
-/** 제145조 question: did the listed act take place after ratification became possible? (1 yes, 0 no) */
-export function actAfterRatifiable(actDate, ratifiable) {
-  const o = order(ratifiable, actDate);
-  return o === null ? null : o < 0 ? 1 : 0;
-}
-
-/**
- * Date helpers, by the fact (question id) they answer. Each lists its date inputs; `today` marks an input
- * that starts as today's date; `compute` takes the input values by key.
- */
-export const HELPERS = {
-  adultAtAct: {
-    inputs: [
-      { key: "birth", en: "Date of birth", ko: "태어난 날" },
-      { key: "act", en: "Day of the act", ko: "행위를 한 날" },
-    ],
-    compute: (v) => adultAtAct(v.birth, v.act),
+// The calendar arithmetic of each derivation kind (facts.json, `derivation`). The numbers (`years`), the events
+// compared and the counting rule come from the spec; this file only turns them into day comparisons.
+//  - ageAtDate: the threshold age is reached on the anniversary of the birth date (the spec's rule), so the
+//    answer is exact from that day on.
+//  - dateOrder: `from` counts as not after `to` when the two days are equal (the spec's rule for the same day).
+//  - yearsSinceEvent: the spec counts the period from the day after the event and ends it at the end of the
+//    corresponding day of the last year, with a day before. Two ways to read the end day exist, so a day within
+//    one day of the anniversary is left to the reader.
+const KINDS = {
+  ageAtDate(spec, v) {
+    const reached = addYears(v.from, spec.years), at = dayNumber(v.to);
+    if (reached === null || at === null) return null;
+    return at >= reached ? 1 : 0;
   },
-  consentRevoked: {
-    inputs: [
-      { key: "act", en: "Day of the act", ko: "행위를 한 날" },
-      { key: "revoked", en: "Day the consent was revoked", ko: "동의를 취소한 날" },
-    ],
-    compute: (v) => revocationTiming(v.act, v.revoked),
+  yearsSinceEvent(spec, v) {
+    const a = addYears(v.from, spec.years), b = dayNumber(v.to);
+    if (a === null || b === null) return null;
+    if (b - a >= 2) return 1;
+    if (b - a <= -2) return 0;
+    return null;
   },
-  disposalRevoked: {
-    inputs: [
-      { key: "act", en: "Day of the act", ko: "행위를 한 날" },
-      { key: "revoked", en: "Day the permission was revoked", ko: "허락을 취소한 날" },
-    ],
-    compute: (v) => revocationTiming(v.act, v.revoked),
-  },
-  ratifiedAfterCapacity: {
-    inputs: [
-      { key: "ratified", en: "Day of the ratification", ko: "추인한 날" },
-      { key: "ended", en: "Day the cause ended (19th birthday or marriage)", ko: "취소의 원인이 없어진 날 (19세가 된 날 또는 혼인한 날)" },
-    ],
-    compute: (v) => ratifiedAfterCauseEnded(v.ratified, v.ended),
-  },
-  statutoryActAfterRatifiable: {
-    inputs: [
-      { key: "event", en: "Day it happened", ko: "그 일이 있었던 날" },
-      { key: "ratifiable", en: "Day ratification became possible", ko: "추인할 수 있게 된 날" },
-    ],
-    compute: (v) => actAfterRatifiable(v.event, v.ratifiable),
-  },
-  threeYearsPassed: {
-    inputs: [
-      { key: "ratifiable", en: "Day ratification became possible", ko: "추인할 수 있게 된 날" },
-      { key: "checked", en: "Day to check", ko: "확인할 날", today: true },
-    ],
-    compute: (v) => threeYearsPassed(v.ratifiable, v.checked),
-  },
-  tenYearsPassed: {
-    inputs: [
-      { key: "act", en: "Day of the act", ko: "행위를 한 날" },
-      { key: "checked", en: "Day to check", ko: "확인할 날", today: true },
-    ],
-    compute: (v) => tenYearsPassed(v.act, v.checked),
+  dateOrder(spec, v, answers) {
+    const o = compare(v.from, v.to);
+    if (o === null) return null;
+    const notAfter = o <= 0;
+    // a question with an "after" answer (2) is a before/after question: 1 before (or the same day), 2 after
+    return answers.some((a) => a.value === 2) ? (notAfter ? 1 : 2) : notAfter ? 1 : 0;
   },
 };
+
+/** Answer value for the dates `values` ({from, to}, ISO strings) under a derivation spec, or null when unsettled. */
+export function derive(spec, values, answers = []) {
+  const kind = KINDS[spec.kind];
+  if (!kind) throw new Error(`unknown derivation kind: ${spec.kind}`);
+  return kind(spec, values, answers);
+}
+
+// The events a spec compares: the input key, the label, and whether the input starts as today's date.
+const EVENTS = {
+  birthDate: { key: "birth", en: "Date of birth", ko: "태어난 날" },
+  actDate: { key: "act", en: "Day of the act", ko: "행위를 한 날" },
+  marriageDate: { key: "marriage", en: "Day of the marriage", ko: "혼인한 날" },
+  revocationDate: { key: "revoked", en: "Day the consent or permission was revoked", ko: "동의나 허락을 취소한 날" },
+  capacityRegained: {
+    key: "capacity", en: "Day capacity was regained (coming of age or marriage)", ko: "행위능력을 갖게 된 날 (성년이 된 날 또는 혼인한 날)",
+  },
+  ratificationDate: { key: "ratified", en: "Day of the ratification", ko: "추인한 날" },
+  listedActDate: { key: "event", en: "Day it happened", ko: "그 일이 있었던 날" },
+  rescissionDateOrToday: { key: "checked", en: "Day to check (today unless you change it)", ko: "확인할 날 (바꾸지 않으면 오늘)", today: true },
+};
+
+/**
+ * The date helper of a question, or null if its fact has no derivation spec. `inputs` are the two dates
+ * (spec.from, spec.to), `compute` takes them by key, `articles` and `boundary` come from the spec.
+ */
+export function helperFor(fact) {
+  const spec = fact.derivation;
+  if (!spec) return null;
+  const from = EVENTS[spec.from], to = EVENTS[spec.to];
+  if (!from || !to) throw new Error(`${fact.id}: unknown event in derivation: ${spec.from} / ${spec.to}`);
+  return {
+    inputs: [from, to],
+    articles: spec.articles ?? [],
+    boundary: spec.boundary ?? "",
+    compute: (v) => derive(spec, { from: v[from.key], to: v[to.key] }, fact.answers),
+  };
+}
 
 /** Today as an ISO date in the reader's own calendar. */
 export function todayIso(now = new Date()) {

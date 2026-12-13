@@ -4,7 +4,7 @@ import table from "../data/civil-minor/table.json";
 import facts from "../data/civil-minor/facts.json";
 import articlesFile from "../data/civil-minor/articles.json";
 import { buildIndex, lookup, traceArticles, walk } from "./civil-walk.mjs";
-import { HELPERS, todayIso } from "./civil-dates.mjs";
+import { helperFor, todayIso } from "./civil-dates.mjs";
 import { CHOICE_RULES, COPY } from "./civil-copy.mjs";
 
 const index = buildIndex(table);
@@ -55,7 +55,7 @@ export function mount(root, lang) {
       h("legend", {}, h("span", { class: "ck-art", lang: "ko" }, f.article), h("span", { class: "ck-qtext" }, L(f))),
       h("div", { class: "ck-answers" }, radios),
     ];
-    const helper = HELPERS[f.id];
+    const helper = helperFor(f);
     if (helper) kids.push(dateHelper(f, helper));
     return h("fieldset", { class: "ck-q", "data-fact": f.id }, kids);
   }
@@ -90,7 +90,10 @@ export function mount(root, lang) {
     });
     const d = h("details", { class: "ck-dates" },
       h("summary", {}, t.dates), h("p", { class: "ck-small" }, t.datesNote),
-      h("div", { class: "ck-date-row" }, fields), out, use);
+      h("div", { class: "ck-date-row" }, fields), out, use,
+      h("p", { class: "ck-small ck-basis" }, t.countedBy, " ",
+        h("span", { lang: "ko" }, helper.articles.join(", ")), ". ",
+        h("span", { lang: "en" }, helper.boundary)));
     refresh();
     return d;
   }
@@ -150,7 +153,7 @@ export function mount(root, lang) {
       return h("li", { class: `ck-choice${mattered ? " ck-mattered" : ""}`, "data-choice": p.id },
         h("b", {}, c.title, " ", h("span", { class: "ck-art", lang: "ko" }, p.article)),
         mattered ? h("span", { class: "ck-tag" }, t.choiceMattered) : null,
-        h("p", {}, c.text));
+        h("p", {}, c.text.replace(/\{years:(\w+)\}/g, (_, id) => String(facts.facts.find((x) => x.id === id).derivation.years))));
     });
     result.replaceChildren(
       h("h2", { class: "ck-h2", id: "ck-result-title" }, t.resultTitle),

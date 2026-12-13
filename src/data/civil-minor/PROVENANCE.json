@@ -1,9 +1,9 @@
 {
   "schema": "lawlean.website.civil-minor-provenance/v1",
-  "run_id": "20261213-135600-tool_lean_civil_minor_table-bf43",
+  "run_id": "20261213-140958-tool_lean_civil_minor_table-42a4",
   "stage": "tool_lean_civil_minor_table",
-  "created_at": "2026-12-13T13:56:00+01:00",
-  "lawlean_commit": "8db507124c11529672ac66b25b55213b897a2387",
+  "created_at": "2026-12-13T14:09:58+01:00",
+  "lawlean_commit": "be7079c3a75f8167d6c624c8ed9acdf8e41f6fba",
   "lawlean_dirty": false,
   "corpus": {
     "name": "legalize-kr",
@@ -15,15 +15,15 @@
   "model_sources": [
     {
       "file": "lean/Lawlean/Civil/Minor.lean",
-      "sha256": "5e4c93488af1b780ff6ea6c45fc7c058061279336772304199fb7252f5e14002"
+      "sha256": "2e2eb29b37ff3cf8615292cbcd7834bba12654f5108c9580fd24351249b49e83"
     },
     {
       "file": "lean/Lawlean/Civil/MinorFacts.lean",
-      "sha256": "19291b415624187a228f9850526c086d9089ede6e6f5c5cdf8fd180ac1f1ebce"
+      "sha256": "f32c0607d816edd7e4c54b932a72534c2c0b1efc57db26551e9618e05c743ed8"
     },
     {
       "file": "lean/Lawlean/Civil/MinorTable.lean",
-      "sha256": "6ec9095ce2df83dae304512f21d41b0b6adc15b376485c62dc69f2d6babf77ca"
+      "sha256": "b3a66f2a234a4c1b988a29c1d81c891e798dba09fbd6cdb591265ac3fc2337dd"
     }
   ],
   "files": {
@@ -32,8 +32,8 @@
       "bytes": 358916
     },
     "facts.json": {
-      "sha256": "957f2b7b93188cb99709f75109f4024dc48a3b07d98e9144f067ae0524bd2ca5",
-      "bytes": 28977
+      "sha256": "68616f938bca77357ec7c8325d30b84c4d77e4d115d7ac7a2a8dbc3278799168",
+      "bytes": 32226
     },
     "articles.json": {
       "sha256": "cedc90444e9cf4f5d2b2cff6587e0a5780bcc1a585bc839cfde738be61e04723",
