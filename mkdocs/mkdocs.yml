@@ -41,6 +41,7 @@ hooks:
   - hooks/interpretation.py
   - hooks/roadmap.py
   - hooks/scroll_tables.py
+  - hooks/cache_bust.py
 
 extra_css:
   - assets/extra.css
