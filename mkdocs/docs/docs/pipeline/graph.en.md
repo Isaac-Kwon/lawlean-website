@@ -41,35 +41,37 @@ description: "Stage 2: the graph of references, delegations, mutatis mutandis ap
 - `law_order.json`: groups laws into strongly connected components (SCC) by cross-references and parent relations, then sorts them dependencies-first.
 - `article_order/{uid}.json`: the same computation on article-to-article refs inside one law. Defined-term dependencies are excluded because the vocabulary layer handles them first.
 
-!!! warning "A cycle of 2,290 laws"
-    The law graph has 20 cycles, the largest of which contains **2,290 laws**. That means there is no Lean import DAG at the level of laws, which is why we use the two-layer design (vocabulary / norms) described in [Lean design](../lean/index.md#two-layer). At finer granularity the cycles are small: see [Cycles by granularity](#cycles).
+!!! warning "A cycle of 2,295 laws"
+    The law graph has 20 cycles, the largest of which contains **2,295 laws**. That means there is no Lean import DAG at the level of laws, which is why we use the two-layer design (vocabulary / norms) described in [Lean design](../lean/index.md#two-layer). At finer granularity the cycles are small: see [Cycles by granularity](#cycles).
 
 ## Cycles by granularity (`03f_unit_cycles.py`) {#cycles}
 
-The 2,290-law cycle mostly comes from collapsing provisions into laws: it appears as soon as *some* article of A cites *some* article of B and back. `scripts/03f_unit_cycles.py --out out` looks at three finer graphs (full corpus, current versions):
+The 2,295-law cycle mostly comes from collapsing provisions into laws: it appears as soon as *some* article of A cites *some* article of B and back. `scripts/03f_unit_cycles.py --out out` looks at three finer graphs (full corpus, current versions):
 
 | Graph | Cyclic SCCs | Largest | Note |
 |---|---:|---|---|
-| law | 20 | 2,290 laws | any article of A cites any article of B and back |
-| article (조) | 1,637 | 6,536 articles / 619 laws | 7.4% of articles sit in some cycle |
-| unit (항·호·목) | 985 | 15 units | real provision-to-provision cycles are small |
+| law | 20 | 2,295 laws | any article of A cites any article of B and back |
+| article (조) | 1,626 | 6,514 articles / 621 laws | 7.3% of articles sit in some cycle |
+| unit (항·호·목) | 952 | 15 units | real provision-to-provision cycles are small |
 | term definitions | 61 | 8 articles, never across laws | what Lean actually has to order |
 
 Self-loops (an article citing itself) are not counted. Output: `analysis/unit_cycles.json`, `unit_cycles.md`, `article_cycles.csv`. What this means for Lean is in [Lean design](../lean/index.md#two-layer).
 
 ## Current quality (full corpus)
 
+Graph run of 2026-12-12 on the corpus pinned 2026-12-09. A decree that quotes its parent's delegation wording no longer counts as a delegation (25,191 such phrases are kept apart).
+
 | Item | Count |
 |---|---:|
-| References resolved to a law | 763,016 (97.7%) |
-| Law not resolved | 18,248 |
-| Law resolved but target unit missing | 12,035 (1.5%) |
-| Delegation edges | 109,669 |
-| *Mutatis mutandis* edges | 13,138 |
-| Annex/form edges | 48,622 |
-| Defined terms (main / abbr / delegation_fill) | 14,903 / 58,453 / 19,919 |
-| Defined-term uses | 588,108 |
-| Distinct unresolved law titles | 741 |
+| References resolved to a law | 782,108 (99.4%) |
+| Law not resolved | 5,097 |
+| Law resolved but target unit missing | 6,705 (0.9%) |
+| Delegation edges | 87,606 |
+| *Mutatis mutandis* edges | 13,145 |
+| Annex/form edges | 48,652 |
+| Defined terms (main / abbr / delegation_fill) | 14,934 / 58,525 / 19,938 |
+| Defined-term uses | 588,947 |
+| Distinct unresolved law titles | 739 |
 
 Most unresolved names are renamed or repealed laws (e.g. `재생에너지 개발ㆍ이용ㆍ보급 촉진법`), treaties, and laws not in the repository. Check `unresolved_names.json` and add them with an `--aliases` JSON (`{"old title": "law ID"}`).
 

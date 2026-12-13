@@ -2,7 +2,7 @@
 template: home.html
 title: Analysis
 description: "What rule-based analysis of the whole Korean statute corpus reveals: citation graph, cycles, consistency findings, open texture, and model accuracy."
-og_title: "5,786 Korean statutes, analysed by rule · Lawlean"
+og_title: "5,793 Korean statutes, analysed by rule · Lawlean"
 hide: [navigation, toc, footer]
 ---
 
@@ -10,7 +10,7 @@ hide: [navigation, toc, footer]
 <div class="lx-hero-in lx-one">
 <div>
 <p class="lx-eyebrow">Corpus analysis · snapshot 2026-12-09</p>
-<h1 class="lx-title">5,786 Korean statutes,<br><span class="lx-grad">analysed by rule</span></h1>
+<h1 class="lx-title">5,793 Korean statutes,<br><span class="lx-grad">analysed by rule</span></h1>
 <p class="lx-lede">Results of parsing, linking and checking the statute corpus with deterministic rules, before any Lean proof. Each figure names the script or CSV it comes from.</p>
 <div class="lx-toc"><a href="#vanished">Vanished laws</a><a href="#cases">Two laws up close</a><a href="#graph">Citation graph</a><a href="#cycles">Cycles</a><a href="#consistency">Consistency</a><a href="#terms">Defined terms</a><a href="#open-texture">Open texture</a><a href="#models">Model accuracy</a><a href="#lean">Toward Lean</a></div>
 <!-- DOI hidden until the dataset is uploaded -->
@@ -19,10 +19,10 @@ hide: [navigation, toc, footer]
 </section>
 
 <section class="lx-strip">
-<div><b>5,786</b><span>statutes</span></div>
-<div><b>208,178</b><span>articles (조)</span></div>
-<div><b>422,063</b><span>paragraphs (항)</span></div>
-<div><b>502,817</b><span>subparagraphs (호)</span></div>
+<div><b>5,793</b><span>statutes</span></div>
+<div><b>208,312</b><span>articles (조)</span></div>
+<div><b>422,494</b><span>paragraphs (항)</span></div>
+<div><b>503,157</b><span>subparagraphs (호)</span></div>
 <div><b>0</b><span>parse errors</span></div>
 </section>
 
@@ -67,7 +67,7 @@ hide: [navigation, toc, footer]
 <li>Article 1 states that the Act supplements “the provisions of the Civil Act on the establishment and operation of corporations”, which suggests that the Civil Act’s rules on corporations are presupposed as a whole, without an article number. Only Article 4(1) cites a specific Civil Act article (Art. 32).</li>
 <li>이사 and 감사 (directors and auditors; Civil Act Arts. 57, 66), grounds for dissolution (Art. 77), incorporated associations and foundations, and adults under guardianship appear without definitions. The rules found Civil Act candidates for 8 terms.</li>
 <li>“공익법인” is defined narrowly in Article 2, but “공익법인등” in Article 16 of the Inheritance and Gift Tax Act includes religious work. A religious body may fall under 공익법인등 for tax purposes while not being a 공익법인 under this Act.</li>
-<li>13 delegations go to the Enforcement Decree and 5 to the corporation’s own articles of association (정관), so the content of these rules depends on each corporation’s own charter. 110 laws cite this Act.</li>
+<li>13 delegations go to the Enforcement Decree and 6 to the corporation’s own articles of association (정관), so the content of these rules depends on each corporation’s own charter. 110 laws cite this Act.</li>
 </ul>
 </div>
 <div class="lx-chart">
@@ -97,35 +97,35 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">The citation graph</h2>
 <p class="lx-sub">Expressions that point to other provisions (「Act」 Article N, “the same Act”, “this Act”, “as prescribed by Presidential Decree”) are resolved by rules into one graph of laws, articles and defined terms.</p>
 <div class="lx-kv">
-<div><b>763,016</b><span>references resolved to a law (97.7%)</span></div>
-<div><b>109,669</b><span>delegation edges</span></div>
-<div><b>48,622</b><span>annex / form edges</span></div>
-<div><b>13,138</b><span>mutatis mutandis edges</span></div>
-<div><b>93,275</b><span>defined terms (main, abbreviation, delegated)</span></div>
-<div><b>588,108</b><span>defined-term uses</span></div>
+<div><b>782,108</b><span>references resolved to a law (99.4%)</span></div>
+<div><b>87,606</b><span>delegation edges</span></div>
+<div><b>48,652</b><span>annex / form edges</span></div>
+<div><b>13,145</b><span>mutatis mutandis edges</span></div>
+<div><b>93,397</b><span>defined terms (main, abbreviation, delegated)</span></div>
+<div><b>588,947</b><span>defined-term uses</span></div>
 </div>
 <div class="lx-chart">
 <h4>Most-cited laws, by citations from other laws (top 10)</h4>
-<div class="lx-bar" title="자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act): 5,045"><span>Financial Investment Services and Capital Markets Act</span><span class="lx-track"><span class="lx-fill" style="width:100.0%"></span></span><em>5,045</em></div>
-<div class="lx-bar" title="조세특례제한법 (Restriction of Special Taxation Act): 4,090"><span>Restriction of Special Taxation Act</span><span class="lx-track"><span class="lx-fill" style="width:81.1%"></span></span><em>4,090</em></div>
-<div class="lx-bar" title="형법 (Criminal Act): 3,698"><span>Criminal Act</span><span class="lx-track"><span class="lx-fill" style="width:73.3%"></span></span><em>3,698</em></div>
-<div class="lx-bar" title="국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act): 3,607"><span>National Land Planning and Utilization Act</span><span class="lx-track"><span class="lx-fill" style="width:71.5%"></span></span><em>3,607</em></div>
-<div class="lx-bar" title="민법 (Civil Act): 3,494"><span>Civil Act</span><span class="lx-track"><span class="lx-fill" style="width:69.3%"></span></span><em>3,494</em></div>
-<div class="lx-bar" title="전자정부법 (Electronic Government Act): 3,377"><span>Electronic Government Act</span><span class="lx-track"><span class="lx-fill" style="width:66.9%"></span></span><em>3,377</em></div>
-<div class="lx-bar" title="소득세법 (Income Tax Act): 3,351"><span>Income Tax Act</span><span class="lx-track"><span class="lx-fill" style="width:66.4%"></span></span><em>3,351</em></div>
-<div class="lx-bar" title="건축법 (Building Act): 2,896"><span>Building Act</span><span class="lx-track"><span class="lx-fill" style="width:57.4%"></span></span><em>2,896</em></div>
-<div class="lx-bar" title="상법 (Commercial Act): 2,720"><span>Commercial Act</span><span class="lx-track"><span class="lx-fill" style="width:53.9%"></span></span><em>2,720</em></div>
-<div class="lx-bar" title="고등교육법 (Higher Education Act): 2,474"><span>Higher Education Act</span><span class="lx-track"><span class="lx-fill" style="width:49.0%"></span></span><em>2,474</em></div>
-<p class="lx-cap">Source: <code>analysis/hub_laws.csv</code> · English titles are informal glosses; hover for the Korean title. → <a href="../docs/pipeline/graph/">2. Reference graph</a></p>
+<div class="lx-bar" title="자본시장과 금융투자업에 관한 법률 (Financial Investment Services and Capital Markets Act): 5,113"><span>Financial Investment Services and Capital Markets Act</span><span class="lx-track"><span class="lx-fill" style="width:100.0%"></span></span><em>5,113</em></div>
+<div class="lx-bar" title="조세특례제한법 (Restriction of Special Taxation Act): 4,192"><span>Restriction of Special Taxation Act</span><span class="lx-track"><span class="lx-fill" style="width:82.0%"></span></span><em>4,192</em></div>
+<div class="lx-bar" title="형법 (Criminal Act): 3,909"><span>Criminal Act</span><span class="lx-track"><span class="lx-fill" style="width:76.5%"></span></span><em>3,909</em></div>
+<div class="lx-bar" title="국토의 계획 및 이용에 관한 법률 (National Land Planning and Utilization Act): 3,749"><span>National Land Planning and Utilization Act</span><span class="lx-track"><span class="lx-fill" style="width:73.3%"></span></span><em>3,749</em></div>
+<div class="lx-bar" title="민법 (Civil Act): 3,509"><span>Civil Act</span><span class="lx-track"><span class="lx-fill" style="width:68.6%"></span></span><em>3,509</em></div>
+<div class="lx-bar" title="전자정부법 (Electronic Government Act): 3,440"><span>Electronic Government Act</span><span class="lx-track"><span class="lx-fill" style="width:67.3%"></span></span><em>3,440</em></div>
+<div class="lx-bar" title="소득세법 (Income Tax Act): 3,412"><span>Income Tax Act</span><span class="lx-track"><span class="lx-fill" style="width:66.7%"></span></span><em>3,412</em></div>
+<div class="lx-bar" title="건축법 (Building Act): 3,115"><span>Building Act</span><span class="lx-track"><span class="lx-fill" style="width:60.9%"></span></span><em>3,115</em></div>
+<div class="lx-bar" title="국가공무원법 (State Public Officials Act): 3,054"><span>State Public Officials Act</span><span class="lx-track"><span class="lx-fill" style="width:59.7%"></span></span><em>3,054</em></div>
+<div class="lx-bar" title="상법 (Commercial Act): 2,889"><span>Commercial Act</span><span class="lx-track"><span class="lx-fill" style="width:56.5%"></span></span><em>2,889</em></div>
+<p class="lx-cap">Graph of 2026-12-12 on the corpus as of 2026-12-09. Delegation edges no longer include a decree quoting its parent's delegation wording. Source: <code>analysis/hub_laws.csv</code> · English titles are informal glosses; hover for the Korean title. → <a href="../docs/pipeline/graph/">2. Reference graph</a></p>
 </div>
 </section>
 
 <section class="lx-section" id="cycles">
-<h2 class="lx-h2">One loop of 2,290 laws</h2>
+<h2 class="lx-h2">One loop of 2,295 laws</h2>
 <p class="lx-sub">At law level, a cycle appears as soon as some article of A cites some article of B and back, so there is no Lean import order by law. At article and clause level the cycles are much smaller.</p>
 <div class="lx-scale">
-<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,290 laws</b><span>law graph · largest of 20 cyclic SCCs</span></div>
-<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,536 articles</b><span>article graph · largest SCC (across 619 laws)</span></div>
+<div><span class="lx-orb" style="width:6.5rem;height:6.5rem"></span><b>2,295 laws</b><span>law graph · largest of 20 cyclic SCCs</span></div>
+<div><span class="lx-orb" style="width:3.4rem;height:3.4rem"></span><b>6,514 articles</b><span>article graph · largest SCC (across 621 laws)</span></div>
 <div><span class="lx-orb" style="width:1rem;height:1rem"></span><b>15 units</b><span>clause graph · largest SCC</span></div>
 </div>
 <p class="lx-cap">That is why vocabulary and norms are separate Lean layers. The defined-term graph has only 61 cycles, the largest of 8 terms. → <a href="../docs/lean/#two-layer">Lean design</a> · <a href="../docs/pipeline/graph/#cycles">Cycles by granularity</a></p>
@@ -135,19 +135,19 @@ hide: [navigation, toc, footer]
 <h2 class="lx-h2">Consistency problems found by rules alone</h2>
 <p class="lx-sub">Candidates found from the graph alone, with no LLM. They are first-pass estimates and include false positives, and are better read as review lists than as confirmed errors.</p>
 <div class="lx-grid3">
-<div class="lx-card"><span class="lx-big">12,924</span><h3>Broken references</h3><p>Citations of deleted or non-existent articles: candidates for missed amendments or drafting errors.</p><p class="lx-file">broken_refs.csv</p></div>
-<div class="lx-card"><span class="lx-big">3,137</span><h3>Delegation gaps</h3><p>Of 61,792 delegating articles, those that no subordinate law cites.</p><p class="lx-file">delegation_gaps.csv</p></div>
-<div class="lx-card"><span class="lx-big">10,942</span><h3>Unanchored subordinate law</h3><p>Parent articles cited by a subordinate law but carrying no delegation wording.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
-<div class="lx-card"><span class="lx-big">27,780</span><h3>Sanction map</h3><p>Penalty and fine articles linked to the duties they punish: ground truth for Lean <code>Sanction</code>.</p><p class="lx-file">sanction_map.csv</p></div>
-<div class="lx-card"><span class="lx-big">28,095</span><h3>Unsanctioned duties</h3><p>Duty or prohibition wording in Acts with no sanction pointing at it: hortatory or binding?</p><p class="lx-file">unsanctioned_duties.csv</p></div>
-<div class="lx-card"><span class="lx-big">331</span><h3>Pending amendments</h3><p>Amendments taking effect after the snapshot date: where versioning is needed.</p><p class="lx-file">pending_changes.csv</p></div>
+<div class="lx-card"><span class="lx-big">7,526</span><h3>Broken references</h3><p>Citations of deleted or non-existent articles: candidates for missed amendments or drafting errors.</p><p class="lx-file">broken_refs.csv</p></div>
+<div class="lx-card"><span class="lx-big">3,642</span><h3>Delegation gaps</h3><p>Of 47,180 delegating articles, those that no subordinate law cites.</p><p class="lx-file">delegation_gaps.csv</p></div>
+<div class="lx-card"><span class="lx-big">11,182</span><h3>Unanchored subordinate law</h3><p>Parent articles cited by a subordinate law but carrying no delegation wording.</p><p class="lx-file">unanchored_subordinate.csv</p></div>
+<div class="lx-card"><span class="lx-big">27,877</span><h3>Sanction map</h3><p>Penalty and fine articles linked to the duties they punish: ground truth for Lean <code>Sanction</code>.</p><p class="lx-file">sanction_map.csv</p></div>
+<div class="lx-card"><span class="lx-big">28,120</span><h3>Unsanctioned duties</h3><p>Duty or prohibition wording in Acts with no sanction pointing at it: hortatory or binding?</p><p class="lx-file">unsanctioned_duties.csv</p></div>
+<div class="lx-card"><span class="lx-big">346</span><h3>Pending amendments</h3><p>Amendments taking effect after the snapshot date (2026-12-09): where versioning is needed.</p><p class="lx-file">pending_changes.csv</p></div>
 </div>
-<p class="lx-cap">→ <a href="../docs/pipeline/analyses/">3. Consistency analyses</a> · <a href="../docs/pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
+<p class="lx-cap">Counted 2026-12-13 on the graph above. → <a href="../docs/pipeline/analyses/">3. Consistency analyses</a> · <a href="../docs/pipeline/corpora/">Cross-corpus analyses (rules, ordinances, case law)</a></p>
 </section>
 
 <section class="lx-section" id="terms">
 <h2 class="lx-h2">Same term, different definitions</h2>
-<p class="lx-sub">1,174 terms are defined differently in different laws, so in Lean every defined term sits inside its own law’s namespace.</p>
+<p class="lx-sub">1,175 terms are defined differently in different laws, so in Lean every defined term sits inside its own law’s namespace.</p>
 <div class="lx-split">
 <div class="lx-card"><span class="lx-big">29</span><h3>definitions of 「유족」 (bereaved family)</h3><p>across 32 laws</p></div>
 <div class="lx-card"><span class="lx-big">22</span><h3>definitions of 「공공기관」 (public institution)</h3><p>across 32 laws · <code>Lawlean.L011357.«공공기관»</code></p></div>
@@ -159,16 +159,16 @@ hide: [navigation, toc, footer]
 <p class="lx-sub">Phrases the law never defines (“deems necessary”, “without delay”, “justifiable grounds”) are not given a concrete meaning. They stay <code>opaque</code> in Lean, and interpretations taken from court decisions are recorded separately with their source.</p>
 <div class="lx-chart">
 <h4>Units containing each open-textured phrase (top 10 of 19)</h4>
-<div class="lx-bar" title="필요하다고 인정 (deems necessary): 15,235"><span>deems necessary</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:100.0%"></span></span><em>15,235</em></div>
-<div class="lx-bar" title="필요한 경우 (where necessary): 10,799"><span>where necessary</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:70.9%"></span></span><em>10,799</em></div>
-<div class="lx-bar" title="지체 없이 (without delay): 9,297"><span>without delay</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:61.0%"></span></span><em>9,297</em></div>
-<div class="lx-bar" title="정당한 사유 (justifiable grounds): 5,376"><span>justifiable grounds</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:35.3%"></span></span><em>5,376</em></div>
-<div class="lx-bar" title="공익 (public interest): 4,293"><span>public interest</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.2%"></span></span><em>4,293</em></div>
-<div class="lx-bar" title="부득이한 (unavoidable): 4,280"><span>unavoidable</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,280</em></div>
-<div class="lx-bar" title="즉시 (immediately): 3,215"><span>immediately</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:21.1%"></span></span><em>3,215</em></div>
-<div class="lx-bar" title="중대한 (serious): 2,493"><span>serious</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.4%"></span></span><em>2,493</em></div>
-<div class="lx-bar" title="상당한 (considerable): 2,315"><span>considerable</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,315</em></div>
-<div class="lx-bar" title="신의 (good faith): 1,825"><span>good faith</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,825</em></div>
+<div class="lx-bar" title="필요하다고 인정 (deems necessary): 15,261"><span>deems necessary</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:100.0%"></span></span><em>15,261</em></div>
+<div class="lx-bar" title="필요한 경우 (where necessary): 10,828"><span>where necessary</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:71.0%"></span></span><em>10,828</em></div>
+<div class="lx-bar" title="지체 없이 (without delay): 9,306"><span>without delay</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:61.0%"></span></span><em>9,306</em></div>
+<div class="lx-bar" title="정당한 사유 (justifiable grounds): 5,384"><span>justifiable grounds</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:35.3%"></span></span><em>5,384</em></div>
+<div class="lx-bar" title="공익 (public interest): 4,293"><span>public interest</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,293</em></div>
+<div class="lx-bar" title="부득이한 (unavoidable): 4,281"><span>unavoidable</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:28.1%"></span></span><em>4,281</em></div>
+<div class="lx-bar" title="즉시 (immediately): 3,216"><span>immediately</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:21.1%"></span></span><em>3,216</em></div>
+<div class="lx-bar" title="중대한 (serious): 2,494"><span>serious</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:16.3%"></span></span><em>2,494</em></div>
+<div class="lx-bar" title="상당한 (considerable): 2,316"><span>considerable</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:15.2%"></span></span><em>2,316</em></div>
+<div class="lx-bar" title="신의 (good faith): 1,826"><span>good faith</span><span class="lx-track"><span class="lx-fill lx-teal" style="width:12.0%"></span></span><em>1,826</em></div>
 <p class="lx-cap">Source: <code>analysis/open_texture.csv</code> → <a href="../docs/lean/open-texture/">Open texture & case law</a></p>
 </div>
 </section>
@@ -206,7 +206,7 @@ hide: [navigation, toc, footer]
 <div class="lx-chart" style="margin-top:1rem">
 <h4>Rule-first symbolic pipeline (in progress)</h4>
 <div class="lx-pipe"><span>08 term clusters</span> <b>→</b> <span>09 predicates</span> <b>→</b> <span class="on">10 decompose</span> <b>→</b> <span>11 term types</span> <b>→</b> <span>12 base vocab</span> <b>→</b> <span class="on">13 sym run</span> <b>→</b> <span>14 sym axes</span> <b>→</b> <span>15 sym merge</span></div>
-<p class="lx-cap">Work is currently on compound-sentence decomposition (10) and the corpus-wide symbolic run (13). Results will be added here when they are ready. → <a href="../docs/lean/">Lean design</a> · <a href="../roadmap/">Roadmap</a></p>
+<p class="lx-cap">Work is currently on compound-sentence decomposition (10) and the corpus-wide symbolic run (13). A first corpus-wide run, with answers from Claude Haiku 5.5 (2026-12-10), mapped 155,828 answers to 82,741 articles of Acts and the Constitution; for some laws its input differs from the pinned corpus. A rule-based coverage gate, run again after records made by rule were added, passes 61,713 of these articles, defers 5,227 and fails 15,801 (2026-12-12). A failure is a review candidate, and a pass does not mean the formula is right. These results are not in the published data yet. → <a href="../docs/lean/">Lean design</a> · <a href="../roadmap/">Roadmap</a></p>
 </div>
 </section>
 

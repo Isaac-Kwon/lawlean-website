@@ -53,7 +53,7 @@ Open-textured concepts (`OT`), case-law interpretations (`Interpretation`, `Inte
 
 ## Two-layer design {#two-layer}
 
-The law reference graph has a cycle of 2,290 laws, so we cannot have one Lean file per law importing each other. Instead the layers are split.
+The law reference graph has a cycle of 2,295 laws, so we cannot have one Lean file per law importing each other. Instead the layers are split.
 
 ```mermaid
 flowchart TB
@@ -76,7 +76,7 @@ flowchart TB
 2. **Norm layer**: `Norm` values. To refer to another provision, a norm either uses that provision's *condition/act predicates* (vocabulary layer) or points at the norm itself by `Uid` string only (`excRefs`, `overrides`, `forViolationOf`). Norm-layer files therefore never need to import each other.
 3. **Analysis layer**: gathers norms from several laws to state and prove properties such as `Conflict`.
 
-How strictly the order matters depends on the kind of reference. Norms mention other provisions only by `Uid`, so reference cycles never block compilation. Definitional dependencies do, but [stage 3f](../pipeline/graph.md#cycles) found only **61 small cycles of defined terms (at most 8 articles, always inside one law)**. The vocabulary layer can therefore be ordered per article (topological order of the term graph), with each of the 61 groups in one `mutual` block; the split no longer has to follow the 2,290-law component.
+How strictly the order matters depends on the kind of reference. Norms mention other provisions only by `Uid`, so reference cycles never block compilation. Definitional dependencies do, but [stage 3f](../pipeline/graph.md#cycles) found only **61 small cycles of defined terms (at most 8 articles, always inside one law)**. The vocabulary layer can therefore be ordered per article (topological order of the term graph), with each of the 61 groups in one `mutual` block; the split no longer has to follow the 2,295-law component.
 
 ## Naming
 
