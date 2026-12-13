@@ -33,3 +33,20 @@ test("one logo after switching the scheme with the toggle", async ({ browser }) 
   await page.waitForTimeout(400);
   expect(await visibleMarks(page)).toEqual(["lawlean-mark-dark.svg"]);
 });
+
+// Phone engines: Safari (WebKit) and Android Chrome, with their device emulation. Skipped when the engine is not installed.
+import { chromium, devices, webkit } from "@playwright/test";
+for (const [label, engine, device] of [["iPhone 15 / WebKit", webkit, "iPhone 15"], ["iPhone 13 / WebKit", webkit, "iPhone 13"], ["Pixel 7 / Chromium", chromium, "Pixel 7"]]) {
+  for (const [scheme, mark] of [["light", "lawlean-mark.svg"], ["dark", "lawlean-mark-dark.svg"], ["no-preference", "lawlean-mark.svg"]]) {
+    test(`one logo in the open menu on ${label} (${scheme})`, async ({ baseURL }) => {
+      let browser;
+      try { browser = await engine.launch(); } catch (e) { test.skip(true, `${label}: engine not installed`); }
+      const page = await (await browser.newContext({ ...devices[device], colorScheme: scheme })).newPage();
+      await page.goto(baseURL);
+      await page.click("label.md-header__button[for=__drawer]");
+      await page.waitForTimeout(500);
+      expect(await visibleMarks(page)).toEqual([mark]);
+      await browser.close();
+    });
+  }
+}
