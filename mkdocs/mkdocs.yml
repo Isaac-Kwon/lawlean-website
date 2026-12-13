@@ -40,6 +40,7 @@ hooks:
   - hooks/redirects.py
   - hooks/interpretation.py
   - hooks/roadmap.py
+  - hooks/scroll_tables.py
 
 extra_css:
   - assets/extra.css

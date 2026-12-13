@@ -175,10 +175,20 @@
   .md-typeset .lx-card-code code { font-size: .6rem; }
 }
 
-/* logo (partials/logo.html): one mark per colour scheme */
+/* logo (partials/logo.html): one mark per colour scheme, in the header and in the mobile drawer title
+   (.md-nav__title .md-logo). !important because the theme's own display rules for the drawer logo are more specific
+   and differ between theme versions; without it both marks showed at once. */
 .md-logo img.lx-logo.lx-logo { height: 1.9rem; width: auto; }
-.md-logo img.lx-logo.lx-logo-dark, [data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-light { display: none; }
-[data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-dark { display: block; }
+.md-logo img.lx-logo.lx-logo-dark, [data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-light { display: none !important; }
+[data-md-color-scheme="slate"] .md-logo img.lx-logo.lx-logo-dark { display: block !important; }
 /* the web viewer link sits at the far right of the tab bar */
 .md-tabs__list { display: flex; }
 .md-tabs__item:last-child { margin-left: auto; }
+
+/* Wide content scrolls inside its own box, never the page (W10). Boxes use overflow auto: a scrollbar only appears when
+   the content is wider than the column. hooks/scroll_tables.py wraps raw HTML tables in .lx-scroll. */
+.lx-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1rem 0; }
+.lx-scroll > table { margin: 0 !important; }
+.lx-scroll:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset :is(p, li, h1, h2, h3, h4, dd, dt, figcaption, .admonition-title) { overflow-wrap: break-word; }
+.md-typeset pre, .md-typeset .highlight, .md-typeset .md-typeset__scrollwrap { max-width: 100%; }
