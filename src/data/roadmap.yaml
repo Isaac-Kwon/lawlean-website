@@ -23,7 +23,7 @@ technologies:
   schema: { en: "JSON Schema", ko: "JSON Schema" }
   llm: { en: "LLM (Claude, Ollama, …)", ko: "LLM (Claude, Ollama 등)" }
   lean: { en: "Lean 4", ko: "Lean 4" }
-  morph: { en: "kiwipiepy", ko: "kiwipiepy" }
+  morph: { en: "kiwipiepy (Korean morphological analysis)", ko: "kiwipiepy (형태소 분석)" }
   rules: { en: "rule-based", ko: "규칙 기반" }
   people: { en: "human review", ko: "사람 검토" }
   lawapi: { en: "law.go.kr Open API", ko: "법제처 Open API" }
@@ -174,7 +174,7 @@ tracks:
         name: { en: "Clauses and particle roles", ko: "절 분리와 조사 역할" }
         status: done
         tech: [morph, py]
-        what: { en: "Finds candidate subjects, objects and recipients in a long legal sentence.", ko: "긴 법령 문장에서 주어, 목적어, 상대방 후보를 찾습니다." }
+        what: { en: "Splits a long legal sentence into clauses and reads its particles (이/가, 을/를, 에게) to find candidate subjects, objects and recipients.", ko: "긴 법령 문장을 절로 나누고 조사(이/가, 을/를, 에게)를 읽어 주어, 목적어, 상대방 후보를 찾습니다." }
         why: { en: "A model can be held to words that are really in the sentence.", ko: "모델이 문장에 실제로 있는 말만 고르게 할 수 있습니다." }
       - id: dates
         stage: structure
@@ -206,7 +206,7 @@ tracks:
         name: { en: "Grounding check", ko: "근거 확인" }
         status: done
         tech: [morph, py]
-        what: { en: "Flags words in a model's output that the statute never uses.", ko: "모델 출력에서 법령에 없는 말을 표시합니다." }
+        what: { en: "Matches the words of a model's output against the statute by morpheme and flags those the statute never uses.", ko: "모델 출력의 단어를 형태소 단위로 법령 원문과 맞춰 보고, 법령에 없는 말을 표시합니다." }
         why: { en: "Invented words are an easy model mistake to miss.", ko: "지어낸 말은 놓치기 쉬운 모델의 실수입니다." }
       - id: verbs
         stage: formal
