@@ -96,6 +96,10 @@ cd viewer/app && npm install && npm start -- --db ../../out/viewer.sqlite
 
 [뷰어와 시각화](viewer.md) 참고.
 
+## 터미널 UI
+
+터미널 UI 는 작업을 실행하고 지켜보는 선택 사항입니다. `lawlean` 은 작업 큐와 실시간 대시보드를 보여 주고, `lawlean --attach <run_id>` 는 어떤 run 이든 읽기 전용으로 엽니다. [터미널 UI](tui.md)를 보세요.
+
 ## 이 문서 사이트를 로컬에서 보기
 
 ```bash

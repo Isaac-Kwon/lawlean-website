@@ -96,6 +96,10 @@ cd viewer/app && npm install && npm start -- --db ../../out/viewer.sqlite
 
 See [Viewer & visualization](viewer.md).
 
+## Terminal UI
+
+The terminal UI is an optional way to run and watch jobs: `lawlean` shows the job queue and a live dashboard, and `lawlean --attach <run_id>` opens any run read-only. See [Terminal UI](tui.md).
+
 ## Previewing this site locally
 
 ```bash
