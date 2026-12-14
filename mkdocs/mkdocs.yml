@@ -91,6 +91,7 @@ plugins:
             LLM speed & accuracy: LLM 속도와 정확도
             Open texture & case law: 불확정 개념과 판례
             Viewer: 뷰어
+            Terminal UI: 터미널 UI
             Law-specific problems: 법령이라서 생기는 문제
             Defect checks & concept closure: 결함 검사와 개념 연쇄
 
@@ -145,5 +146,6 @@ nav:
           - Law-specific problems: docs/lean/legal.md
           - Defect checks & concept closure: docs/lean/checks.md
       - Viewer: docs/viewer.md
+      - Terminal UI: docs/tui.md
   - Roadmap: roadmap.md
   - Web viewer: https://isaack.dev/lawlean-viewer/
