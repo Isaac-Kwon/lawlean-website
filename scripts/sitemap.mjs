@@ -55,6 +55,7 @@ const EXTRA = {
   "lean/": ["src/components/LeanGuide.astro"],
   "self-check/": ["src/components/CivilCheck.astro", "src/data/civil-minor", "src/lib/civil-copy.mjs", "src/lib/civil-page.mjs"],
   "roadmap/": ["src/data/roadmap.yaml"],
+  "docs/labels/": ["src/data/label-guide.json"],
   "interpretation-example/": ["src/data/interpretation.yaml"],
 };
 

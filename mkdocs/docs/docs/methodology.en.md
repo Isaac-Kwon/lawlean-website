@@ -38,6 +38,10 @@ Concepts like "justifiable grounds" (정당한 사유), "a reasonable period" (�
 
 Every result records the legalize-kr commit hash, the 법령MST (edition), the model name and tag, and a hash of the prompt files. Statutes keep changing; without "which edition, translated by which model", results cannot be reproduced.
 
+## Labels of clauses {#labels}
+
+Clauses are also labelled by how they are read, for example whether "cannot" forbids an act or denies a power. What each label means, and which sentences only look alike, is on the [Labels](labels.md) page.
+
 ## Quality control
 
 | Means | What | Status |

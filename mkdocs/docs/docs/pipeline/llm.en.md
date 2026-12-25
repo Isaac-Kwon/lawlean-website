@@ -80,6 +80,8 @@ The system prompt shared by every task (written in Korean, since the input is Ko
 | ~를 준용한다 (applies *mutatis mutandis*) | *mutatis mutandis* | copy target norm + reading changes |
 | ~에 처한다 / 과태료를 부과한다 (shall be punished / fined) | sanction | `Sanction` |
 
+The table maps wording to a modality only roughly: the same ending can be read in several ways. How clauses are labelled one by one is on the [Labels](../labels.md) page.
+
 ## Input packet
 
 `article_packet()` in `lawlean/store.py` builds one per article: the law, location and full article (with unit IDs) + defined terms used and their definitions + extracted references and the opening text of each target + delegation targets + back-references from subordinate laws. Statute packets also carry a `[판례]` (case law) section: the opening of the holdings of decisions that cite the article. Use `--dry-run` to see the actual prompts (saved to `llm/_dry/`, no server call).
