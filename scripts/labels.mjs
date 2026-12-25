@@ -324,7 +324,8 @@ export function render(data, lang, source = null) {
   }
 
   if (source?.commit) {
-    block(`<p class="lg-source">${t.source} <a href="${esc(source.repo)}/commit/${esc(source.commit)}"><code>${esc(source.commit.slice(0, 7))}</code></a></p>`);
+    // No link: lawlean commits are not always on the public host.
+    block(`<p class="lg-source">${t.source} <code>${esc(source.commit.slice(0, 7))}</code></p>`);
   }
   return `${out.join("\n\n")}\n`;
 }
