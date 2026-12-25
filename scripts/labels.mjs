@@ -169,8 +169,8 @@ const T = {
     meaning: "Meaning", test: "How to tell", applies: "Applies", not: "Does not apply", result: "Resulting classification",
     instead: "Label it gets instead", confused: "Often confused with", noCase: "No example yet.", none: "no single reading", atom: "none",
     readAs: "Read as", when: "Otherwise", provisional: "Provisional", provisionalNote: "Provisional: not yet decided; it may change.",
-    finer: "Finer labels", later: "Finer labels, grouped by codebook, will follow.", finerLede: "Labels used while sorting clauses, grouped by the list (codebook) they belong to. Each one ends up in one of the readings above, or in none.",
-    show: (n) => `Show the ${n} labels`, notes: "Notes", source: "Label data: lawlean", table: "Table of the ten readings",
+    finer: "Finer labels", finerLede: (n) => `The ${n} labels used while sorting clauses, one group for each kind of wording. Each label ends up in one of the ten readings above, or in none. Open a label to see its examples. Those marked provisional are not yet decided and may change.`,
+    details: "details", count: (n) => `${n} labels`, noReading: "no single reading", permalink: "Address of this label", notes: "Notes", source: "Label data: lawlean", table: "Table of the ten readings",
   },
   ko: {
     paths: "어느 쪽일까: 문장 끝에서 시작하기", pathLede: (n) => `같은 말끝이 ${n}가지로 읽힙니다. 질문을 순서대로 따져 처음 "예"가 나오는 곳이 답입니다.`,
@@ -180,8 +180,8 @@ const T = {
     meaning: "뜻", test: "가려내는 방법", applies: "해당하는 경우", not: "해당하지 않는 경우", result: "그에 따른 분류",
     instead: "대신 붙는 라벨", confused: "자주 헷갈리는 라벨", noCase: "아직 예가 없습니다.", none: "해석을 하나로 정하지 않음", atom: "없음",
     readAs: "해석", when: "그렇지 않은 경우", provisional: "잠정", provisionalNote: "잠정: 아직 확정하지 않았으며 바뀔 수 있습니다.",
-    finer: "세부 라벨", later: "코드북별 세부 라벨은 이어서 싣습니다.", finerLede: "조문을 나눌 때 쓰는 라벨을 라벨 목록(코드북)별로 묶었습니다. 각 라벨은 위의 해석 가운데 하나가 되거나, 하나로 정하지 않습니다.",
-    show: (n) => `라벨 ${n}개 펼치기`, notes: "참고", source: "라벨 자료: lawlean", table: "열 가지 해석 표",
+    finer: "세부 라벨", finerLede: (n) => `조문을 나눌 때 쓰는 라벨 ${n}개를 말끝의 종류별로 묶었습니다. 각 라벨은 위의 열 가지 해석 가운데 하나가 되거나, 해석을 하나로 정하지 않습니다. 라벨을 펼치면 예문이 나옵니다. "잠정" 표시는 아직 확정하지 않아 바뀔 수 있다는 뜻입니다.`,
+    details: "자세히", count: (n) => `라벨 ${n}개`, noReading: "해석을 하나로 정하지 않음", permalink: "이 라벨의 주소", notes: "참고", source: "라벨 자료: lawlean", table: "열 가지 해석 표",
   },
 };
 
@@ -203,9 +203,16 @@ export function marked(quote, mark) {
 
 export function render(data, lang, source = null) {
   const t = T[lang];
+  // Some finer names ("Other", "Unreadable") are used in several codebooks: those carry the codebook's title.
+  const uses = new Map();
+  for (const b of data.codebooks) for (const l of b.labels) uses.set(l.name[lang], (uses.get(l.name[lang]) ?? 0) + 1);
+  const nameOf = (e, book) => {
+    const b = data.codebooks.find((x) => x.id === book);
+    return b && uses.get(e.name[lang]) > 1 ? `${e.name[lang]} · ${b.title[lang]}` : e.name[lang];
+  };
   const link = (id, book) => {
     const r = resolveId(data, id, book);
-    return `<a href="#${esc(r.anchor)}">${esc(r.entry.name[lang])}</a>`;
+    return `<a href="#${esc(r.anchor)}">${esc(nameOf(r.entry, r.book))}</a>`;
   };
   const badge = (e) => (e.status === "provisional" ? ` <span class="lg-prov" title="${esc(t.provisionalNote)}">${t.provisional}</span>` : "");
   const provisional = (e) => (e.status === "provisional" ? `<p class="lg-note">${t.provisionalNote}</p>` : "");
@@ -243,19 +250,25 @@ export function render(data, lang, source = null) {
     ].join("");
   };
 
-  const body = (e, book) => {
+  // `h`: the heading level of the four parts (h4 under a reading, h5 under a finer label).
+  const body = (e, book, h) => {
     const r = e.result;
-    const read = r.reading && r.reading !== "none" ? link(r.reading, null) : t.none;
+    const none = !r.reading || r.reading === "none";
+    const read = none ? t.none : link(r.reading, null);
+    // Without a reading there is nothing to say about breaking it or about its form.
+    const rows = [[t.readAs, read]];
+    if (!none || r.violable !== "depends") rows.push([t.violable, violable(r.violable)]);
+    if (!none || r.ir_kinds.length) rows.push([t.ir, kinds(r.ir_kinds)]);
     return [
-      `<h4>${t.meaning}</h4>${paras(e.meaning[lang])}`,
+      `<${h}>${t.meaning}</${h}>${paras(e.meaning[lang])}`,
       `<p class="lg-test"><strong>${t.test}:</strong> ${rich(e.test[lang])}</p>`,
       optional(e.note),
-      `<h4>${t.applies}</h4>${caseList(e.applies, book, false, e.applies_none)}`,
-      `<h4>${t.not}</h4>${caseList(e.not_applies, book, true)}`,
+      `<${h}>${t.applies}</${h}>${caseList(e.applies, book, false, e.applies_none)}`,
+      `<${h}>${t.not}</${h}>${caseList(e.not_applies, book, true)}`,
       contrast(e, book),
       e.confused_with?.length ? `<p>${t.confused}: ${e.confused_with.map((id) => link(id, book)).join(", ")}</p>` : "",
-      `<h4>${t.result}</h4>`,
-      `<dl class="lg-result"><div><dt>${t.readAs}</dt><dd>${read}</dd></div><div><dt>${t.violable}</dt><dd>${violable(r.violable)}</dd></div><div><dt>${t.ir}</dt><dd>${kinds(r.ir_kinds)}</dd></div></dl>`,
+      `<${h}>${t.result}</${h}>`,
+      `<dl class="lg-result">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`,
       paras(r.text[lang]),
       r.otherwise?.length ? `<p><strong>${t.when}</strong></p><ul>${r.otherwise.map((o) => `<li>${rich(o.when[lang])} &rarr; ${link(o.label, book)}</li>`).join("")}</ul>` : "",
     ].join("\n");
@@ -291,29 +304,44 @@ export function render(data, lang, source = null) {
   block(`## ${t.readings} {#readings}`);
   for (const e of data.readings) {
     block(`### ${mdText(e.name[lang])} {#${e.id}}`);
-    block(`<div class="lg-entry">`, provisional(e), body(e, null), `</div>`);
+    block(`<div class="lg-entry">`, provisional(e), body(e, null, "h4"), `</div>`);
   }
 
   const books = data.codebooks.filter((b) => b.labels.length);
   if (books.length) {
     block(`## ${t.finer} {#finer}`);
-    block(`<p>${t.finerLede}</p>`);
+    block(`<p>${esc(t.finerLede(books.reduce((n, b) => n + b.labels.length, 0)))}</p>`,
+      // The table of contents is hidden on a phone, so the groups are listed here too.
+      `<ul class="lg-books">${books.map((b) => `<li><a href="#book-${esc(b.id)}">${esc(b.title[lang])}</a> <span>${t.count(b.labels.length)}</span></li>`).join("")}</ul>`);
+    // One row per label (name, reading, a fold with the rest). The heading stays outside the fold, so the
+    // address and the search result are those of the label itself.
+    const tag = (l) => {
+      const r = l.result.reading;
+      const read = r && r !== "none" ? data.readings.find((x) => x.id === r).name[lang].replace(/\s*\(.*\)$/, "") : t.noReading;
+      // A reading that only repeats the label's own name says nothing.
+      return [read === l.name[lang] ? "" : read, l.status === "provisional" ? t.provisional : ""].filter(Boolean).join(" · ");
+    };
     for (const b of books) {
       block(`### ${mdText(b.title[lang])} {#book-${b.id}}`);
       block(`<div class="lg-book">`, paras(b.intro[lang]),
-        `<details class="lg-fold"><summary>${t.show(b.labels.length)}</summary>`,
-        ...b.labels.map((l) => [
-          `<div class="lg-label">`,
-          `<h4 class="lg-name" id="${esc(fullId(l.id, b.id))}">${esc(l.name[lang])}${badge(l)}</h4>`,
-          provisional(l),
-          body(l, b.id),
-          `</div>`,
-        ].join("\n")),
-        `</details>`, `</div>`);
+        ...b.labels.map((l) => {
+          const id = esc(fullId(l.id, b.id));
+          const name = nameOf(l, b.id);
+          return [
+            `<div class="lg-label">`,
+            `<h4 class="lg-name" id="${id}">${esc(name)}<a class="headerlink" href="#${id}" title="${esc(t.permalink)}">&para;</a></h4>`,
+            `<p class="lg-tag">${esc(tag(l))}</p>`,
+            `<details class="lg-fold"><summary data-show="${esc(t.details)}" aria-label="${esc(`${name}: ${t.details}`)}"></summary>`,
+            `<div class="lg-body">`,
+            body(l, b.id, "h5"),
+            `</div>`,
+            `</details>`,
+            `</div>`,
+          ].join("\n");
+        }),
+        `</div>`);
     }
   }
-
-  if (!books.length) block(`<p class="lg-note">${t.later}</p>`);
 
   if (data.notes.length) {
     block(`## ${t.notes} {#notes}`);

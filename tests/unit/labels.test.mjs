@@ -91,8 +91,20 @@ test("no codebooks: no finer section, the rest stands", () => {
   assert.deepEqual(problemsOf(d), []);
   const out = render(d, "ko");
   assert.ok(!out.includes("{#finer}"));
-  assert.ok(out.includes("세부 라벨은 이어서"));
+  assert.ok(!out.includes("이어서"));
   assert.ok(out.includes("{#notes}"));
+});
+
+test("finer labels: one heading per codebook, a fold per label, no reading reads plainly", () => {
+  const d = fixture();
+  const out = render(d, "en");
+  assert.equal([...out.matchAll(/\{#book-/g)].length, d.codebooks.length);
+  assert.equal([...out.matchAll(/<details class="lg-fold">/g)].length, 5);
+  const mixed = out.slice(out.indexOf('id="hs2-cannot/mixed"'), out.indexOf('id="hs2-cannot/other"'));
+  assert.ok(mixed.includes("no single reading · Provisional"));
+  assert.ok(!mixed.includes("Can it be violated?"));
+  d.codebooks[1].labels[0].name = { ...d.codebooks[0].labels[2].name };
+  assert.ok(render(d, "en").includes("Other use · Other uses<a"));
 });
 
 test("without the data file the load fails with the way to get it", (t) => {
