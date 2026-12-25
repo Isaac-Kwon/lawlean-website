@@ -31,7 +31,11 @@
     },
     "otherwise": []
    },
-   "confused_with": []
+   "confused_with": [],
+   "applies_none": {
+    "en": "(fixture) this ending never gives a duty",
+    "ko": "(시험용) this ending never gives a duty"
+   }
   },
   {
    "id": "prohibition",
@@ -94,7 +98,10 @@
    "confused_with": [
     "no_power",
     "no_right"
-   ]
+   ],
+   "some_later_field": {
+    "anything": 1
+   }
   },
   {
    "id": "permission",
@@ -328,7 +335,11 @@
     },
     "otherwise": []
    },
-   "confused_with": []
+   "confused_with": [],
+   "contrast": {
+    "en": "(fixture) how this reading differs from its neighbour",
+    "ko": "(시험용) how this reading differs from its neighbour"
+   }
   },
   {
    "id": "constitutive",
@@ -496,7 +507,7 @@
    },
    "labels": [
     {
-     "id": "no_power",
+     "id": "hs2-cannot/no_power",
      "name": {
       "en": "No power (line label)",
       "ko": "권한 없음(문장 라벨)"
@@ -540,10 +551,19 @@
      },
      "confused_with": [
       "prohibition"
+     ],
+     "contrast": [
+      {
+       "label": "hs2-cannot/other",
+       "text": {
+        "en": "(fixture) how the two differ",
+        "ko": "(시험용) how the two differ"
+       }
+      }
      ]
     },
     {
-     "id": "mixed",
+     "id": "hs2-cannot/mixed",
      "name": {
       "en": "Mixed",
       "ko": "섞임"
@@ -570,11 +590,15 @@
       "otherwise": []
      },
      "confused_with": [
-      "other"
-     ]
+      "hs2-cannot/other"
+     ],
+     "applies_none": {
+      "en": "(fixture) no sentence is quoted for this label",
+      "ko": "(시험용) no sentence is quoted for this label"
+     }
     },
     {
-     "id": "other",
+     "id": "hs2-cannot/other",
      "name": {
       "en": "Other use",
       "ko": "그 밖의 쓰임"
@@ -616,7 +640,7 @@
    },
    "labels": [
     {
-     "id": "numeric_ceiling",
+     "id": "hs2c-other/numeric_ceiling",
      "name": {
       "en": "Numeric ceiling",
       "ko": "수치 상한"
@@ -658,7 +682,7 @@
         "en": "(fixture) why this sentence is here",
         "ko": "(시험용) why this sentence is here"
        },
-       "instead": "not_other:prohibition"
+       "instead": "hs2c-other/not_other:prohibition"
       }
      ],
      "result": {
@@ -676,7 +700,7 @@
      "confused_with": []
     },
     {
-     "id": "not_other:prohibition",
+     "id": "hs2c-other/not_other:prohibition",
      "name": {
       "en": "Prohibition after all",
       "ko": "실은 금지"
@@ -727,6 +751,13 @@
   {
    "ending": "할 수 없다",
    "steps": [
+    {
+     "question": {
+      "en": "(fixture) question 0: is it a whole sentence?",
+      "ko": "(시험용) question 0: is it a whole sentence?"
+     },
+     "yes": null
+    },
     {
      "question": {
       "en": "(fixture) question 1: is it factual?",

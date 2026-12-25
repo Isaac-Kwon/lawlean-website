@@ -27,15 +27,22 @@ const VIOLABLE = ["yes", "no", "depends"];
 
 // ---- checks -----------------------------------------------------------------
 
-/** The entry an id names, seen from codebook `book` (null: from a reading or a path): same codebook first,
- * then the readings, then another codebook if only one has it. */
+/** Finer label ids have the form "codebook/label"; a bare one belongs to the codebook that holds it. */
+export const fullId = (id, book) => (id.includes("/") ? id : `${book}/${id}`);
+
+/** The entry an id names, seen from codebook `book` (null: from a reading or a path). "codebook/label" names a finer
+ * label. A bare id is a label of the same codebook, else a reading, else a label only one codebook has.
+ * The anchor of a reading is its id; the anchor of a finer label is "codebook/label". */
 export function resolveId(data, id, book = null) {
+  if (typeof id !== "string" || !id) return null;
+  const all = data.codebooks.flatMap((b) => b.labels.map((l) => ({ entry: l, book: b.id, anchor: fullId(l.id, b.id) })));
+  if (id.includes("/")) return all.find((x) => x.anchor === id) ?? null;
+  const own = all.find((x) => x.anchor === `${book}/${id}`);
+  if (own) return own;
   const reading = data.readings.find((r) => r.id === id);
-  const inBooks = data.codebooks.flatMap((b) => b.labels.filter((l) => l.id === id).map((l) => ({ entry: l, book: b.id })));
-  const own = inBooks.find((x) => x.book === book);
-  if (own) return { ...own, anchor: `${own.book}.${id}` };
   if (reading) return { entry: reading, book: null, anchor: id };
-  return inBooks.length === 1 ? { ...inBooks[0], anchor: `${inBooks[0].book}.${id}` } : null;
+  const same = all.filter((x) => x.anchor === `${x.book}/${id}`);
+  return same.length === 1 ? same[0] : null;
 }
 
 /** Problems of a label guide, one line each (empty list = fine). */
@@ -98,8 +105,9 @@ export function problemsOf(data) {
     text(b.title, `codebook ${b.id}.title`);
     text(b.intro, `codebook ${b.id}.intro`);
     for (const l of b.labels) {
-      anchor(`${b.id}.${l.id}`, `label ${b.id}.${l.id}`);
-      entry(l, b.id, `label ${b.id}.${l.id}`);
+      const id = fullId(String(l.id), b.id);
+      anchor(id, `label ${id}`);
+      entry(l, b.id, `label ${id}`);
     }
   }
   for (const p of data.paths) {
@@ -107,7 +115,8 @@ export function problemsOf(data) {
     anchor(pathAnchor(p), `path ${p.ending}`);
     for (const s of p.steps) {
       text(s.question, `path ${p.ending}.question`);
-      if (!data.readings.some((r) => r.id === s.yes)) bad(`path ${p.ending}`, `unknown reading ${s.yes}`);
+      // null: this question decides nothing by itself, the next one is asked.
+      if (s.yes !== null && !data.readings.some((r) => r.id === s.yes)) bad(`path ${p.ending}`, `unknown reading ${s.yes}`);
     }
   }
   for (const n of data.notes) {
@@ -146,7 +155,7 @@ export function load({ file = process.env.LABEL_GUIDE, repo = root } = {}) {
 const T = {
   en: {
     paths: "Which is it? Start from the ending", pathLede: (n) => `The same ending can be read ${n} ways. Ask the questions in order and stop at the first yes.`,
-    yes: "Yes", no: "No: go on to the next question.",
+    yes: "Yes", no: "No: go on to the next question.", next: "go on to the next question.", contrast: "In contrast",
     overview: "The ten readings at a glance", reading: "Reading", line: "In one line", violable: "Can it be violated?", ir: "Form in the data (IR kind)",
     v: { yes: "yes", no: "no", depends: "depends" }, readings: "The ten readings",
     meaning: "What it means", test: "How to tell", applies: "Cases that fall under it", not: "Looks alike, but does not", result: "What follows",
@@ -157,7 +166,7 @@ const T = {
   },
   ko: {
     paths: "어느 쪽일까: 문장 끝에서 시작하기", pathLede: (n) => `같은 말끝이 ${n}가지로 읽힙니다. 질문을 순서대로 따져 처음 "예"가 나오는 곳이 답입니다.`,
-    yes: "예", no: "아니요: 다음 질문으로 갑니다.",
+    yes: "예", no: "아니요: 다음 질문으로 갑니다.", next: "다음 질문으로 갑니다.", contrast: "견주어 보기",
     overview: "열 가지 해석 한눈에 보기", reading: "해석", line: "한 줄 설명", violable: "어길 수 있는가", ir: "자료상의 형태 (IR 종류)",
     v: { yes: "있음", no: "없음", depends: "경우에 따라" }, readings: "열 가지 해석",
     meaning: "뜻", test: "가려내는 방법", applies: "해당하는 경우", not: "비슷하지만 해당하지 않는 경우", result: "분류 결과",
@@ -194,16 +203,34 @@ export function render(data, lang, source = null) {
   const violable = (v) => `<span class="lg-v lg-v-${v}">${t.v[v]}</span>`;
   const kinds = (list) => (list.length ? list.map((k) => `<code>${esc(k)}</code>`).join(", ") : t.atom);
 
-  const caseList = (list, book, not) => {
-    if (!list.length) return `<p class="lg-empty">${t.noCase}</p>`;
+  const quoted = (c) => `<blockquote lang="ko"><p>${c.mark ? marked(c.quote, c.mark) : esc(c.quote)}</p></blockquote>`
+    + (c.law ? `<p class="lg-cite" lang="ko">${esc(c.law)} ${esc(c.article ?? "")}</p>` : "");
+
+  const caseList = (list, book, not, none) => {
+    if (!list.length) return loose(none, book) || `<p class="lg-empty">${t.noCase}</p>`;
     return `<ul class="lg-cases">${list.map((c) => [
       `<li data-uid="${esc(c.uid)}">`,
-      `<blockquote lang="ko"><p>${marked(c.quote, c.mark)}</p></blockquote>`,
-      `<p class="lg-cite" lang="ko">${esc(c.law)} ${esc(c.article)}</p>`,
+      quoted(c),
       `<p>${rich(c.why[lang])}</p>`,
       not ? `<p class="lg-instead">${t.instead}: ${link(c.instead, book)}</p>` : "",
       `</li>`,
     ].join("")).join("")}</ul>`;
+  };
+
+  // The optional fields (applies_none, contrast): text, a quoted case, a reference to another label, or a list
+  // of those. What cannot be read that way is left out rather than stopping the build.
+  const loose = (v, book) => {
+    if (!v) return "";
+    if (typeof v === "string") return paras(v);
+    if (Array.isArray(v)) return v.map((x) => loose(x, book)).join("");
+    if (typeof v !== "object") return "";
+    if (typeof v[lang] === "string") return paras(v[lang]);
+    const id = [v.label, v.with, v.id, v.instead].find((x) => resolveId(data, x, book));
+    const own = typeof v.quote === "string" ? quoted(v) : "";
+    const said = [v.text, v.why, v.difference, v.note].map((x) => loose(x, book)).join("");
+    const inner = ["cases", "items"].map((k) => loose(v[k], book)).join("");
+    const to = id ? `<p>${link(id, book)}</p>` : "";
+    return to || own || said || inner ? `<div class="lg-contrast">${to}${own}${said}${inner}</div>` : "";
   };
 
   const body = (e, book) => {
@@ -213,8 +240,9 @@ export function render(data, lang, source = null) {
       e.status === "provisional" ? `<p class="lg-note">${t.provisionalNote}</p>` : "",
       `<h4>${t.meaning}</h4>${paras(e.meaning[lang])}`,
       `<p class="lg-test"><strong>${t.test}:</strong> ${rich(e.test[lang])}</p>`,
-      `<h4>${t.applies}</h4>${caseList(e.applies, book, false)}`,
+      `<h4>${t.applies}</h4>${caseList(e.applies, book, false, e.applies_none)}`,
       `<h4>${t.not}</h4>${caseList(e.not_applies, book, true)}`,
+      loose(e.contrast, book) ? `<p><strong>${t.contrast}</strong></p>${loose(e.contrast, book)}` : "",
       e.confused_with?.length ? `<p>${t.confused}: ${e.confused_with.map((id) => link(id, book)).join(", ")}</p>` : "",
       `<h4>${t.result}</h4>`,
       `<dl class="lg-result"><div><dt>${t.readAs}</dt><dd>${read}</dd></div><div><dt>${t.violable}</dt><dd>${violable(r.violable)}</dd></div><div><dt>${t.ir}</dt><dd>${kinds(r.ir_kinds)}</dd></div></dl>`,
@@ -229,10 +257,15 @@ export function render(data, lang, source = null) {
   if (data.paths.length) {
     block(`## ${t.paths} {#paths}`);
     for (const p of data.paths) {
-      const ways = new Set(p.steps.map((s) => s.yes)).size;
+      const ways = new Set(p.steps.map((s) => s.yes).filter(Boolean)).size;
       block(`### <span lang="ko">${mdText(p.ending)}</span> {#${pathAnchor(p)}}`);
       block(`<div class="lg-path">`, `<p>${esc(t.pathLede(ways))}</p>`, `<ol>`,
-        ...p.steps.map((s, i) => `<li><p class="lg-q">${rich(s.question[lang])}</p><p class="lg-a"><strong>${t.yes}</strong> &rarr; ${link(s.yes, null)}</p>${i < p.steps.length - 1 ? `<p class="lg-no">${t.no}</p>` : ""}</li>`),
+        ...p.steps.map((s, i) => [
+          `<li><p class="lg-q">${rich(s.question[lang])}</p>`,
+          `<p class="lg-a"><strong>${t.yes}</strong> &rarr; ${s.yes ? link(s.yes, null) : t.next}</p>`,
+          s.yes && i < p.steps.length - 1 ? `<p class="lg-no">${t.no}</p>` : "",
+          `</li>`,
+        ].join("")),
         `</ol>`, `</div>`);
     }
   }
@@ -260,7 +293,7 @@ export function render(data, lang, source = null) {
         `<details class="lg-fold"><summary>${t.show(b.labels.length)}</summary>`,
         ...b.labels.map((l) => [
           `<div class="lg-label">`,
-          `<h4 id="${esc(`${b.id}.${l.id}`)}">${esc(l.name[lang])}${badge(l)}</h4>`,
+          `<h4 class="lg-name" id="${esc(fullId(l.id, b.id))}">${esc(l.name[lang])}${badge(l)}</h4>`,
           body(l, b.id),
           `</div>`,
         ].join("\n")),

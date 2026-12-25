@@ -14,9 +14,9 @@
 .md-typeset .lg-v { white-space: nowrap; }
 .md-typeset .lg-prov { display: inline-block; border: 1px dashed currentColor; border-radius: .2em; padding: 0 .35em; font-size: .7rem; font-weight: 400; color: var(--md-default-fg-color--light); vertical-align: middle; }
 
-.md-typeset .lg-entry h4, .md-typeset .lg-label h4 + h4, .md-typeset .lg-label h4 { text-transform: none; }
-.md-typeset .lg-entry h4, .md-typeset .lg-label > h4 ~ h4 { margin: 1.3em 0 .5em; font-size: .8rem; color: var(--md-default-fg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); padding-bottom: .2em; }
-.md-typeset .lg-label > h4:first-child { margin: 0 0 .5em; font-size: 1rem; color: var(--md-default-fg-color); }
+.md-typeset .lg-entry h4, .md-typeset .lg-label h4:not(.lg-name) { margin: 1.3em 0 .5em; font-size: .8rem; text-transform: none; color: var(--md-default-fg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); padding-bottom: .2em; }
+.md-typeset .lg-label h4.lg-name { margin: 0 0 .5em; font-size: 1rem; text-transform: none; color: var(--md-default-fg-color); overflow-wrap: anywhere; }
+.md-typeset .lg-contrast { margin: .5em 0; }
 
 .md-typeset ul.lg-cases { list-style: none; margin-left: 0; padding: 0; }
 .md-typeset ul.lg-cases > li { margin: 0 0 1.1em; }
@@ -47,3 +47,4 @@
   .md-typeset .lg-result dt { min-width: 0; }
   .md-typeset .lg-result dt::after { content: ":"; }
 }
+.md-typeset .lg-entry { border-bottom: 1px solid var(--md-default-fg-color--lighter); padding-bottom: 1em; }
