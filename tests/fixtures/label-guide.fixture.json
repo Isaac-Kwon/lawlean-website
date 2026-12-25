@@ -1,0 +1,792 @@
+{
+ "schema": "lawlean.label_guide/v1",
+ "fixture": true,
+ "readings": [
+  {
+   "id": "duty",
+   "name": {
+    "en": "Duty",
+    "ko": "의무"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of duty. A second sentence.",
+    "ko": "(시험용) meaning of duty. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for duty",
+    "ko": "(시험용) test for duty"
+   },
+   "applies": [],
+   "not_applies": [],
+   "result": {
+    "reading": "duty",
+    "ir_kinds": [
+     "obligation"
+    ],
+    "violable": "yes",
+    "text": {
+     "en": "(fixture) what follows from duty",
+     "ko": "(시험용) what follows from duty"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "prohibition",
+   "name": {
+    "en": "Prohibition",
+    "ko": "금지"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of prohibition. A second sentence.",
+    "ko": "(시험용) meaning of prohibition. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for prohibition",
+    "ko": "(시험용) test for prohibition"
+   },
+   "applies": [
+    {
+     "uid": "L001719.A65.P1",
+     "start": 34,
+     "end": 42,
+     "law": "국가공무원법",
+     "article": "제65조제1항",
+     "quote": "공무원은 정당이나 그 밖의 정치단체의 결성에 관여하거나 이에 가입할 수 없다.",
+     "mark": "가입할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    }
+   ],
+   "not_applies": [
+    {
+     "uid": "L001706.A56",
+     "start": 22,
+     "end": 28,
+     "law": "민법",
+     "article": "제56조",
+     "quote": "사단법인의 사원의 지위는 양도 또는 상속할 수 없다.",
+     "mark": "할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     },
+     "instead": "no_power"
+    }
+   ],
+   "result": {
+    "reading": "prohibition",
+    "ir_kinds": [
+     "prohibition"
+    ],
+    "violable": "yes",
+    "text": {
+     "en": "(fixture) what follows from prohibition",
+     "ko": "(시험용) what follows from prohibition"
+    },
+    "otherwise": []
+   },
+   "confused_with": [
+    "no_power",
+    "no_right"
+   ]
+  },
+  {
+   "id": "permission",
+   "name": {
+    "en": "Permission",
+    "ko": "허용"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of permission. A second sentence.",
+    "ko": "(시험용) meaning of permission. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for permission",
+    "ko": "(시험용) test for permission"
+   },
+   "applies": [],
+   "not_applies": [],
+   "result": {
+    "reading": "permission",
+    "ir_kinds": [
+     "permission"
+    ],
+    "violable": "depends",
+    "text": {
+     "en": "(fixture) what follows from permission",
+     "ko": "(시험용) what follows from permission"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "claim",
+   "name": {
+    "en": "Claim",
+    "ko": "청구권"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of claim. A second sentence.",
+    "ko": "(시험용) meaning of claim. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for claim",
+    "ko": "(시험용) test for claim"
+   },
+   "applies": [],
+   "not_applies": [],
+   "result": {
+    "reading": "claim",
+    "ir_kinds": [
+     "right"
+    ],
+    "violable": "depends",
+    "text": {
+     "en": "(fixture) what follows from claim",
+     "ko": "(시험용) what follows from claim"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "power",
+   "name": {
+    "en": "Power",
+    "ko": "권한"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of power. A second sentence.",
+    "ko": "(시험용) meaning of power. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for power",
+    "ko": "(시험용) test for power"
+   },
+   "applies": [],
+   "not_applies": [],
+   "result": {
+    "reading": "power",
+    "ir_kinds": [
+     "power"
+    ],
+    "violable": "depends",
+    "text": {
+     "en": "(fixture) what follows from power",
+     "ko": "(시험용) what follows from power"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "no_power",
+   "name": {
+    "en": "No power",
+    "ko": "권한 없음"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of no_power. A second sentence.",
+    "ko": "(시험용) meaning of no_power. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for no_power",
+    "ko": "(시험용) test for no_power"
+   },
+   "applies": [
+    {
+     "uid": "L001706.A56",
+     "start": 22,
+     "end": 28,
+     "law": "민법",
+     "article": "제56조",
+     "quote": "사단법인의 사원의 지위는 양도 또는 상속할 수 없다.",
+     "mark": "할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    },
+    {
+     "uid": "L001706.A10.P4",
+     "start": 49,
+     "end": 57,
+     "law": "민법",
+     "article": "제10조제4항",
+     "quote": "일용품의 구입 등 일상생활에 필요하고 그 대가가 과도하지 아니한 법률행위는 성년후견인이 취소할 수 없다.",
+     "mark": "취소할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    }
+   ],
+   "not_applies": [
+    {
+     "uid": "L001719.A65.P1",
+     "start": 34,
+     "end": 42,
+     "law": "국가공무원법",
+     "article": "제65조제1항",
+     "quote": "공무원은 정당이나 그 밖의 정치단체의 결성에 관여하거나 이에 가입할 수 없다.",
+     "mark": "가입할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     },
+     "instead": "prohibition"
+    }
+   ],
+   "result": {
+    "reading": "no_power",
+    "ir_kinds": [
+     "constitutive"
+    ],
+    "violable": "no",
+    "text": {
+     "en": "(fixture) what follows from no_power",
+     "ko": "(시험용) what follows from no_power"
+    },
+    "otherwise": [
+     {
+      "when": {
+       "en": "(fixture) a breach by a public body must be expressible",
+       "ko": "(시험용) a breach by a public body must be expressible"
+      },
+      "label": "prohibition"
+     }
+    ]
+   },
+   "confused_with": []
+  },
+  {
+   "id": "no_right",
+   "name": {
+    "en": "No right",
+    "ko": "권리 없음"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of no_right. A second sentence.",
+    "ko": "(시험용) meaning of no_right. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for no_right",
+    "ko": "(시험용) test for no_right"
+   },
+   "applies": [
+    {
+     "uid": "L001706.A674_6.P1",
+     "start": 55,
+     "end": 63,
+     "law": "민법",
+     "article": "제674조의6제1항",
+     "quote": "그 시정에 지나치게 많은 비용이 들거나 그 밖에 시정을 합리적으로 기대할 수 없는 경우에는 시정을 청구할 수 없다.",
+     "mark": "청구할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    }
+   ],
+   "not_applies": [
+    {
+     "uid": "L001706.A10.P4",
+     "start": 49,
+     "end": 57,
+     "law": "민법",
+     "article": "제10조제4항",
+     "quote": "일용품의 구입 등 일상생활에 필요하고 그 대가가 과도하지 아니한 법률행위는 성년후견인이 취소할 수 없다.",
+     "mark": "취소할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     },
+     "instead": "no_power"
+    }
+   ],
+   "result": {
+    "reading": "no_right",
+    "ir_kinds": [
+     "constitutive"
+    ],
+    "violable": "no",
+    "text": {
+     "en": "(fixture) what follows from no_right",
+     "ko": "(시험용) what follows from no_right"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "constitutive",
+   "name": {
+    "en": "Constitutive",
+    "ko": "구성·효과 규정"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of constitutive. A second sentence.",
+    "ko": "(시험용) meaning of constitutive. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for constitutive",
+    "ko": "(시험용) test for constitutive"
+   },
+   "applies": [],
+   "not_applies": [],
+   "result": {
+    "reading": "constitutive",
+    "ir_kinds": [
+     "constitutive",
+     "declaration"
+    ],
+    "violable": "no",
+    "text": {
+     "en": "(fixture) what follows from constitutive",
+     "ko": "(시험용) what follows from constitutive"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "bound",
+   "name": {
+    "en": "Bound",
+    "ko": "한계"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of bound. A second sentence.",
+    "ko": "(시험용) meaning of bound. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for bound",
+    "ko": "(시험용) test for bound"
+   },
+   "applies": [
+    {
+     "uid": "L001781.A19_2.P1",
+     "start": 21,
+     "end": 29,
+     "law": "국민연금법",
+     "article": "제19조의2제1항",
+     "quote": "다만, 추가로 산입하는 기간은 1년을 초과할 수 없다.",
+     "mark": "초과할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    }
+   ],
+   "not_applies": [
+    {
+     "uid": "L001706.A46",
+     "start": 10,
+     "end": 18,
+     "law": "민법",
+     "article": "제46조",
+     "quote": "재단법인의 목적을 달성할 수 없는 때에는 설립자나 이사는 주무관청의 허가를 얻어 설립의 취지를 참작하여 그 목적 기타 정관의 규정을 변경할 수 있다.",
+     "mark": "달성할 수 없는",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     },
+     "instead": "factual"
+    }
+   ],
+   "result": {
+    "reading": "bound",
+    "ir_kinds": [
+     "prohibition"
+    ],
+    "violable": "yes",
+    "text": {
+     "en": "(fixture) what follows from bound",
+     "ko": "(시험용) what follows from bound"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  },
+  {
+   "id": "factual",
+   "name": {
+    "en": "Factual",
+    "ko": "사실 서술"
+   },
+   "status": "decided",
+   "meaning": {
+    "en": "(fixture) meaning of factual. A second sentence.",
+    "ko": "(시험용) meaning of factual. A second sentence."
+   },
+   "test": {
+    "en": "(fixture) test for factual",
+    "ko": "(시험용) test for factual"
+   },
+   "applies": [
+    {
+     "uid": "L001706.A46",
+     "start": 10,
+     "end": 18,
+     "law": "민법",
+     "article": "제46조",
+     "quote": "재단법인의 목적을 달성할 수 없는 때에는 설립자나 이사는 주무관청의 허가를 얻어 설립의 취지를 참작하여 그 목적 기타 정관의 규정을 변경할 수 있다.",
+     "mark": "달성할 수 없는",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     }
+    }
+   ],
+   "not_applies": [
+    {
+     "uid": "L001781.A19_2.P1",
+     "start": 21,
+     "end": 29,
+     "law": "국민연금법",
+     "article": "제19조의2제1항",
+     "quote": "다만, 추가로 산입하는 기간은 1년을 초과할 수 없다.",
+     "mark": "초과할 수 없다",
+     "why": {
+      "en": "(fixture) why this sentence is here",
+      "ko": "(시험용) why this sentence is here"
+     },
+     "instead": "bound"
+    }
+   ],
+   "result": {
+    "reading": "factual",
+    "ir_kinds": [
+     "atom"
+    ],
+    "violable": "no",
+    "text": {
+     "en": "(fixture) what follows from factual",
+     "ko": "(시험용) what follows from factual"
+    },
+    "otherwise": []
+   },
+   "confused_with": []
+  }
+ ],
+ "codebooks": [
+  {
+   "id": "hs2-cannot",
+   "title": {
+    "en": "Sentences with \"cannot\"",
+    "ko": "\"할 수 없다\" 문장"
+   },
+   "intro": {
+    "en": "(fixture) first list",
+    "ko": "(시험용) first list"
+   },
+   "labels": [
+    {
+     "id": "no_power",
+     "name": {
+      "en": "No power (line label)",
+      "ko": "권한 없음(문장 라벨)"
+     },
+     "status": "decided",
+     "meaning": {
+      "en": "(fixture) meaning of no_power",
+      "ko": "(시험용) meaning of no_power"
+     },
+     "test": {
+      "en": "(fixture) test for no_power",
+      "ko": "(시험용) test for no_power"
+     },
+     "applies": [
+      {
+       "uid": "L001706.A56",
+       "start": 22,
+       "end": 28,
+       "law": "민법",
+       "article": "제56조",
+       "quote": "사단법인의 사원의 지위는 양도 또는 상속할 수 없다.",
+       "mark": "할 수 없다",
+       "why": {
+        "en": "(fixture) why this sentence is here",
+        "ko": "(시험용) why this sentence is here"
+       }
+      }
+     ],
+     "not_applies": [],
+     "result": {
+      "reading": "no_power",
+      "ir_kinds": [
+       "constitutive"
+      ],
+      "violable": "no",
+      "text": {
+       "en": "(fixture) what follows",
+       "ko": "(시험용) what follows"
+      },
+      "otherwise": []
+     },
+     "confused_with": [
+      "prohibition"
+     ]
+    },
+    {
+     "id": "mixed",
+     "name": {
+      "en": "Mixed",
+      "ko": "섞임"
+     },
+     "status": "provisional",
+     "meaning": {
+      "en": "(fixture) meaning of mixed",
+      "ko": "(시험용) meaning of mixed"
+     },
+     "test": {
+      "en": "(fixture) test for mixed",
+      "ko": "(시험용) test for mixed"
+     },
+     "applies": [],
+     "not_applies": [],
+     "result": {
+      "reading": "none",
+      "ir_kinds": [],
+      "violable": "depends",
+      "text": {
+       "en": "(fixture) what follows",
+       "ko": "(시험용) what follows"
+      },
+      "otherwise": []
+     },
+     "confused_with": [
+      "other"
+     ]
+    },
+    {
+     "id": "other",
+     "name": {
+      "en": "Other use",
+      "ko": "그 밖의 쓰임"
+     },
+     "status": "provisional",
+     "meaning": {
+      "en": "(fixture) meaning of other",
+      "ko": "(시험용) meaning of other"
+     },
+     "test": {
+      "en": "(fixture) test for other",
+      "ko": "(시험용) test for other"
+     },
+     "applies": [],
+     "not_applies": [],
+     "result": {
+      "reading": "none",
+      "ir_kinds": [],
+      "violable": "depends",
+      "text": {
+       "en": "(fixture) what follows",
+       "ko": "(시험용) what follows"
+      },
+      "otherwise": []
+     },
+     "confused_with": []
+    }
+   ]
+  },
+  {
+   "id": "hs2c-other",
+   "title": {
+    "en": "Other uses",
+    "ko": "그 밖의 쓰임"
+   },
+   "intro": {
+    "en": "(fixture) second list",
+    "ko": "(시험용) second list"
+   },
+   "labels": [
+    {
+     "id": "numeric_ceiling",
+     "name": {
+      "en": "Numeric ceiling",
+      "ko": "수치 상한"
+     },
+     "status": "decided",
+     "meaning": {
+      "en": "(fixture) meaning of numeric_ceiling",
+      "ko": "(시험용) meaning of numeric_ceiling"
+     },
+     "test": {
+      "en": "(fixture) test for numeric_ceiling",
+      "ko": "(시험용) test for numeric_ceiling"
+     },
+     "applies": [
+      {
+       "uid": "L001781.A19_2.P1",
+       "start": 21,
+       "end": 29,
+       "law": "국민연금법",
+       "article": "제19조의2제1항",
+       "quote": "다만, 추가로 산입하는 기간은 1년을 초과할 수 없다.",
+       "mark": "초과할 수 없다",
+       "why": {
+        "en": "(fixture) why this sentence is here",
+        "ko": "(시험용) why this sentence is here"
+       }
+      }
+     ],
+     "not_applies": [
+      {
+       "uid": "L001706.A46",
+       "start": 10,
+       "end": 18,
+       "law": "민법",
+       "article": "제46조",
+       "quote": "재단법인의 목적을 달성할 수 없는 때에는 설립자나 이사는 주무관청의 허가를 얻어 설립의 취지를 참작하여 그 목적 기타 정관의 규정을 변경할 수 있다.",
+       "mark": "달성할 수 없는",
+       "why": {
+        "en": "(fixture) why this sentence is here",
+        "ko": "(시험용) why this sentence is here"
+       },
+       "instead": "not_other:prohibition"
+      }
+     ],
+     "result": {
+      "reading": "bound",
+      "ir_kinds": [
+       "prohibition"
+      ],
+      "violable": "yes",
+      "text": {
+       "en": "(fixture) what follows",
+       "ko": "(시험용) what follows"
+      },
+      "otherwise": []
+     },
+     "confused_with": []
+    },
+    {
+     "id": "not_other:prohibition",
+     "name": {
+      "en": "Prohibition after all",
+      "ko": "실은 금지"
+     },
+     "status": "decided",
+     "meaning": {
+      "en": "(fixture) meaning of not_other:prohibition",
+      "ko": "(시험용) meaning of not_other:prohibition"
+     },
+     "test": {
+      "en": "(fixture) test for not_other:prohibition",
+      "ko": "(시험용) test for not_other:prohibition"
+     },
+     "applies": [
+      {
+       "uid": "L001719.A65.P1",
+       "start": 34,
+       "end": 42,
+       "law": "국가공무원법",
+       "article": "제65조제1항",
+       "quote": "공무원은 정당이나 그 밖의 정치단체의 결성에 관여하거나 이에 가입할 수 없다.",
+       "mark": "가입할 수 없다",
+       "why": {
+        "en": "(fixture) why this sentence is here",
+        "ko": "(시험용) why this sentence is here"
+       }
+      }
+     ],
+     "not_applies": [],
+     "result": {
+      "reading": "prohibition",
+      "ir_kinds": [
+       "prohibition"
+      ],
+      "violable": "yes",
+      "text": {
+       "en": "(fixture) what follows",
+       "ko": "(시험용) what follows"
+      },
+      "otherwise": []
+     },
+     "confused_with": []
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "ending": "할 수 없다",
+   "steps": [
+    {
+     "question": {
+      "en": "(fixture) question 1: is it factual?",
+      "ko": "(시험용) question 1: is it factual?"
+     },
+     "yes": "factual"
+    },
+    {
+     "question": {
+      "en": "(fixture) question 2: is it bound?",
+      "ko": "(시험용) question 2: is it bound?"
+     },
+     "yes": "bound"
+    },
+    {
+     "question": {
+      "en": "(fixture) question 3: is it no_right?",
+      "ko": "(시험용) question 3: is it no_right?"
+     },
+     "yes": "no_right"
+    },
+    {
+     "question": {
+      "en": "(fixture) question 4: is it no_power?",
+      "ko": "(시험용) question 4: is it no_power?"
+     },
+     "yes": "no_power"
+    },
+    {
+     "question": {
+      "en": "(fixture) question 5: is it prohibition?",
+      "ko": "(시험용) question 5: is it prohibition?"
+     },
+     "yes": "prohibition"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "ranks",
+   "title": {
+    "en": "(fixture) ranked labels",
+    "ko": "(시험용) ranked labels"
+   },
+   "text": {
+    "en": "(fixture) first, second and third label with probabilities",
+    "ko": "(시험용) first, second and third label with probabilities"
+   }
+  },
+  {
+   "id": "review",
+   "title": {
+    "en": "(fixture) a reading for review",
+    "ko": "(시험용) a reading for review"
+   },
+   "text": {
+    "en": "(fixture) neither a finding of error nor legal advice",
+    "ko": "(시험용) neither a finding of error nor legal advice"
+   }
+  }
+ ]
+}

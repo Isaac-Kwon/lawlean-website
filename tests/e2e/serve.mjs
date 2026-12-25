@@ -17,8 +17,10 @@ if (build.status !== 0) process.exit(build.status ?? 1);
 // without it only the Astro pages are served and the specs that need the mkdocs pages skip themselves.
 const mkdocs = process.env.MKDOCS ?? [".venv/bin/mkdocs", ".venv/Scripts/mkdocs.exe"].find(existsSync) ?? "mkdocs";
 const mkOut = mkdtempSync(join(tmpdir(), "lawlean-mkdocs-"));
+// Until the label guide is synced, the test build (never the published one) reads the fixture.
+const labels = existsSync("src/data/label-guide.json") ? {} : { LABEL_GUIDE: "tests/fixtures/label-guide.fixture.json" };
 const mk = spawnSync(mkdocs, ["build", "-q", "-d", mkOut], {
-  cwd: resolve("mkdocs"), stdio: "inherit", env: { ...process.env, SITE_URL: `http://127.0.0.1:${port}/`, PYTHONUTF8: "1", NO_MKDOCS_2_WARNING: "1" },
+  cwd: resolve("mkdocs"), stdio: "inherit", env: { ...process.env, ...labels, SITE_URL: `http://127.0.0.1:${port}/`, PYTHONUTF8: "1", NO_MKDOCS_2_WARNING: "1" },
 });
 if (mk.status === 0) cpSync(mkOut, out, { recursive: true, force: false });
 else console.warn("mkdocs not available or failed; serving the Astro pages only");

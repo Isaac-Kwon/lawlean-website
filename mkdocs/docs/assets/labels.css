@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Labels page (scripts/labels.mjs). Colours are mkdocs-material roles, so both schemes follow the theme. */
+.md-typeset .lg-path ol { padding: 0; margin-left: 1.2em; }
+.md-typeset .lg-path li { border-top: 1px solid var(--md-default-fg-color--lightest); padding: .5em 0; margin: 0; }
+.md-typeset .lg-path li p { margin: .1em 0; }
+.md-typeset .lg-q { font-weight: 700; }
+.md-typeset .lg-no, .md-typeset .lg-empty, .md-typeset .lg-note, .md-typeset .lg-source { color: var(--md-default-fg-color--light); font-size: .9em; }
+
+.md-typeset table.lg-table { display: table; width: 100%; border-collapse: collapse; font-size: .72rem; }
+.lg-table th, .lg-table td { border-bottom: 1px solid var(--md-default-fg-color--lightest); padding: .55em .7em .55em 0; text-align: left; vertical-align: top; }
+.lg-table thead th { border-bottom-color: var(--md-default-fg-color); }
+.lg-table tbody th { font-weight: 700; }
+
+.md-typeset .lg-v { white-space: nowrap; }
+.md-typeset .lg-prov { display: inline-block; border: 1px dashed currentColor; border-radius: .2em; padding: 0 .35em; font-size: .7rem; font-weight: 400; color: var(--md-default-fg-color--light); vertical-align: middle; }
+
+.md-typeset .lg-entry h4, .md-typeset .lg-label h4 + h4, .md-typeset .lg-label h4 { text-transform: none; }
+.md-typeset .lg-entry h4, .md-typeset .lg-label > h4 ~ h4 { margin: 1.3em 0 .5em; font-size: .8rem; color: var(--md-default-fg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); padding-bottom: .2em; }
+.md-typeset .lg-label > h4:first-child { margin: 0 0 .5em; font-size: 1rem; color: var(--md-default-fg-color); }
+
+.md-typeset ul.lg-cases { list-style: none; margin-left: 0; padding: 0; }
+.md-typeset ul.lg-cases > li { margin: 0 0 1.1em; }
+.md-typeset .lg-cases p { margin: .25em 0; }
+.md-typeset .lg-cases blockquote { margin: 0; color: var(--md-default-fg-color); border-left-color: var(--md-default-fg-color--lighter); }
+.md-typeset .lg-cases mark { background: #f3e6b3; color: inherit; font-weight: 700; padding: 0 .1em; }
+[data-md-color-scheme="slate"] .md-typeset .lg-cases mark { background: #5c5120; }
+.md-typeset .lg-cite { font-size: .72rem; color: var(--md-default-fg-color--light); padding-left: .8rem; }
+
+.md-typeset dl.lg-result { display: grid; gap: .15em; margin: .5em 0; }
+.md-typeset .lg-result > div { display: flex; flex-wrap: wrap; gap: .1em .8em; }
+.md-typeset .lg-result dt { min-width: 11em; font-weight: 400; color: var(--md-default-fg-color--light); }
+.md-typeset .lg-result dd { margin: 0; }
+
+.md-typeset details.lg-fold { display: block; margin: .6em 0; padding: 0; border: 0; box-shadow: none; font-size: inherit; }
+.md-typeset details.lg-fold > summary { min-height: 0; margin: 0; padding: .5em 0; background: none; border: 0; border-top: 1px solid var(--md-default-fg-color--lighter); border-bottom: 1px solid var(--md-default-fg-color--lighter); border-radius: 0; font-weight: 700; cursor: pointer; list-style: revert; display: list-item; }
+.md-typeset details.lg-fold > summary::before, .md-typeset details.lg-fold > summary::after { content: none; }
+.md-typeset details.lg-fold > summary:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset .lg-label { padding: 1.2em 0; border-bottom: 1px solid var(--md-default-fg-color--lighter); }
+
+/* phone: each row of the overview becomes a short block with its column names */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset table.lg-table, .lg-table tbody, .lg-table tr, .lg-table th, .lg-table td { display: block; }
+  .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lg-table tr { border-bottom: 1px solid var(--md-default-fg-color--lighter); padding: .6em 0; }
+  .lg-table th, .lg-table td { border: 0; padding: .1em 0; }
+  .lg-table td[data-th]::before { content: attr(data-th) ": "; color: var(--md-default-fg-color--light); }
+  .md-typeset .lg-result dt { min-width: 0; }
+  .md-typeset .lg-result dt::after { content: ":"; }
+}

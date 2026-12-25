@@ -40,6 +40,7 @@ hooks:
   - hooks/redirects.py
   - hooks/interpretation.py
   - hooks/roadmap.py
+  - hooks/labels.py
   - hooks/scroll_tables.py
   - hooks/cache_bust.py
 
@@ -47,11 +48,13 @@ extra_css:
   - assets/extra.css
   - assets/interp.css
   - assets/roadmap.css
+  - assets/labels.css
 
 extra_javascript:
   - assets/dep.js
   - assets/interp.js
   - assets/roadmap.js
+  - assets/labels.js
   - assets/scroll-a11y.js
 
 plugins:
@@ -75,6 +78,7 @@ plugins:
             Docs: 문서
             Getting started: 시작하기
             Methodology: 방법론
+            Labels: 라벨 해설
             How the figures are checked: 수치 검증 방법
             Pipeline: 파이프라인
             1. Enumeration: 1. 열거
@@ -128,6 +132,7 @@ nav:
       - docs/index.md
       - Getting started: docs/getting-started.md
       - Methodology: docs/methodology.md
+      - Labels: docs/labels.md
       - How the figures are checked: docs/audit.md
       - Pipeline:
           - docs/pipeline/index.md

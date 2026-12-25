@@ -1,0 +1,297 @@
+// SPDX-License-Identifier: Apache-2.0
+// The labels page (/docs/labels/): what each label of a clause means, what falls under it and what does not.
+// Data: src/data/label-guide.json, a copy of lawlean's vocab/label_guide.json made by `npm run sync:labels`
+// (never edited by hand; its source commit and hash are in label-guide.source.json).
+// The mkdocs hook (mkdocs/hooks/labels.py) runs this file and puts the {en, ko} result at `<!-- labels -->`.
+// The result is Markdown: `##` / `###` headings (so the page has a table of contents) around HTML blocks.
+//
+//   node scripts/labels.mjs          print {"en": ..., "ko": ...}
+//   node scripts/labels.mjs --check  only check the data
+//
+// LABEL_GUIDE=<file> reads another file (used by the tests with tests/fixtures/). Without the data file the
+// run fails, and so does the site build: there is no fallback text.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+export const DATA = "src/data/label-guide.json";
+export const SOURCE = "src/data/label-guide.source.json";
+export const SCHEMA = "lawlean.label_guide/v1";
+export const sha256 = (text) => createHash("sha256").update(text.replace(/\r\n/g, "\n")).digest("hex");
+
+const LANGS = ["en", "ko"];
+const STATUSES = ["decided", "provisional"];
+const VIOLABLE = ["yes", "no", "depends"];
+
+// ---- checks -----------------------------------------------------------------
+
+/** The entry an id names, seen from codebook `book` (null: from a reading or a path): same codebook first,
+ * then the readings, then another codebook if only one has it. */
+export function resolveId(data, id, book = null) {
+  const reading = data.readings.find((r) => r.id === id);
+  const inBooks = data.codebooks.flatMap((b) => b.labels.filter((l) => l.id === id).map((l) => ({ entry: l, book: b.id })));
+  const own = inBooks.find((x) => x.book === book);
+  if (own) return { ...own, anchor: `${own.book}.${id}` };
+  if (reading) return { entry: reading, book: null, anchor: id };
+  return inBooks.length === 1 ? { ...inBooks[0], anchor: `${inBooks[0].book}.${id}` } : null;
+}
+
+/** Problems of a label guide, one line each (empty list = fine). */
+export function problemsOf(data) {
+  const out = [];
+  const bad = (where, what) => out.push(`${where}: ${what}`);
+  const text = (v, where) => {
+    for (const l of LANGS) if (typeof v?.[l] !== "string" || !v[l].trim()) bad(where, `missing ${l} text`);
+  };
+  if (data?.schema !== SCHEMA) return [`schema must be "${SCHEMA}", not ${JSON.stringify(data?.schema)}`];
+  for (const k of ["readings", "codebooks", "paths", "notes"]) if (!Array.isArray(data[k])) return [`"${k}" must be a list`];
+  if (data.readings.length !== 10) bad("readings", `expected 10, found ${data.readings.length}`);
+  for (const b of data.codebooks) if (!Array.isArray(b.labels)) return [`codebook ${b.id}: "labels" must be a list`];
+
+  const anchors = new Set();
+  const anchor = (id, where) => {
+    if (!id || /[\s{}"<>#]/.test(id)) bad(where, `unusable id ${JSON.stringify(id)}`);
+    if (anchors.has(id)) bad(where, `duplicate anchor ${id}`);
+    anchors.add(id);
+  };
+  const ref = (id, book, where) => {
+    if (!resolveId(data, id, book)) bad(where, `unknown label ${JSON.stringify(id)}`);
+  };
+  const cases = (list, where, book, not) => {
+    if (!Array.isArray(list)) return bad(where, "must be a list");
+    list.forEach((c, i) => {
+      const at = `${where}[${i}]`;
+      for (const k of ["uid", "law", "article", "quote", "mark"]) if (typeof c[k] !== "string" || !c[k]) bad(at, `missing ${k}`);
+      if (c.quote && c.mark && !c.quote.includes(c.mark)) bad(at, `mark ${JSON.stringify(c.mark)} is not in the quote`);
+      text(c.why, `${at}.why`);
+      if (not) ref(c.instead, book, `${at}.instead`);
+    });
+  };
+  const entry = (e, book, where) => {
+    text(e.name, `${where}.name`);
+    text(e.meaning, `${where}.meaning`);
+    text(e.test, `${where}.test`);
+    if (!STATUSES.includes(e.status)) bad(where, `unknown status ${JSON.stringify(e.status)}`);
+    cases(e.applies, `${where}.applies`, book, false);
+    cases(e.not_applies, `${where}.not_applies`, book, true);
+    const r = e.result;
+    if (!r) return bad(where, "missing result");
+    if (r.reading && r.reading !== "none" && !data.readings.some((x) => x.id === r.reading)) bad(where, `unknown reading ${r.reading}`);
+    if (!Array.isArray(r.ir_kinds)) bad(where, "result.ir_kinds must be a list");
+    if (!VIOLABLE.includes(r.violable)) bad(where, `violable must be yes, no or depends, not ${JSON.stringify(r.violable)}`);
+    text(r.text, `${where}.result.text`);
+    for (const o of r.otherwise ?? []) {
+      text(o.when, `${where}.otherwise.when`);
+      ref(o.label, book, `${where}.otherwise.label`);
+    }
+    for (const id of e.confused_with ?? []) ref(id, book, `${where}.confused_with`);
+  };
+
+  for (const e of data.readings) {
+    anchor(e.id, `reading ${e.id}`);
+    entry(e, null, `reading ${e.id}`);
+  }
+  for (const b of data.codebooks) {
+    anchor(`book-${b.id}`, `codebook ${b.id}`);
+    text(b.title, `codebook ${b.id}.title`);
+    text(b.intro, `codebook ${b.id}.intro`);
+    for (const l of b.labels) {
+      anchor(`${b.id}.${l.id}`, `label ${b.id}.${l.id}`);
+      entry(l, b.id, `label ${b.id}.${l.id}`);
+    }
+  }
+  for (const p of data.paths) {
+    if (!p.ending || !Array.isArray(p.steps) || !p.steps.length) { bad("paths", "a path needs an ending and steps"); continue; }
+    anchor(pathAnchor(p), `path ${p.ending}`);
+    for (const s of p.steps) {
+      text(s.question, `path ${p.ending}.question`);
+      if (!data.readings.some((r) => r.id === s.yes)) bad(`path ${p.ending}`, `unknown reading ${s.yes}`);
+    }
+  }
+  for (const n of data.notes) {
+    anchor(`note-${n.id}`, `note ${n.id}`);
+    text(n.title, `note ${n.id}.title`);
+    text(n.text, `note ${n.id}.text`);
+  }
+  return out;
+}
+
+/** Reads and checks the data. Throws with a message for the build log. */
+export function load({ file = process.env.LABEL_GUIDE, repo = root } = {}) {
+  const path = resolve(repo, file || DATA);
+  if (!existsSync(path)) {
+    throw new Error(`labels: ${file || DATA} is missing, so the labels page cannot be built.\n`
+      + "Copy it from a lawlean checkout: npm run sync:labels -- <lawlean checkout> [ref]");
+  }
+  const raw = readFileSync(path, "utf8");
+  const data = JSON.parse(raw);
+  let source = null;
+  if (!file) {
+    if (data.fixture) throw new Error(`labels: ${DATA} is a test fixture and must not be published`);
+    const record = resolve(repo, SOURCE);
+    source = existsSync(record) ? JSON.parse(readFileSync(record, "utf8")) : null;
+    if (source?.sha256 !== sha256(raw)) {
+      throw new Error(`labels: ${DATA} does not match ${SOURCE}. Do not edit the copy; run npm run sync:labels again.`);
+    }
+  }
+  const problems = problemsOf(data);
+  if (problems.length) throw new Error(`labels: ${file || DATA} is broken\n${problems.join("\n")}`);
+  return { data, source };
+}
+
+// ---- rendering --------------------------------------------------------------
+
+const T = {
+  en: {
+    paths: "Which is it? Start from the ending", pathLede: (n) => `The same ending can be read ${n} ways. Ask the questions in order and stop at the first yes.`,
+    yes: "Yes", no: "No: go on to the next question.",
+    overview: "The ten readings at a glance", reading: "Reading", line: "In one line", violable: "Can it be violated?", ir: "Form in the data (IR kind)",
+    v: { yes: "yes", no: "no", depends: "depends" }, readings: "The ten readings",
+    meaning: "What it means", test: "How to tell", applies: "Cases that fall under it", not: "Looks alike, but does not", result: "What follows",
+    instead: "Label it gets instead", confused: "Often confused with", noCase: "No example yet.", none: "no single reading", atom: "none",
+    readAs: "Read as", when: "Otherwise", provisional: "Provisional", provisionalNote: "Provisional: not yet decided; it may change.",
+    finer: "Finer labels", finerLede: "Labels used while sorting clauses, grouped by the list (codebook) they belong to. Each one ends up in one of the readings above, or in none.",
+    show: (n) => `Show the ${n} labels`, notes: "Notes", source: "Label data: lawlean", table: "Table of the ten readings",
+  },
+  ko: {
+    paths: "어느 쪽일까: 문장 끝에서 시작하기", pathLede: (n) => `같은 말끝이 ${n}가지로 읽힙니다. 질문을 순서대로 따져 처음 "예"가 나오는 곳이 답입니다.`,
+    yes: "예", no: "아니요: 다음 질문으로 갑니다.",
+    overview: "열 가지 해석 한눈에 보기", reading: "해석", line: "한 줄 설명", violable: "어길 수 있는가", ir: "자료상의 형태 (IR 종류)",
+    v: { yes: "있음", no: "없음", depends: "경우에 따라" }, readings: "열 가지 해석",
+    meaning: "뜻", test: "가려내는 방법", applies: "해당하는 경우", not: "비슷하지만 해당하지 않는 경우", result: "분류 결과",
+    instead: "대신 붙는 라벨", confused: "자주 헷갈리는 라벨", noCase: "아직 예가 없습니다.", none: "해석을 하나로 정하지 않음", atom: "없음",
+    readAs: "해석", when: "그렇지 않은 경우", provisional: "잠정", provisionalNote: "잠정: 아직 확정하지 않았으며 바뀔 수 있습니다.",
+    finer: "세부 라벨", finerLede: "조문을 나눌 때 쓰는 라벨을 라벨 목록(코드북)별로 묶었습니다. 각 라벨은 위의 해석 가운데 하나가 되거나, 하나로 정하지 않습니다.",
+    show: (n) => `라벨 ${n}개 펼치기`, notes: "참고", source: "라벨 자료: lawlean", table: "열 가지 해석 표",
+  },
+};
+
+const pathAnchor = (p) => `path-${p.ending.trim().replace(/\s+/g, "-").replace(/[{}"<>#]/g, "")}`;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Data text: escaped, with `code` spans; blank lines split paragraphs.
+const rich = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\s*\n\s*/g, " ");
+const paras = (s) => String(s).split(/\n\s*\n/).map((p) => `<p>${rich(p.trim())}</p>`).join("");
+// A Markdown heading is read by Markdown: every punctuation character that means something becomes an entity.
+const mdText = (s) => String(s).replace(/[\\`*_{}[\]<>&#|]/g, (c) => `&#${c.charCodeAt(0)};`);
+const firstSentence = (s) => s.split(/\n/)[0].split(/(?<=[.?!。])\s+/)[0];
+
+/** The quote with the last occurrence of the labelled ending marked. */
+export function marked(quote, mark) {
+  const at = quote.lastIndexOf(mark);
+  if (at < 0) return esc(quote);
+  return `${esc(quote.slice(0, at))}<mark>${esc(mark)}</mark>${esc(quote.slice(at + mark.length))}`;
+}
+
+export function render(data, lang, source = null) {
+  const t = T[lang];
+  const link = (id, book) => {
+    const r = resolveId(data, id, book);
+    return `<a href="#${esc(r.anchor)}">${esc(r.entry.name[lang])}</a>`;
+  };
+  const badge = (e) => (e.status === "provisional" ? ` <span class="lg-prov" title="${esc(t.provisionalNote)}">${t.provisional}</span>` : "");
+  const violable = (v) => `<span class="lg-v lg-v-${v}">${t.v[v]}</span>`;
+  const kinds = (list) => (list.length ? list.map((k) => `<code>${esc(k)}</code>`).join(", ") : t.atom);
+
+  const caseList = (list, book, not) => {
+    if (!list.length) return `<p class="lg-empty">${t.noCase}</p>`;
+    return `<ul class="lg-cases">${list.map((c) => [
+      `<li data-uid="${esc(c.uid)}">`,
+      `<blockquote lang="ko"><p>${marked(c.quote, c.mark)}</p></blockquote>`,
+      `<p class="lg-cite" lang="ko">${esc(c.law)} ${esc(c.article)}</p>`,
+      `<p>${rich(c.why[lang])}</p>`,
+      not ? `<p class="lg-instead">${t.instead}: ${link(c.instead, book)}</p>` : "",
+      `</li>`,
+    ].join("")).join("")}</ul>`;
+  };
+
+  const body = (e, book) => {
+    const r = e.result;
+    const read = r.reading && r.reading !== "none" ? link(r.reading, null) : t.none;
+    return [
+      e.status === "provisional" ? `<p class="lg-note">${t.provisionalNote}</p>` : "",
+      `<h4>${t.meaning}</h4>${paras(e.meaning[lang])}`,
+      `<p class="lg-test"><strong>${t.test}:</strong> ${rich(e.test[lang])}</p>`,
+      `<h4>${t.applies}</h4>${caseList(e.applies, book, false)}`,
+      `<h4>${t.not}</h4>${caseList(e.not_applies, book, true)}`,
+      e.confused_with?.length ? `<p>${t.confused}: ${e.confused_with.map((id) => link(id, book)).join(", ")}</p>` : "",
+      `<h4>${t.result}</h4>`,
+      `<dl class="lg-result"><div><dt>${t.readAs}</dt><dd>${read}</dd></div><div><dt>${t.violable}</dt><dd>${violable(r.violable)}</dd></div><div><dt>${t.ir}</dt><dd>${kinds(r.ir_kinds)}</dd></div></dl>`,
+      paras(r.text[lang]),
+      r.otherwise?.length ? `<p><strong>${t.when}</strong></p><ul>${r.otherwise.map((o) => `<li>${rich(o.when[lang])} &rarr; ${link(o.label, book)}</li>`).join("")}</ul>` : "",
+    ].join("\n");
+  };
+
+  const out = [];
+  const block = (...html) => out.push(html.filter(Boolean).join("\n"));
+
+  if (data.paths.length) {
+    block(`## ${t.paths} {#paths}`);
+    for (const p of data.paths) {
+      const ways = new Set(p.steps.map((s) => s.yes)).size;
+      block(`### <span lang="ko">${mdText(p.ending)}</span> {#${pathAnchor(p)}}`);
+      block(`<div class="lg-path">`, `<p>${esc(t.pathLede(ways))}</p>`, `<ol>`,
+        ...p.steps.map((s, i) => `<li><p class="lg-q">${rich(s.question[lang])}</p><p class="lg-a"><strong>${t.yes}</strong> &rarr; ${link(s.yes, null)}</p>${i < p.steps.length - 1 ? `<p class="lg-no">${t.no}</p>` : ""}</li>`),
+        `</ol>`, `</div>`);
+    }
+  }
+
+  block(`## ${t.overview} {#overview}`);
+  block(`<table class="lg-table" aria-label="${esc(t.table)}">`,
+    `<thead><tr><th scope="col">${t.reading}</th><th scope="col">${t.line}</th><th scope="col">${t.violable}</th><th scope="col">${t.ir}</th></tr></thead>`,
+    `<tbody>`,
+    ...data.readings.map((e) => `<tr><th scope="row">${link(e.id, null)}${badge(e)}</th><td data-th="${esc(t.line)}">${rich(firstSentence(e.meaning[lang]))}</td><td data-th="${esc(t.violable)}">${violable(e.result.violable)}</td><td data-th="${esc(t.ir)}">${kinds(e.result.ir_kinds)}</td></tr>`),
+    `</tbody>`, `</table>`);
+
+  block(`## ${t.readings} {#readings}`);
+  for (const e of data.readings) {
+    block(`### ${mdText(e.name[lang])} {#${e.id}}`);
+    block(`<div class="lg-entry">`, badge(e) ? `<p>${badge(e).trim()}</p>` : "", body(e, null), `</div>`);
+  }
+
+  const books = data.codebooks.filter((b) => b.labels.length);
+  if (books.length) {
+    block(`## ${t.finer} {#finer}`);
+    block(`<p>${t.finerLede}</p>`);
+    for (const b of books) {
+      block(`### ${mdText(b.title[lang])} {#book-${b.id}}`);
+      block(`<div class="lg-book">`, paras(b.intro[lang]),
+        `<details class="lg-fold"><summary>${t.show(b.labels.length)}</summary>`,
+        ...b.labels.map((l) => [
+          `<div class="lg-label">`,
+          `<h4 id="${esc(`${b.id}.${l.id}`)}">${esc(l.name[lang])}${badge(l)}</h4>`,
+          body(l, b.id),
+          `</div>`,
+        ].join("\n")),
+        `</details>`, `</div>`);
+    }
+  }
+
+  if (data.notes.length) {
+    block(`## ${t.notes} {#notes}`);
+    for (const n of data.notes) {
+      block(`### ${mdText(n.title[lang])} {#note-${n.id}}`);
+      block(`<div class="lg-notes">${paras(n.text[lang])}</div>`);
+    }
+  }
+
+  if (source?.commit) {
+    block(`<p class="lg-source">${t.source} <a href="${esc(source.repo)}/commit/${esc(source.commit)}"><code>${esc(source.commit.slice(0, 7))}</code></a></p>`);
+  }
+  return `${out.join("\n\n")}\n`;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  try {
+    const { data, source } = load();
+    if (process.argv.includes("--check")) {
+      console.log(`labels: ok (${data.readings.length} readings, ${data.codebooks.reduce((n, b) => n + b.labels.length, 0)} finer labels, ${data.paths.length} paths, ${data.notes.length} notes)`);
+    } else {
+      process.stdout.write(JSON.stringify(Object.fromEntries(LANGS.map((l) => [l, render(data, l, source)]))));
+    }
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}
