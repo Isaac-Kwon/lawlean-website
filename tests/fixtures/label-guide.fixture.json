@@ -337,8 +337,39 @@
    },
    "confused_with": [],
    "contrast": {
-    "en": "(fixture) how this reading differs from its neighbour",
-    "ko": "(시험용) how this reading differs from its neighbour"
+    "with": "no_power",
+    "how": {
+     "en": "(fixture) how this reading differs from its neighbour\n\nA second paragraph.",
+     "ko": "(시험용) how this reading differs from its neighbour\n\nA second paragraph."
+    },
+    "pair": [
+     {
+      "uid": "L001706.A674_6.P1",
+      "start": 55,
+      "end": 63,
+      "law": "민법",
+      "article": "제674조의6제1항",
+      "quote": "그 시정에 지나치게 많은 비용이 들거나 그 밖에 시정을 합리적으로 기대할 수 없는 경우에는 시정을 청구할 수 없다.",
+      "mark": "청구할 수 없다",
+      "why": {
+       "en": "(fixture) why this sentence is here",
+       "ko": "(시험용) why this sentence is here"
+      }
+     },
+     {
+      "uid": "L001706.A10.P4",
+      "start": 49,
+      "end": 57,
+      "law": "민법",
+      "article": "제10조제4항",
+      "quote": "일용품의 구입 등 일상생활에 필요하고 그 대가가 과도하지 아니한 법률행위는 성년후견인이 취소할 수 없다.",
+      "mark": "취소할 수 없다",
+      "why": {
+       "en": "(fixture) why this sentence is here",
+       "ko": "(시험용) why this sentence is here"
+      }
+     }
+    ]
    }
   },
   {
@@ -552,15 +583,41 @@
      "confused_with": [
       "prohibition"
      ],
-     "contrast": [
-      {
-       "label": "hs2-cannot/other",
-       "text": {
-        "en": "(fixture) how the two differ",
-        "ko": "(시험용) how the two differ"
+     "contrast": {
+      "with": "hs2-cannot/other",
+      "how": {
+       "en": "(fixture) how the two differ",
+       "ko": "(시험용) how the two differ"
+      },
+      "pair": [
+       {
+        "uid": "L001706.A56",
+        "start": 22,
+        "end": 28,
+        "law": "민법",
+        "article": "제56조",
+        "quote": "사단법인의 사원의 지위는 양도 또는 상속할 수 없다.",
+        "mark": "할 수 없다",
+        "why": {
+         "en": "(fixture) why this sentence is here",
+         "ko": "(시험용) why this sentence is here"
+        }
+       },
+       {
+        "uid": "L001719.A65.P1",
+        "start": 34,
+        "end": 42,
+        "law": "국가공무원법",
+        "article": "제65조제1항",
+        "quote": "공무원은 정당이나 그 밖의 정치단체의 결성에 관여하거나 이에 가입할 수 없다.",
+        "mark": "가입할 수 없다",
+        "why": {
+         "en": "(fixture) why this sentence is here",
+         "ko": "(시험용) why this sentence is here"
+        }
        }
-      }
-     ]
+      ]
+     }
     },
     {
      "id": "hs2-cannot/mixed",
@@ -756,7 +813,7 @@
       "en": "(fixture) question 0: is it a whole sentence?",
       "ko": "(시험용) question 0: is it a whole sentence?"
      },
-     "yes": null
+     "yes": "factual"
     },
     {
      "question": {
@@ -792,6 +849,25 @@
       "ko": "(시험용) question 5: is it prohibition?"
      },
      "yes": "prohibition"
+    }
+   ]
+  },
+  {
+   "ending": "한다 (단순 현재형)",
+   "steps": [
+    {
+     "question": {
+      "en": "(fixture) is it a purpose?",
+      "ko": "(시험용) is it a purpose?"
+     },
+     "yes": "constitutive"
+    },
+    {
+     "question": {
+      "en": "(fixture) does a body act?",
+      "ko": "(시험용) does a body act?"
+     },
+     "yes": null
     }
    ]
   }

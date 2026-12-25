@@ -12,11 +12,12 @@
 .lg-table tbody th { font-weight: 700; }
 
 .md-typeset .lg-v { white-space: nowrap; }
-.md-typeset .lg-prov { display: inline-block; border: 1px dashed currentColor; border-radius: .2em; padding: 0 .35em; font-size: .7rem; font-weight: 400; color: var(--md-default-fg-color--light); vertical-align: middle; }
+.md-typeset .lg-prov { display: inline-block; border: 1px dashed currentColor; border-radius: .2em; padding: 0 .35em; line-height: 1.4; white-space: nowrap; font-size: .65rem; font-weight: 400; color: var(--md-default-fg-color--light); vertical-align: middle; }
 
 .md-typeset .lg-entry h4, .md-typeset .lg-label h4:not(.lg-name) { margin: 1.3em 0 .5em; font-size: .8rem; text-transform: none; color: var(--md-default-fg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); padding-bottom: .2em; }
 .md-typeset .lg-label h4.lg-name { margin: 0 0 .5em; font-size: 1rem; text-transform: none; color: var(--md-default-fg-color); overflow-wrap: anywhere; }
-.md-typeset .lg-contrast { margin: .5em 0; }
+.md-typeset .lg-contrast { margin: 1em 0; }
+.md-typeset .lg-side { font-size: .72rem; }
 
 .md-typeset ul.lg-cases { list-style: none; margin-left: 0; padding: 0; }
 .md-typeset ul.lg-cases > li { margin: 0 0 1.1em; }
@@ -43,8 +44,9 @@
   .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lg-table tr { border-bottom: 1px solid var(--md-default-fg-color--lighter); padding: .6em 0; }
   .lg-table th, .lg-table td { border: 0; padding: .1em 0; }
-  .lg-table td[data-th]::before { content: attr(data-th) ": "; color: var(--md-default-fg-color--light); }
+  .lg-table td[data-th]::before { content: attr(data-th); margin-right: .6em; color: var(--md-default-fg-color--light); }
   .md-typeset .lg-result dt { min-width: 0; }
-  .md-typeset .lg-result dt::after { content: ":"; }
 }
 .md-typeset .lg-entry { border-bottom: 1px solid var(--md-default-fg-color--lighter); padding-bottom: 1em; }
+/* the headings of the readings and of the endings stand out from the four parts under them */
+.md-typeset h3:has(+ .lg-entry), .md-typeset h3:has(+ .lg-path) { font-weight: 700; color: var(--md-default-fg-color); }

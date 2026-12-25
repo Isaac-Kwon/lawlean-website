@@ -94,6 +94,14 @@ export function problemsOf(data) {
       ref(o.label, book, `${where}.otherwise.label`);
     }
     for (const id of e.confused_with ?? []) ref(id, book, `${where}.confused_with`);
+    if (e.applies_none !== undefined) text(e.applies_none, `${where}.applies_none`);
+    if (e.contrast !== undefined) {
+      const c = e.contrast;
+      ref(c.with, book, `${where}.contrast.with`);
+      text(c.how, `${where}.contrast.how`);
+      if (!Array.isArray(c.pair)) bad(`${where}.contrast.pair`, "must be a list");
+      else for (const x of c.pair) if (!x.quote || !x.quote.includes(x.mark)) bad(`${where}.contrast.pair`, "needs a quote that holds its mark");
+    }
   };
 
   for (const e of data.readings) {
@@ -155,29 +163,29 @@ export function load({ file = process.env.LABEL_GUIDE, repo = root } = {}) {
 const T = {
   en: {
     paths: "Which is it? Start from the ending", pathLede: (n) => `The same ending can be read ${n} ways. Ask the questions in order and stop at the first yes.`,
-    yes: "Yes", no: "No: go on to the next question.", next: "go on to the next question.", contrast: "In contrast",
+    yes: "Yes", no: "No: go on to the next question.", open: "no fixed reading: judge by the act itself.", order: "Ask the questions in order and stop at the first yes.", contrast: "Compare with",
     overview: "The ten readings at a glance", reading: "Reading", line: "In one line", violable: "Can it be violated?", ir: "Form in the data (IR kind)",
     v: { yes: "yes", no: "no", depends: "depends" }, readings: "The ten readings",
-    meaning: "What it means", test: "How to tell", applies: "Cases that fall under it", not: "Looks alike, but does not", result: "What follows",
+    meaning: "Meaning", test: "How to tell", applies: "Applies", not: "Does not apply", result: "Resulting classification",
     instead: "Label it gets instead", confused: "Often confused with", noCase: "No example yet.", none: "no single reading", atom: "none",
     readAs: "Read as", when: "Otherwise", provisional: "Provisional", provisionalNote: "Provisional: not yet decided; it may change.",
-    finer: "Finer labels", finerLede: "Labels used while sorting clauses, grouped by the list (codebook) they belong to. Each one ends up in one of the readings above, or in none.",
+    finer: "Finer labels", later: "Finer labels, grouped by codebook, will follow.", finerLede: "Labels used while sorting clauses, grouped by the list (codebook) they belong to. Each one ends up in one of the readings above, or in none.",
     show: (n) => `Show the ${n} labels`, notes: "Notes", source: "Label data: lawlean", table: "Table of the ten readings",
   },
   ko: {
     paths: "어느 쪽일까: 문장 끝에서 시작하기", pathLede: (n) => `같은 말끝이 ${n}가지로 읽힙니다. 질문을 순서대로 따져 처음 "예"가 나오는 곳이 답입니다.`,
-    yes: "예", no: "아니요: 다음 질문으로 갑니다.", next: "다음 질문으로 갑니다.", contrast: "견주어 보기",
+    yes: "예", no: "아니요: 다음 질문으로 갑니다.", open: "정해진 해석이 없습니다. 행위의 내용을 보고 판단합니다.", order: "질문을 순서대로 따져 처음 \"예\"가 나오는 곳을 봅니다.", contrast: "비교 대상:",
     overview: "열 가지 해석 한눈에 보기", reading: "해석", line: "한 줄 설명", violable: "어길 수 있는가", ir: "자료상의 형태 (IR 종류)",
     v: { yes: "있음", no: "없음", depends: "경우에 따라" }, readings: "열 가지 해석",
-    meaning: "뜻", test: "가려내는 방법", applies: "해당하는 경우", not: "비슷하지만 해당하지 않는 경우", result: "분류 결과",
+    meaning: "뜻", test: "가려내는 방법", applies: "해당하는 경우", not: "해당하지 않는 경우", result: "그에 따른 분류",
     instead: "대신 붙는 라벨", confused: "자주 헷갈리는 라벨", noCase: "아직 예가 없습니다.", none: "해석을 하나로 정하지 않음", atom: "없음",
     readAs: "해석", when: "그렇지 않은 경우", provisional: "잠정", provisionalNote: "잠정: 아직 확정하지 않았으며 바뀔 수 있습니다.",
-    finer: "세부 라벨", finerLede: "조문을 나눌 때 쓰는 라벨을 라벨 목록(코드북)별로 묶었습니다. 각 라벨은 위의 해석 가운데 하나가 되거나, 하나로 정하지 않습니다.",
+    finer: "세부 라벨", later: "코드북별 세부 라벨은 이어서 싣습니다.", finerLede: "조문을 나눌 때 쓰는 라벨을 라벨 목록(코드북)별로 묶었습니다. 각 라벨은 위의 해석 가운데 하나가 되거나, 하나로 정하지 않습니다.",
     show: (n) => `라벨 ${n}개 펼치기`, notes: "참고", source: "라벨 자료: lawlean", table: "열 가지 해석 표",
   },
 };
 
-const pathAnchor = (p) => `path-${p.ending.trim().replace(/\s+/g, "-").replace(/[{}"<>#]/g, "")}`;
+const pathAnchor = (p) => `path-${p.ending.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Data text: escaped, with `code` spans; blank lines split paragraphs.
 const rich = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\s*\n\s*/g, " ");
@@ -200,6 +208,7 @@ export function render(data, lang, source = null) {
     return `<a href="#${esc(r.anchor)}">${esc(r.entry.name[lang])}</a>`;
   };
   const badge = (e) => (e.status === "provisional" ? ` <span class="lg-prov" title="${esc(t.provisionalNote)}">${t.provisional}</span>` : "");
+  const provisional = (e) => (e.status === "provisional" ? `<p class="lg-note">${t.provisionalNote}</p>` : "");
   const violable = (v) => `<span class="lg-v lg-v-${v}">${t.v[v]}</span>`;
   const kinds = (list) => (list.length ? list.map((k) => `<code>${esc(k)}</code>`).join(", ") : t.atom);
 
@@ -207,7 +216,7 @@ export function render(data, lang, source = null) {
     + (c.law ? `<p class="lg-cite" lang="ko">${esc(c.law)} ${esc(c.article ?? "")}</p>` : "");
 
   const caseList = (list, book, not, none) => {
-    if (!list.length) return loose(none, book) || `<p class="lg-empty">${t.noCase}</p>`;
+    if (!list.length) return optional(none) || `<p class="lg-empty">${t.noCase}</p>`;
     return `<ul class="lg-cases">${list.map((c) => [
       `<li data-uid="${esc(c.uid)}">`,
       quoted(c),
@@ -217,32 +226,33 @@ export function render(data, lang, source = null) {
     ].join("")).join("")}</ul>`;
   };
 
-  // The optional fields (applies_none, contrast): text, a quoted case, a reference to another label, or a list
-  // of those. What cannot be read that way is left out rather than stopping the build.
-  const loose = (v, book) => {
-    if (!v) return "";
-    if (typeof v === "string") return paras(v);
-    if (Array.isArray(v)) return v.map((x) => loose(x, book)).join("");
-    if (typeof v !== "object") return "";
-    if (typeof v[lang] === "string") return paras(v[lang]);
-    const id = [v.label, v.with, v.id, v.instead].find((x) => resolveId(data, x, book));
-    const own = typeof v.quote === "string" ? quoted(v) : "";
-    const said = [v.text, v.why, v.difference, v.note].map((x) => loose(x, book)).join("");
-    const inner = ["cases", "items"].map((k) => loose(v[k], book)).join("");
-    const to = id ? `<p>${link(id, book)}</p>` : "";
-    return to || own || said || inner ? `<div class="lg-contrast">${to}${own}${said}${inner}</div>` : "";
+  // An optional {en, ko} text; anything else is left out rather than stopping the build.
+  const optional = (v) => (typeof v?.[lang] === "string" ? paras(v[lang]) : "");
+
+  // The entry against its nearest neighbour: how they differ, then one sentence of each.
+  const contrast = (e, book) => {
+    const c = e.contrast;
+    if (!c?.with) return "";
+    const sides = [link(e.id, book), link(c.with, book)];
+    return [
+      `<div class="lg-contrast">`,
+      `<p><strong>${t.contrast}</strong> ${sides[1]}</p>`,
+      optional(c.how),
+      c.pair?.length ? `<ul class="lg-cases">${c.pair.slice(0, 2).map((x, i) => `<li><p class="lg-side">${sides[i]}</p>${quoted(x)}</li>`).join("")}</ul>` : "",
+      `</div>`,
+    ].join("");
   };
 
   const body = (e, book) => {
     const r = e.result;
     const read = r.reading && r.reading !== "none" ? link(r.reading, null) : t.none;
     return [
-      e.status === "provisional" ? `<p class="lg-note">${t.provisionalNote}</p>` : "",
       `<h4>${t.meaning}</h4>${paras(e.meaning[lang])}`,
       `<p class="lg-test"><strong>${t.test}:</strong> ${rich(e.test[lang])}</p>`,
+      optional(e.note),
       `<h4>${t.applies}</h4>${caseList(e.applies, book, false, e.applies_none)}`,
       `<h4>${t.not}</h4>${caseList(e.not_applies, book, true)}`,
-      loose(e.contrast, book) ? `<p><strong>${t.contrast}</strong></p>${loose(e.contrast, book)}` : "",
+      contrast(e, book),
       e.confused_with?.length ? `<p>${t.confused}: ${e.confused_with.map((id) => link(id, book)).join(", ")}</p>` : "",
       `<h4>${t.result}</h4>`,
       `<dl class="lg-result"><div><dt>${t.readAs}</dt><dd>${read}</dd></div><div><dt>${t.violable}</dt><dd>${violable(r.violable)}</dd></div><div><dt>${t.ir}</dt><dd>${kinds(r.ir_kinds)}</dd></div></dl>`,
@@ -257,13 +267,14 @@ export function render(data, lang, source = null) {
   if (data.paths.length) {
     block(`## ${t.paths} {#paths}`);
     for (const p of data.paths) {
-      const ways = new Set(p.steps.map((s) => s.yes).filter(Boolean)).size;
+      // A count is only said when every question leads to a reading.
+      const ways = p.steps.every((s) => s.yes) ? new Set(p.steps.map((s) => s.yes)).size : 0;
       block(`### <span lang="ko">${mdText(p.ending)}</span> {#${pathAnchor(p)}}`);
-      block(`<div class="lg-path">`, `<p>${esc(t.pathLede(ways))}</p>`, `<ol>`,
+      block(`<div class="lg-path">`, `<p>${esc(ways > 1 ? t.pathLede(ways) : t.order)}</p>`, `<ol>`,
         ...p.steps.map((s, i) => [
           `<li><p class="lg-q">${rich(s.question[lang])}</p>`,
-          `<p class="lg-a"><strong>${t.yes}</strong> &rarr; ${s.yes ? link(s.yes, null) : t.next}</p>`,
-          s.yes && i < p.steps.length - 1 ? `<p class="lg-no">${t.no}</p>` : "",
+          `<p class="lg-a"><strong>${t.yes}</strong> &rarr; ${s.yes ? link(s.yes, null) : t.open}</p>`,
+          i < p.steps.length - 1 ? `<p class="lg-no">${t.no}</p>` : "",
           `</li>`,
         ].join("")),
         `</ol>`, `</div>`);
@@ -280,7 +291,7 @@ export function render(data, lang, source = null) {
   block(`## ${t.readings} {#readings}`);
   for (const e of data.readings) {
     block(`### ${mdText(e.name[lang])} {#${e.id}}`);
-    block(`<div class="lg-entry">`, badge(e) ? `<p>${badge(e).trim()}</p>` : "", body(e, null), `</div>`);
+    block(`<div class="lg-entry">`, provisional(e), body(e, null), `</div>`);
   }
 
   const books = data.codebooks.filter((b) => b.labels.length);
@@ -294,12 +305,15 @@ export function render(data, lang, source = null) {
         ...b.labels.map((l) => [
           `<div class="lg-label">`,
           `<h4 class="lg-name" id="${esc(fullId(l.id, b.id))}">${esc(l.name[lang])}${badge(l)}</h4>`,
+          provisional(l),
           body(l, b.id),
           `</div>`,
         ].join("\n")),
         `</details>`, `</div>`);
     }
   }
+
+  if (!books.length) block(`<p class="lg-note">${t.later}</p>`);
 
   if (data.notes.length) {
     block(`## ${t.notes} {#notes}`);

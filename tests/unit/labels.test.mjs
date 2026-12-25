@@ -64,30 +64,34 @@ for (const lang of ["en", "ko"]) {
   });
 }
 
-test("a path step without a reading goes on to the next question", () => {
+test("a path step without a reading says so instead of linking; then no count is given", () => {
   const out = render(fixture(), "en");
-  const step = out.slice(out.indexOf("question 0"), out.indexOf("question 1"));
-  assert.ok(step.includes("go on to the next question"));
-  assert.ok(!step.includes("href="));
   assert.ok(out.includes("can be read 5 ways"));
+  const open = out.slice(out.indexOf("{#path-한다-단순-현재형}"), out.indexOf("{#overview}"));
+  const step = open.slice(open.indexOf("does a body act?"));
+  assert.ok(step.includes("no fixed reading"));
+  assert.ok(!step.includes("href="));
+  assert.ok(!open.includes("ways"));
 });
 
-test("optional fields are shown; unknown ones are ignored", () => {
+test("optional fields: applies_none and contrast are shown, unknown ones ignored", () => {
   const d = fixture();
   assert.deepEqual(problemsOf(d), []);
   const out = render(d, "en");
-  for (const part of ["no sentence is quoted for this label", "how the two differ", "how this reading differs", "this ending never gives a duty"]) assert.ok(out.includes(part), part);
-  d.readings[0].contrast = [{ quote: "갱신할 수 없다.", law: "민법", article: "제1조", why: { en: "quoted contrast", ko: "x" } }, 7, {}];
-  assert.ok(render(d, "en").includes("quoted contrast"));
+  for (const part of ["no sentence is quoted for this label", "how the two differ", "<p>A second paragraph.</p>", "this ending never gives a duty", 'Compare with</strong> <a href="#no_power">']) assert.ok(out.includes(part), part);
+  d.readings[6].contrast.with = "nowhere";
+  d.readings[6].contrast.pair[0].mark = "없는 말";
+  assert.match(problemsOf(d).join("\n"), /contrast\.with[\s\S]*contrast\.pair/);
 });
 
 test("no codebooks: no finer section, the rest stands", () => {
   const d = fixture();
   d.codebooks = [];
-  for (const r of d.readings) r.contrast = undefined;
+  for (const r of d.readings) delete r.contrast;
   assert.deepEqual(problemsOf(d), []);
   const out = render(d, "ko");
   assert.ok(!out.includes("{#finer}"));
+  assert.ok(out.includes("세부 라벨은 이어서"));
   assert.ok(out.includes("{#notes}"));
 });
 
