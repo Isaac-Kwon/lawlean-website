@@ -42,13 +42,13 @@ Take Article 15(1) of the Personal Information Protection Act:
 Provisions and norms do not pair off one to one. The single sentence of Article 15(1) holds two permissions, to collect and to use. In the other direction, knowing one norm often takes a main clause, a proviso, a definition and a decree read together.
 
 !!! note "The term"
-    The Korean word 법명제 is used in more than one way. It can translate the German *Rechtssatz* and mean the sentence of a legal norm itself, or it can mean a statement about the law. Here it has the second sense: **a statement of what the law is**. One can ask whether it is right, but unlike a mathematical proposition it is not settled by proof.
+    The Korean word 법명제 is used in more than one way. The German *Rechtssatz* already varies by author: for Larenz it is the sentence that contains a legal norm, for the later Kelsen the statement by which legal science describes that norm. 법명제 also translates Dworkin's "propositions of law". Here it means a statement about the law: **a statement of what the law is**. One can ask whether it is right, but unlike a mathematical proposition it is not settled by proof.
 
 ## Commands are neither true nor false {#jorgensen}
 
-A legal proposition differs from a mathematical one; a norm is not a proposition at all. "Close the door" can be obeyed or disobeyed, but it cannot be true or false. Logical inference, however, leads from true premises to true conclusions. So what does it mean to infer one norm from another? This is known as Jørgensen's dilemma.[^jorgensen]
+A legal proposition differs from a mathematical one; a norm is not a proposition at all. "Close the door" can be obeyed or disobeyed, but it cannot be true or false. Logical inference, however, leads from true premises to true conclusions. So an imperative should be unable to serve as a premise or a conclusion. Yet "Keep your promises; this is a promise; therefore keep it" looks like a sound inference. This difficulty, raised by Jørgensen,[^jorgensen] is known as Jørgensen's dilemma.
 
-One widely used answer separates a norm from a **proposition about the norm**. Von Wright[^wright] worked the distinction out, and Kelsen[^kelsen] likewise separated the norm that makes law (*Rechtsnorm*) from the sentence that describes it (*Rechtssatz*). "Close the door" has no truth value. "There is a rule to close the door, and he broke it" does.
+One widely used answer separates a norm from a **proposition about the norm**. Von Wright[^wright] distinguished norms from norm-propositions, which say that such and such a norm exists. Kelsen[^kelsen] likewise held that a legal norm (*Rechtsnorm*), made by legal organs, is only valid or invalid, while the sentence by which legal science describes it (*Rechtssatz*) can be true or false. "Close the door" has no truth value. "There is a rule to close the door" does.
 
 Lawlean expresses this distinction in types. A `Norm` is not a proposition but a **value**: a record of subject, condition, act and exceptions, with nothing in it to prove or refute. Formal propositions appear when we say something about that value.
 
@@ -68,7 +68,9 @@ The basic shape of a legal proposition is "if the conditions are met, the effect
 
 > For all `w` and `x`: if the conditions hold of `x` in `w`, so does the effect.
 
-A single provision rarely has this whole shape. Many become a full legal proposition only when combined with others; Larenz called them **incomplete legal sentences**. This is why the references between provisions are linked first.
+A single provision rarely has this whole shape. Many become a full legal proposition only when combined with others; Larenz called them **incomplete legal sentences** (*unvollständige Rechtssätze*). He listed explanatory, restrictive and referring ones, and treated statutory fictions as a form of reference. This is why the references between provisions are linked first.
+
+The table below is Lawlean's own extension of this idea to the style of Korean statutes. Delegation and presumption are not items in Larenz's list.
 
 | What the provision contributes | Example | Lean |
 |---|---|---|
@@ -129,7 +131,7 @@ The contrary reading does not come for free either. "With consent, one may colle
 Lean checks one thing, a mathematical proposition: **that the conclusion follows from the premises**. It does not check that the legal proposition is right. In particular, it does not guarantee
 
 - that the provision was turned into the right norm. A person has to compare the two;
-- that the chosen interpretation is right. Dworkin[^dworkin] made the question of what makes propositions of law true central to legal philosophy. Lawlean does not answer it. It only shows which answer was assumed;
+- that the chosen interpretation is right. Dworkin[^dworkin] held that propositions of law are true or false in virtue of other, more familiar propositions, which he called the "grounds of law". Lawyers disagree about what those grounds are. Lawlean does not answer it. It only shows which answer was assumed;
 - that the conclusion is just. Results that look like conflicts or gaps are **review candidates**, not errors.
 
 There is still a clear gain. Someone who disagrees with a conclusion can point to the premise they disagree with. The argument moves from the conclusion to the premises.
@@ -140,9 +142,9 @@ There is still a clear gain. Someone who disagrees with a conclusion can point t
 - [Lean design](lean/index.md): the fields of `Norm` and the notions derived from it.
 - [Law-specific problems](lean/legal.md): time, conflict resolution, 준용, deeming and presumption.
 
-[^jorgensen]: Jørgen Jørgensen, "Imperatives and Logic", *Erkenntnis* 7 (1937/38).
+[^jorgensen]: Jørgen Jørgensen, "Imperatives and Logic", *Erkenntnis* 7 (1937/38), pp. 288–296; the difficulty is stated on p. 290.
 [^wright]: Georg Henrik von Wright, *Norm and Action* (1963).
-[^kelsen]: Hans Kelsen, *Reine Rechtslehre*, 2nd ed. (1960).
-[^larenz]: Karl Larenz, *Methodenlehre der Rechtswissenschaft* (first ed. 1960).
-[^hart]: H. L. A. Hart, *The Concept of Law* (1961), ch. VII.
+[^kelsen]: Hans Kelsen, *Reine Rechtslehre*, 2nd ed. (1960), pp. 76–77.
+[^larenz]: Karl Larenz, *Methodenlehre der Rechtswissenschaft*, 6th ed. (1991), pp. 250 ff.; incomplete legal sentences pp. 257 ff.
+[^hart]: H. L. A. Hart, *The Concept of Law* (1961), ch. VII, section 1, "The Open Texture of Law". The term itself comes from F. Waismann.
 [^dworkin]: Ronald Dworkin, *Law's Empire* (1986), ch. 1.
