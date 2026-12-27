@@ -129,7 +129,7 @@ The contrary reading does not come for free either. "With consent, one may colle
 Lean checks one thing, a mathematical proposition: **that the conclusion follows from the premises**. It does not check that the legal proposition is right. In particular, it does not guarantee
 
 - that the provision was turned into the right norm. A person has to compare the two;
-- that the chosen interpretation is right. Dworkin[^dworkin] held that propositions of law are true or false in virtue of other, more familiar propositions, which he called the "grounds of law". Lawlean does not answer it. It only shows which answer was assumed;
+- that the chosen interpretation is right. Dworkin[^dworkin] held that propositions of law are true or false in virtue of other, more familiar propositions, which he called the "grounds of law". Lawlean does not decide which grounds are right. It only shows which interpretation was assumed;
 - that the conclusion is just. Results that look like conflicts or gaps are **review candidates**, not errors.
 
 There is still a clear gain. Someone who disagrees with a conclusion can point to the premise they disagree with. The argument moves from the conclusion to the premises.
