@@ -77,6 +77,7 @@ plugins:
             Interpretation example: 해석예시
             Docs: 문서
             Getting started: 시작하기
+            Legal propositions: 법명제
             Methodology: 방법론
             Labels: 라벨 해설
             How the figures are checked: 수치 검증 방법
@@ -131,6 +132,7 @@ nav:
   - Docs:
       - docs/index.md
       - Getting started: docs/getting-started.md
+      - Legal propositions: docs/legal-proposition.md
       - Methodology: docs/methodology.md
       - Labels: docs/labels.md
       - How the figures are checked: docs/audit.md

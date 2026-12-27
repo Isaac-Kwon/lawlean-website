@@ -23,6 +23,7 @@ flowchart LR
 
 ## Design notes
 
+- **Legal propositions are not mathematical propositions.** What Lean checks is a mathematical proposition modelled on the legal one. The edition, the interpretation and the facts are stated as premises, and Lean confirms only that the conclusion follows from them. → [Legal propositions](legal-proposition.md)
 - **The LLM only gets what rules leave over.** IDs, structure, reference resolution and the scope of defined terms are all produced first by deterministic (reproducible) scripts. The LLM receives that result as an input *packet*, so when a model gets something wrong, the stage where it went wrong can be traced.
 - **Every unit gets a stable ASCII ID.** `L011357.A15.P1` = Personal Information Protection Act, Article 15(1). The same ID is used as the Lean name, file name and DB key. → [ID scheme](ids.md)
 - **Two layers for the large cycle between laws.** The cross-reference graph has a strongly connected component of about 2,280 laws (2,295 listed; estimate, 95%: 2,226 to 2,295), so there is no import order at the level of whole laws. Splitting defined terms (vocabulary layer) from norms (norm layer) works around this. → [Lean design](lean/index.md)
@@ -47,6 +48,7 @@ flowchart LR
 |---|---|
 | Run it yourself | [Getting started](getting-started.md) |
 | Run everything unattended | [Getting started › Everything at once](getting-started.md#run-all) |
+| How legal propositions differ from mathematical ones | [Legal propositions](legal-proposition.md) |
 | Why it is designed this way | [Methodology](methodology.md) |
 | What each script produces | [Pipeline](pipeline/index.md) |
 | LLM prompts and server setup | [4. LLM tasks](pipeline/llm.md) |

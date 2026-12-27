@@ -63,6 +63,16 @@ hide: [navigation, toc, footer]
 </section>
 
 
+<section class="lx-section lx-alt" id="proposition">
+<h2 class="lx-h2">Legal propositions are not mathematical propositions</h2>
+<p class="lx-sub">A legal proposition (법명제) such as “this collection was lawful” is not settled by proof alone. It rests on interpretation and facts, changes with amendments and case law, and is finally decided by a court. What Lean handles is not the legal proposition itself but a mathematical proposition modelled on it.</p>
+<div class="lx-grid2">
+<div class="lx-feat"><h3>Conflict without collapse</h3><p>In mathematics a contradiction brings the system down. In law a conflict is a problem to resolve. Norms are therefore not axioms but values (<code>Norm</code>) holding a subject, a condition and an act, so provisions that conflict can be handled together.</p></div>
+<div class="lx-feat"><h3>Conclusions with their premises</h3><p>What Lean proves is “if this edition, this interpretation and these facts are accepted, this conclusion follows”. With the premises written down, someone who disagrees with a conclusion can point to the premise they reject.</p></div>
+</div>
+<p class="lx-more"><a href="docs/legal-proposition/">Read the theory →</a></p>
+</section>
+
 <section class="lx-section">
 <h2 class="lx-h2">Pipeline</h2>
 <p class="lx-sub">Scripts handle IDs, structure and references. The language model only sees what the rules leave over, so an error can be traced back to the stage that caused it.</p>

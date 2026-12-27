@@ -63,6 +63,16 @@ hide: [navigation, toc, footer]
 </section>
 
 
+<section class="lx-section lx-alt" id="proposition">
+<h2 class="lx-h2">법명제는 수학적 명제가 아니다</h2>
+<p class="lx-sub">“이 수집은 적법하다”와 같은 법명제는 증명만으로 정해지지 않습니다. 해석과 사실에 기대고, 개정과 판례로 달라지며, 마지막에는 법원이 판단합니다. Lean이 다루는 것은 법명제 자체가 아니라 그것을 본뜬 수학적 명제입니다.</p>
+<div class="lx-grid2">
+<div class="lx-feat"><h3>충돌해도 무너지지 않게</h3><p>수학에서 모순은 체계를 무너뜨리지만, 법에서 충돌은 풀어야 할 문제입니다. 그래서 규범을 공리가 아니라 주체·조건·행위를 담은 값(<code>Norm</code>)으로 둡니다. 충돌하는 조문도 함께 다룰 수 있습니다.</p></div>
+<div class="lx-feat"><h3>전제를 드러낸 결론</h3><p>Lean이 증명하는 것은 “이 판본, 이 해석, 이 사실을 받아들이면 이 결론이 나온다”입니다. 전제를 적어 두면, 결론에 동의하지 않는 사람이 어느 전제에 동의하지 않는지 짚을 수 있습니다.</p></div>
+</div>
+<p class="lx-more"><a href="docs/legal-proposition/">법명제 이론 읽기 →</a></p>
+</section>
+
 <section class="lx-section">
 <h2 class="lx-h2">처리 단계</h2>
 <p class="lx-sub">ID와 구조, 참조는 스크립트가 처리합니다. 언어모델은 규칙으로 풀리지 않는 부분만 맡기 때문에, 오류가 어느 단계에서 생겼는지 추적할 수 있습니다.</p>
