@@ -40,7 +40,15 @@ Decisions are **interpretation, not norms**. An `Interpretation` records a holdi
 
 ## 4. Three-valued verdicts (`Verdict`)
 
-`Judged I c w x v` specifies whether concept `c` holds in situation `(w, x)` under interpretation set `I`: `.yes`, `.no`, or `.undetermined` when `I` implies neither. **Undetermined points are exactly where discretion and judicial judgment live**, and counting them across all statutes is itself a result.
+`Judged I c w x v` specifies whether concept `c` holds in situation `(w, x)` under interpretation set `I`. The meaning of the concept is open, so it looks at **every reading** that is compatible with `I` (`InterpSet.Admits`).
+
+| Verdict | Meaning |
+|---|---|
+| `.yes` | it holds under every admitted reading |
+| `.no` | it holds under no admitted reading |
+| `.undetermined` | some admitted readings make it hold and others do not |
+
+Suppose the only holding says "these facts are justifiable grounds". A situation with those facts is `.yes`; one without them is `.undetermined`, because a sufficient condition does not settle the cases where it is absent. **Undetermined points are exactly where discretion and judicial judgment live**, and counting them across all statutes is itself a result.
 
 ## Hierarchy and jurisdiction
 

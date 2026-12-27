@@ -44,13 +44,13 @@ Provisions and norms do not pair off one to one. The single sentence of Article 
 !!! note "The term"
     The Korean word 법명제 is used in more than one way. It can mean the sentence of a legal norm itself, or a statement about the law. Here it has the second sense: **a statement of what the law is**. One can ask whether it is right, but unlike a mathematical proposition it is not settled by proof.
 
-## Commands are neither true nor false {#jorgensen}
+## Commands are neither true nor false {#commands}
 
-A legal proposition differs from a mathematical one; a norm is not a proposition at all. "Close the door" can be obeyed or disobeyed, but it cannot be true or false. Logical inference, however, leads from true premises to true conclusions. So an imperative should be unable to serve as a premise or a conclusion. Yet "Keep your promises; this is a promise; therefore keep it" looks like a sound inference. This difficulty, raised by Jørgensen,[^jorgensen] is known as Jørgensen's dilemma.
+A legal proposition differs from a mathematical one; a norm is not a proposition at all. "Close the door" can be obeyed or disobeyed, but it cannot be true or false. Logical inference, however, leads from true premises to true conclusions. So an imperative should be unable to serve as a premise or a conclusion. Yet "Keep your promises; this is a promise; therefore keep it" looks like a sound inference. Anyone who wants to treat commands logically has to deal with this difficulty first.
 
-One widely used answer separates a norm from a **proposition about the norm**. Von Wright[^wright] distinguished norms from norm-propositions, which say that such and such a norm exists. "Close the door" has no truth value. "There is a rule to close the door" does.
+Lawlean separates a norm from a **proposition about the norm**. "Close the door" has no truth value. "There is a rule to close the door" does.
 
-Lawlean expresses this distinction in types. A `Norm` is not a proposition but a **value**: a record of subject, condition, act and exceptions, with nothing in it to prove or refute. Formal propositions appear when we say something about that value.
+The distinction shows in the Lean types. A `Norm` is not a proposition but a **value**: a record of subject, condition, act and exceptions, with nothing in it to prove or refute. Formal propositions appear when we say something about that value.
 
 ```lean
 n                      : Norm   -- a norm: neither true nor false
@@ -114,7 +114,7 @@ The premise `hi` is the acceptance of the interpretation. Delete that line and t
 
 ### Where interpretation goes
 
-The statute gives the skeleton, and interpretation fills the open places. Words for which the law sets no standard, such as "justifiable grounds" (정당한 사유), are not given an invented meaning; they stay `opaque`. This is what Hart[^hart] called open texture.
+The statute gives the skeleton, and interpretation fills the open places. Words for which the law sets no standard, such as "justifiable grounds" (정당한 사유), are not given an invented meaning; they stay `opaque`.
 
 When such a place is filled, the reading of the Supreme Court of Korea is the default, and the literal reading is kept beside it as an alternative. Either one enters as a premise with its source, so one can compare how the conclusion changes with the reading. → [Open texture & case law](lean/open-texture.md)
 
@@ -129,7 +129,7 @@ The contrary reading does not come for free either. "With consent, one may colle
 Lean checks one thing, a mathematical proposition: **that the conclusion follows from the premises**. It does not check that the legal proposition is right. In particular, it does not guarantee
 
 - that the provision was turned into the right norm. A person has to compare the two;
-- that the chosen interpretation is right. Dworkin[^dworkin] held that propositions of law are true or false in virtue of other, more familiar propositions, which he called the "grounds of law". Lawlean does not decide which grounds are right. It only shows which interpretation was assumed;
+- that the chosen interpretation is right. Lawlean does not decide which interpretation is right. It only shows which one was assumed;
 - that the conclusion is just. Results that look like conflicts or gaps are **review candidates**, not errors.
 
 There is still a clear gain. Someone who disagrees with a conclusion can point to the premise they disagree with. The argument moves from the conclusion to the premises.
@@ -139,8 +139,3 @@ There is still a clear gain. Someone who disagrees with a conclusion can point t
 - [Interpretation example](../interpretation-example.md): Article 15 set against Lean, word by word.
 - [Lean design](lean/index.md): the fields of `Norm` and the notions derived from it.
 - [Law-specific problems](lean/legal.md): time, conflict resolution, 준용, deeming and presumption.
-
-[^jorgensen]: Jørgen Jørgensen, "Imperatives and Logic", *Erkenntnis* 7 (1937/38), pp. 288–296; the difficulty is stated on p. 290.
-[^wright]: Georg Henrik von Wright, *Norm and Action* (1963).
-[^hart]: H. L. A. Hart, *The Concept of Law* (1961), ch. VII, section 1, "The Open Texture of Law".
-[^dworkin]: Ronald Dworkin, *Law's Empire* (1986), ch. 1.

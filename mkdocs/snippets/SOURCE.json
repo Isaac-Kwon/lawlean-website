@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/Isaac-Kwon/lawlean",
-  "commit": "b90c18d5d699119d7cb82d40fa0a5431b8dc2ac0",
+  "commit": "bcff25452bf4b513e111f6201f839d9f1809ea05",
   "files": [
     "lean/Lawlean/Core.lean",
     "lean/Lawlean/Examples/PIPA_A15_Reading.lean",
